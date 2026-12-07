@@ -66,7 +66,7 @@
       overflow-x: hidden;
     }
 
-    /* === ANIMASI KARAKTER CHIBI GUNDAM === */
+    /* === ANIMASI 4 POSE CHIBI GUNDAM === */
     @keyframes floatBot {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-5px); }
@@ -100,8 +100,6 @@
       70% { transform: scale(0.96) rotate(3deg); }
       100% { transform: scale(1) rotate(0deg); }
     }
-
-    /* Pose Berjalan */
     @keyframes walkPace {
       0%, 100% { transform: translateX(-8px); }
       50% { transform: translateX(10px); }
@@ -127,53 +125,49 @@
       50% { transform: rotate(20deg); }
     }
     @keyframes dustPuff {
-      0% { transform: translate(0, 0) scale(0.5); opacity: 0.8; }
+      0% { transform: translate(0, 0) scale(0.5); opacity: 0.85; }
       100% { transform: translate(-18px, -8px) scale(1.3); opacity: 0; }
     }
-
-    /* Pose Bersila */
     @keyframes sitSway {
       0%, 100% { transform: rotate(-1.5deg) translateY(0px); }
       50% { transform: rotate(1.5deg) translateY(-2px); }
     }
-
-    /* Pose Tidur */
     @keyframes sleepBreathe {
       0%, 100% { transform: scaleY(1) translateY(0px); }
-      50% { transform: scaleY(1.03) translateY(-1.5px); }
+      50% { transform: scaleY(1.035) translateY(-1.5px); }
     }
     @keyframes zzzFloat1 {
-      0% { transform: translate(0, 6px) scale(0.6); opacity: 0; }
+      0% { transform: translate(0, 8px) scale(0.6); opacity: 0; }
       30% { opacity: 1; }
-      100% { transform: translate(12px, -22px) scale(1.15); opacity: 0; }
+      100% { transform: translate(12px, -20px) scale(1.15); opacity: 0; }
     }
     @keyframes zzzFloat2 {
-      0%, 25% { transform: translate(0, 6px) scale(0.5); opacity: 0; }
+      0%, 25% { transform: translate(0, 8px) scale(0.5); opacity: 0; }
       55% { opacity: 0.95; }
-      100% { transform: translate(16px, -26px) scale(1.1); opacity: 0; }
+      100% { transform: translate(16px, -24px) scale(1.1); opacity: 0; }
     }
 
-    .chibi-float { animation: floatBot 2.8s ease-in-out infinite; }
-    .chibi-shadow { transform-origin: 75px 140px; animation: shadowPulse 2.8s ease-in-out infinite; }
-    .chibi-eyes { transform-origin: 75px 48px; animation: chibiBlink 4.6s infinite; }
-    .chibi-wave-arm { transform-origin: 106px 80px; animation: chibiWave 2.2s ease-in-out infinite; }
-    .chibi-monoeye { animation: monoEyeScan 3.4s ease-in-out infinite; }
+    .chibi-float { transform-box: view-box; animation: floatBot 2.8s ease-in-out infinite; }
+    .chibi-shadow { transform-box: view-box; transform-origin: 75px 140px; animation: shadowPulse 2.8s ease-in-out infinite; }
+    .chibi-eyes { transform-box: view-box; transform-origin: 75px 48px; animation: chibiBlink 4.6s infinite; }
+    .chibi-wave-arm { transform-box: view-box; transform-origin: 106px 80px; animation: chibiWave 2.2s ease-in-out infinite; }
+    .chibi-monoeye { transform-box: view-box; animation: monoEyeScan 3.4s ease-in-out infinite; }
     .chibi-sparkle { transform-box: fill-box; transform-origin: center; animation: sparkleTwinkle 2.1s ease-in-out infinite; }
     .chibi-pop { animation: chibiPop 0.45s ease; }
 
-    .walk-pace { animation: walkPace 3.6s ease-in-out infinite; }
-    .walk-bob { animation: walkBob 0.7s ease-in-out infinite; }
-    .walk-leg-l { transform-origin: 60px 108px; animation: legSwingL 0.7s ease-in-out infinite; }
-    .walk-leg-r { transform-origin: 90px 108px; animation: legSwingR 0.7s ease-in-out infinite; }
-    .walk-arm-l { transform-origin: 41px 77px; animation: armSwingL 0.7s ease-in-out infinite; }
-    .walk-arm-r { transform-origin: 109px 77px; animation: armSwingR 0.7s ease-in-out infinite; }
-    .walk-dust-1 { animation: dustPuff 0.7s ease-out infinite; }
-    .walk-dust-2 { animation: dustPuff 0.7s ease-out 0.35s infinite; }
+    .walk-pace { transform-box: view-box; animation: walkPace 3.6s ease-in-out infinite; }
+    .walk-bob { transform-box: view-box; animation: walkBob 0.7s ease-in-out infinite; }
+    .walk-leg-l { transform-box: view-box; transform-origin: 59px 108px; animation: legSwingL 0.7s ease-in-out infinite; }
+    .walk-leg-r { transform-box: view-box; transform-origin: 91px 108px; animation: legSwingR 0.7s ease-in-out infinite; }
+    .walk-arm-l { transform-box: view-box; transform-origin: 41px 77px; animation: armSwingL 0.7s ease-in-out infinite; }
+    .walk-arm-r { transform-box: view-box; transform-origin: 109px 77px; animation: armSwingR 0.7s ease-in-out infinite; }
+    .walk-dust-1 { transform-box: view-box; animation: dustPuff 0.7s ease-out infinite; }
+    .walk-dust-2 { transform-box: view-box; animation: dustPuff 0.7s ease-out 0.35s infinite; }
 
-    .sit-sway { transform-origin: 75px 132px; animation: sitSway 3.2s ease-in-out infinite; }
-    .sleep-breathe { transform-origin: 75px 132px; animation: sleepBreathe 3.4s ease-in-out infinite; }
-    .zzz-1 { animation: zzzFloat1 2.6s ease-out infinite; }
-    .zzz-2 { animation: zzzFloat2 2.6s ease-out infinite; }
+    .sit-sway { transform-box: view-box; transform-origin: 75px 132px; animation: sitSway 3.2s ease-in-out infinite; }
+    .sleep-breathe { transform-box: view-box; transform-origin: 75px 125px; animation: sleepBreathe 3.2s ease-in-out infinite; }
+    .zzz-1 { transform-box: view-box; animation: zzzFloat1 2.6s ease-out infinite; }
+    .zzz-2 { transform-box: view-box; animation: zzzFloat2 2.6s ease-out infinite; }
 
     /* Sidebar */
     .sidebar {
@@ -190,6 +184,14 @@
       transition: transform 0.25s ease;
       overflow-y: auto;
     }
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 28;
+    }
+    .sidebar-backdrop.open { display: block; }
 
     .brand-box {
       display: flex; align-items: center; gap: 12px; padding: 12px;
@@ -199,8 +201,7 @@
     }
     .brand-box:hover { transform: translateY(-1px); }
 
-    .chibi-mascot { width: 54px; height: 54px; flex-shrink: 0; }
-
+    .chibi-mascot { width: 52px; height: 52px; flex-shrink: 0; }
     .brand-title { font-size: 1.12rem; font-weight: 700; line-height: 1.1; }
     .brand-sub { font-size: 0.72rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
 
@@ -222,18 +223,14 @@
     .nav-btn.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25); }
 
     /* Submenu Hide / Unhide */
-    .nav-submenu-header {
-      display: flex; align-items: center; gap: 6px; margin-top: 2px;
-    }
+    .nav-submenu-header { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
     .nav-toggle-btn {
       flex: 1; display: flex; align-items: center; justify-content: space-between;
       padding: 6px 10px; border-radius: 8px; border: 1.5px dashed var(--border);
       background: var(--bg-panel); color: var(--text-muted); font-size: 0.75rem;
       font-weight: 700; cursor: pointer; transition: all 0.15s;
     }
-    .nav-toggle-btn:hover {
-      border-color: var(--primary); color: var(--primary); background: var(--primary-soft);
-    }
+    .nav-toggle-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
     .nav-toggle-badge {
       font-size: 0.68rem; padding: 2px 6px; border-radius: 6px;
       background: var(--bg-surface); border: 1px solid var(--border);
@@ -256,9 +253,7 @@
       font-size: 0.8rem; font-weight: 600;
     }
     .nav-submenu-manager.open { display: flex; }
-    .nav-submenu-manager label {
-      display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--text-main);
-    }
+    .nav-submenu-manager label { display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--text-main); }
 
     .sidebar-footer { border-top: 2px dashed var(--border); padding-top: 14px; margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
     .sync-badge {
@@ -275,7 +270,7 @@
     /* Main */
     .main { margin-left: 276px; flex: 1; padding: 20px 28px 90px; max-width: 1440px; width: 100%; }
 
-    /* === SAMBUTAN CHIBI + BALON DIALOG KOMIK (TANPA KOTAK DIALOG) === */
+    /* === SAMBUTAN CHIBI + BALON DIALOG KOMIK (HANYA PENCARIAN DI SINI) === */
     .welcome-comic-stage {
       display: flex;
       align-items: center;
@@ -284,7 +279,6 @@
       padding: 4px 4px 6px;
       position: relative;
     }
-    .welcome-comic-stage.hidden { display: none; }
 
     .chibi-character-wrap {
       display: flex;
@@ -337,69 +331,45 @@
       min-width: 0;
       background: #ffffff;
       border: 3px solid #0f172a;
-      border-radius: 30px;
-      padding: 16px 42px 15px 22px;
+      border-radius: 38px;
+      padding: 18px 24px;
       box-shadow: 5px 5px 0px #0f172a;
     }
     .comic-bubble::before {
       content: "";
       position: absolute;
-      left: -23px;
+      left: -24px;
       top: 46px;
       width: 0;
       height: 0;
       border-top: 11px solid transparent;
       border-bottom: 14px solid transparent;
-      border-right: 23px solid #0f172a;
+      border-right: 24px solid #0f172a;
     }
     .comic-bubble::after {
       content: "";
       position: absolute;
-      left: -16px;
+      left: -17px;
       top: 49px;
       width: 0;
       height: 0;
       border-top: 8px solid transparent;
       border-bottom: 11px solid transparent;
-      border-right: 18px solid #ffffff;
+      border-right: 19px solid #ffffff;
     }
 
-    .comic-close-btn {
-      position: absolute;
-      top: 11px;
-      right: 12px;
-      background: var(--bg-panel);
-      border: 2px solid #0f172a;
-      border-radius: 50%;
-      width: 26px;
-      height: 26px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      line-height: 1;
-      cursor: pointer;
-      color: #0f172a;
-    }
-    .comic-close-btn:hover { background: var(--danger-soft); color: var(--danger); }
-
-    .comic-meta-row {
+    .comic-header-line {
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
-    .pilot-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.72rem;
+    .comic-greeting-title {
+      font-size: 1.24rem;
       font-weight: 700;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background: var(--primary);
-      color: #fff;
-      border: 1.5px solid #0f172a;
+      color: #0f172a;
     }
     .welcome-summary-pill {
       font-size: 0.74rem;
@@ -410,89 +380,68 @@
       padding: 2px 10px;
       border-radius: 999px;
     }
-    .comic-greeting-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 3px;
-    }
     .comic-speech-text {
-      font-size: 0.93rem;
+      font-size: 0.94rem;
       color: #1e293b;
-      line-height: 1.45;
+      line-height: 1.48;
       margin-bottom: 12px;
     }
-    .welcome-ask-row {
+    .comic-search-wrap {
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
       align-items: center;
     }
-    .welcome-ask-input {
-      flex: 1;
-      min-width: 190px;
-      padding: 8px 14px;
+    .comic-search-wrap svg {
+      position: absolute;
+      left: 14px;
+      color: var(--primary);
+      pointer-events: none;
+    }
+    .comic-search-input {
+      width: 100%;
+      padding: 10px 38px 10px 40px;
       border-radius: 999px;
-      border: 2px solid #0f172a;
-      background: var(--bg-panel);
-      font-size: 0.85rem;
-      outline: none;
-    }
-    .welcome-ask-input:focus { background: #fff; box-shadow: 0 0 0 3px var(--primary-soft); }
-    .welcome-quick-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-    .comic-chip-btn {
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 2px solid #0f172a;
-      background: var(--bg-panel);
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      color: #0f172a;
-      transition: all 0.12s;
-    }
-    .comic-chip-btn:hover { background: var(--primary-soft); transform: translateY(-1px); }
-    .comic-chip-btn.primary { background: var(--primary); color: #fff; }
-
-    .chibi-recall-pill {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 40;
-      background: #fff;
       border: 2.5px solid #0f172a;
-      border-radius: 999px;
-      padding: 6px 14px 6px 8px;
-      box-shadow: 4px 4px 0 #0f172a;
-      cursor: pointer;
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #0f172a;
+      background: var(--bg-panel);
+      font-size: 0.9rem;
+      font-weight: 500;
+      outline: none;
+      transition: all 0.15s;
     }
-    .chibi-recall-pill.show { display: inline-flex; }
-    .chibi-recall-pill:hover { transform: translateY(-2px); background: var(--primary-soft); }
+    .comic-search-input:focus {
+      background: #ffffff;
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .comic-search-clear {
+      position: absolute;
+      right: 10px;
+      display: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: #cbd5e1;
+      color: #0f172a;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .comic-search-clear.show { display: inline-flex; align-items: center; justify-content: center; }
 
     .hud-header {
       display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-      background: var(--bg-surface); padding: 14px 16px; border-radius: var(--radius);
+      background: var(--bg-surface); padding: 12px 16px; border-radius: var(--radius);
       border: 2px solid var(--border); box-shadow: var(--shadow); margin-bottom: 16px;
     }
-
-    .search-box { position: relative; flex: 1; min-width: 200px; }
-    .search-box input {
-      width: 100%; padding: 10px 14px 10px 38px; border: 2px solid var(--border);
-      border-radius: 10px; background: var(--bg-panel); font-size: 0.9rem; outline: none;
+    .hud-header-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .search-box input:focus { border-color: var(--primary); background: #fff; }
-    .search-box svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
 
     .action-buttons { display: flex; flex-wrap: wrap; gap: 7px; }
     .btn {
@@ -559,6 +508,21 @@
       position: absolute; top: 8px; right: 8px; background: #16a34a; color: #fff;
       font-size: 0.62rem; font-weight: 700; padding: 3px 7px; border-radius: 6px; z-index: 2;
     }
+    .badge-folder-origin {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-top: 2px;
+      width: fit-content;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     .card-folder { padding: 16px; cursor: pointer; gap: 12px; background: linear-gradient(180deg, #fff 0%, var(--bg-panel) 100%); }
     .folder-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -621,7 +585,7 @@
       .sidebar.open { transform: translateX(0); }
       .main { margin-left: 0; padding: 14px 14px 92px; }
       .welcome-comic-stage { flex-direction: column; gap: 18px; }
-      .comic-bubble { width: 100%; padding: 16px 18px; text-align: center; }
+      .comic-bubble { width: 100%; padding: 16px 18px; text-align: center; border-radius: 28px; }
       .comic-bubble::before {
         left: 50%; top: -22px; transform: translateX(-50%);
         border-left: 12px solid transparent; border-right: 12px solid transparent;
@@ -632,8 +596,8 @@
         border-left: 9px solid transparent; border-right: 9px solid transparent;
         border-bottom: 17px solid #ffffff; border-top: none;
       }
-      .comic-meta-row, .welcome-quick-btns { justify-content: center; }
-      .chibi-recall-pill { bottom: 68px; right: 12px; }
+      .comic-header-line { justify-content: center; }
+      .hud-header-title { display: none; }
       .mobile-menu-btn { display: inline-flex; }
       .action-buttons { width: 100%; }
       .action-buttons .btn { flex: 1; padding: 8px 6px; font-size: 0.76rem; }
@@ -658,10 +622,13 @@
     </div>
   </div>
 
+  <!-- Backdrop Sidebar Mobile -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+
   <!-- Sidebar -->
   <aside class="sidebar" id="sidebar">
     <div>
-      <div class="brand-box" onclick="showWelcomeCard()" title="Klik untuk panggil Chibi Gundam">
+      <div class="brand-box" onclick="setFilter('all', null, true); navigateToFolder('root');" title="Kembali ke Semua Unit">
         <div class="chibi-mascot" id="sidebarMascot"></div>
         <div>
           <div class="brand-title">SD HANGAR</div>
@@ -670,13 +637,13 @@
       </div>
 
       <div class="unit-switcher">
-        <button class="unit-btn active" onclick="setUnitTheme('rx78', this)">RX-78</button>
-        <button class="unit-btn" onclick="setUnitTheme('zaku', this)">ZAKU-II</button>
-        <button class="unit-btn" onclick="setUnitTheme('strike', this)">STRIKE</button>
+        <button type="button" class="unit-btn active" onclick="setUnitTheme('rx78', this)">RX-78</button>
+        <button type="button" class="unit-btn" onclick="setUnitTheme('zaku', this)">ZAKU-II</button>
+        <button type="button" class="unit-btn" onclick="setUnitTheme('strike', this)">STRIKE</button>
       </div>
 
       <nav class="nav-group">
-        <button class="nav-btn active" data-filter="all" onclick="setFilter('all', this)">🤖 Semua Unit</button>
+        <button type="button" class="nav-btn active" data-filter="all" onclick="setFilter('all', this)">🤖 Semua Unit</button>
 
         <div class="nav-submenu-header">
           <button type="button" class="nav-toggle-btn" id="toggleSubmenuBtn" onclick="toggleSubmenuGroup()" title="Hide / Unhide Menu Kategori">
@@ -694,10 +661,10 @@
         </div>
 
         <div class="nav-submenu-list" id="submenuList">
-          <button class="nav-btn" data-filter="folder" onclick="setFilter('folder', this)">📦 Folder Drive</button>
-          <button class="nav-btn" data-filter="photo" onclick="setFilter('photo', this)">🖼️ Galeri Foto</button>
-          <button class="nav-btn" data-filter="file" onclick="setFilter('file', this)">📄 Dokumen & File</button>
-          <button class="nav-btn" data-filter="link" onclick="setFilter('link', this)">🔗 Link (Sheets)</button>
+          <button type="button" class="nav-btn" data-filter="folder" onclick="setFilter('folder', this)">📦 Folder Drive</button>
+          <button type="button" class="nav-btn" data-filter="photo" onclick="setFilter('photo', this)">🖼️ Galeri Foto</button>
+          <button type="button" class="nav-btn" data-filter="file" onclick="setFilter('file', this)">📄 Dokumen & File</button>
+          <button type="button" class="nav-btn" data-filter="link" onclick="setFilter('link', this)">🔗 Link (Sheets)</button>
         </div>
       </nav>
     </div>
@@ -705,7 +672,7 @@
     <div class="sidebar-footer">
       <div class="sync-badge">
         <span><span class="status-dot dot-local" id="syncDot"></span><span id="syncStatusText">Belum Terhubung</span></span>
-        <button class="btn btn-sm" onclick="syncWithGoogle(true)" title="Sync Real-Time Sekarang">🔄</button>
+        <button type="button" class="btn btn-sm" onclick="syncWithGoogle(true)" title="Sync Real-Time Sekarang">🔄</button>
       </div>
 
       <div style="display:flex; gap:6px;" id="quickGoogleLinks">
@@ -713,12 +680,12 @@
         <a id="btnOpenSheet" class="btn btn-sm" style="flex:1; display:none;" target="_blank" rel="noopener noreferrer">📊 Sheet</a>
       </div>
 
-      <button class="btn btn-sm btn-primary" onclick="openModal('cloudModal')">
+      <button type="button" class="btn btn-sm btn-primary" onclick="openModal('cloudModal')">
         ⚙ Hubungkan Drive & Sheet
       </button>
       <div style="display:flex; gap:6px;">
-        <button class="btn btn-sm" style="flex:1" onclick="exportData()">⬇ Backup</button>
-        <button class="btn btn-sm" style="flex:1" onclick="document.getElementById('importFile').click()">⬆ Restore</button>
+        <button type="button" class="btn btn-sm" style="flex:1" onclick="exportData()">⬇ Backup</button>
+        <button type="button" class="btn btn-sm" style="flex:1" onclick="document.getElementById('importFile').click()">⬆ Restore</button>
       </div>
       <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
     </div>
@@ -726,54 +693,44 @@
 
   <!-- Main -->
   <main class="main">
-    <!-- Chibi Gundam + Balon Dialog Komik (Tanpa Kotak Dialog) -->
-    <section class="welcome-comic-stage" id="welcomeComicStage">
+    <!-- Karakter Chibi Gundam + Balon Dialog Komik (Hanya Menu Pencarian di Sini) -->
+    <section class="welcome-comic-stage">
       <div class="chibi-character-wrap">
-        <div class="welcome-chibi-stage" id="welcomeMascot" onclick="pokeChibiMascot()" title="Klik Chibi untuk ganti gaya!"></div>
+        <div class="welcome-chibi-stage" id="welcomeMascot" onclick="pokeChibiMascot()" title="Klik Chibi untuk ganti pose!"></div>
         <div class="chibi-pose-bar">
           <button type="button" class="pose-pill" data-pose="wave" onclick="setChibiPose('wave')">👋 Sapa</button>
-          <button type="button" class="pose-pill active" data-pose="walk" onclick="setChibiPose('walk')">🚶 Jalan</button>
+          <button type="button" class="pose-pill" data-pose="walk" onclick="setChibiPose('walk')">🚶 Jalan</button>
           <button type="button" class="pose-pill" data-pose="sit" onclick="setChibiPose('sit')">🧘 Bersila</button>
           <button type="button" class="pose-pill" data-pose="sleep" onclick="setChibiPose('sleep')">😴 Tidur</button>
         </div>
       </div>
 
       <div class="comic-bubble">
-        <button type="button" class="comic-close-btn" onclick="hideWelcomeCard()" title="Sembunyikan">&times;</button>
-        <div class="comic-meta-row">
-          <span class="pilot-tag">⚡ SD CHIBI • MR. DEKUR</span>
-          <span class="welcome-summary-pill" id="welcomeVaultSummary">Memeriksa hangar...</span>
+        <div class="comic-header-line">
+          <h2 class="comic-greeting-title hud-font">Selamat Datang, Mr. Dekur! 👋</h2>
+          <span class="welcome-summary-pill" id="welcomeVaultSummary">📦 0 • 🖼️ 0 • 📄 0 • 🔗 0</span>
         </div>
-        <h2 class="comic-greeting-title hud-font">Halo Mr. Dekur, Selamat Datang! 👋</h2>
         <p class="comic-speech-text" id="welcomeSpeechText">
-          Semua file, foto, dan link kamu sudah tersimpan rapi di Hangar. <strong>Hari ini Mr. Dekur butuh data apa?</strong>
+          File, foto, dan link kamu sudah tersimpan rapi. <strong>Butuh data apa?</strong>
         </p>
-        <div class="welcome-ask-row">
-          <input type="text" class="welcome-ask-input" id="welcomeAskInput" placeholder="Ketik nama file, foto, atau link yang dicari..." oninput="syncWelcomeSearch(this.value)" />
-          <div class="welcome-quick-btns">
-            <button type="button" class="comic-chip-btn primary" onclick="quickAskFilter('all')">🤖 Semua</button>
-            <button type="button" class="comic-chip-btn" onclick="quickAskFilter('folder')">📦 Folder</button>
-            <button type="button" class="comic-chip-btn" onclick="quickAskFilter('photo')">🖼️ Foto</button>
-            <button type="button" class="comic-chip-btn" onclick="quickAskFilter('file')">📄 File</button>
-            <button type="button" class="comic-chip-btn" onclick="quickAskFilter('link')">🔗 Link</button>
-          </div>
+        <div class="comic-search-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" id="searchInput" class="comic-search-input" placeholder="Ketik nama folder, foto, file, atau link yang dibutuhkan..." oninput="onSearchInput()" />
+          <button type="button" id="searchClearBtn" class="comic-search-clear" onclick="clearSearch()" title="Hapus pencarian">&times;</button>
         </div>
       </div>
     </section>
 
     <div class="hud-header">
-      <button class="btn mobile-menu-btn" onclick="toggleSidebar()">☰ Hangar</button>
-      <div class="search-box">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
-        <input type="text" id="searchInput" placeholder="Scan folder, foto, file, atau link..." oninput="syncMainSearch(this.value)" />
-      </div>
+      <button type="button" class="btn mobile-menu-btn" onclick="toggleSidebar()">☰ Hangar</button>
+      <span class="hud-header-title">⚡ TAMBAH DATA HANGAR</span>
       <div class="action-buttons">
-        <button class="btn" onclick="openModal('folderModal')">+ 📦 Folder</button>
-        <button class="btn btn-accent" onclick="openModal('photoModal')">+ 🖼️ Foto</button>
-        <button class="btn btn-teal" onclick="openModal('fileModal')">+ 📄 File</button>
-        <button class="btn btn-primary" onclick="openModal('linkModal')">+ 🔗 Link</button>
+        <button type="button" class="btn" onclick="openModal('folderModal')">+ 📦 Folder</button>
+        <button type="button" class="btn btn-accent" onclick="openModal('photoModal')">+ 🖼️ Foto</button>
+        <button type="button" class="btn btn-teal" onclick="openModal('fileModal')">+ 📄 File</button>
+        <button type="button" class="btn btn-primary" onclick="openModal('linkModal')">+ 🔗 Link</button>
       </div>
     </div>
 
@@ -787,8 +744,8 @@
     <div class="drop-hint-bar">
       <span>⚡ <strong>Live Sync Google Drive & Sheets:</strong> Susunan folder di dashboard tersimpan otomatis tanpa harus memindahkan file di Google Drive!</span>
       <div style="display:flex; gap:6px;">
-        <button class="btn btn-sm" onclick="syncWithGoogle(true)">🔄 Sync</button>
-        <button class="btn btn-sm btn-primary" onclick="openModal('cloudModal')">⚙ Pengaturan</button>
+        <button type="button" class="btn btn-sm" onclick="syncWithGoogle(true)">🔄 Sync</button>
+        <button type="button" class="btn btn-sm btn-primary" onclick="openModal('cloudModal')">⚙ Pengaturan</button>
       </div>
     </div>
 
@@ -796,19 +753,13 @@
     <div class="items-grid" id="itemsGrid"></div>
   </main>
 
-  <!-- Tombol panggil Chibi jika disembunyikan -->
-  <button type="button" class="chibi-recall-pill" id="chibiRecallPill" onclick="showWelcomeCard()">
-    <span id="recallMiniMascot" style="width:28px;height:28px;display:inline-flex;"></span>
-    <span>Panggil Chibi</span>
-  </button>
-
   <!-- Mobile Bottom Nav -->
   <nav class="mobile-bottom-nav">
-    <button class="mob-nav-btn active" data-filter="all" onclick="setFilter('all', this, true)"><span>🤖</span>Semua</button>
-    <button class="mob-nav-btn" data-filter="folder" onclick="setFilter('folder', this, true)"><span>📦</span>Folder</button>
-    <button class="mob-nav-btn" data-filter="photo" onclick="setFilter('photo', this, true)"><span>🖼️</span>Foto</button>
-    <button class="mob-nav-btn" data-filter="file" onclick="setFilter('file', this, true)"><span>📄</span>File</button>
-    <button class="mob-nav-btn" data-filter="link" onclick="setFilter('link', this, true)"><span>🔗</span>Link</button>
+    <button type="button" class="mob-nav-btn active" data-filter="all" onclick="setFilter('all', this, true)"><span>🤖</span>Semua</button>
+    <button type="button" class="mob-nav-btn" data-filter="folder" onclick="setFilter('folder', this, true)"><span>📦</span>Folder</button>
+    <button type="button" class="mob-nav-btn" data-filter="photo" onclick="setFilter('photo', this, true)"><span>🖼️</span>Foto</button>
+    <button type="button" class="mob-nav-btn" data-filter="file" onclick="setFilter('file', this, true)"><span>📄</span>File</button>
+    <button type="button" class="mob-nav-btn" data-filter="link" onclick="setFilter('link', this, true)"><span>🔗</span>Link</button>
   </nav>
 
   <div class="toast" id="toast"></div>
@@ -816,7 +767,7 @@
   <!-- Modal Folder -->
   <div class="modal-backdrop" id="folderModal">
     <div class="modal">
-      <div class="modal-header"><h3>📦 Buat Folder Baru (Otomatis di Drive)</h3><button class="close-btn" onclick="closeModal('folderModal')">&times;</button></div>
+      <div class="modal-header"><h3>📦 Buat Folder Baru (Otomatis di Drive)</h3><button type="button" class="close-btn" onclick="closeModal('folderModal')">&times;</button></div>
       <form onsubmit="saveFolder(event)">
         <div class="form-group"><label>Nama Folder</label><input type="text" id="folderName" required placeholder="Contoh: Proyek Gunpla 2026" /></div>
         <div class="modal-footer">
@@ -830,7 +781,7 @@
   <!-- Modal Foto -->
   <div class="modal-backdrop" id="photoModal">
     <div class="modal">
-      <div class="modal-header"><h3>🖼️ Upload Foto ke Folder Drive</h3><button class="close-btn" onclick="closeModal('photoModal')">&times;</button></div>
+      <div class="modal-header"><h3>🖼️ Upload Foto ke Folder Drive</h3><button type="button" class="close-btn" onclick="closeModal('photoModal')">&times;</button></div>
       <form onsubmit="savePhoto(event)">
         <div class="form-group"><label>Nama Foto (opsional, default nama file)</label><input type="text" id="photoName" placeholder="Contoh: Desain Chibi" /></div>
         <div class="form-group"><label>Pilih File Foto (bisa banyak)</label><input type="file" id="photoFile" accept="image/*" required multiple /></div>
@@ -845,7 +796,7 @@
   <!-- Modal File Dokumen -->
   <div class="modal-backdrop" id="fileModal">
     <div class="modal">
-      <div class="modal-header"><h3>📄 Upload File ke Folder Drive</h3><button class="close-btn" onclick="closeModal('fileModal')">&times;</button></div>
+      <div class="modal-header"><h3>📄 Upload File ke Folder Drive</h3><button type="button" class="close-btn" onclick="closeModal('fileModal')">&times;</button></div>
       <form onsubmit="saveFile(event)">
         <div class="form-group"><label>Nama File (opsional, default nama file asli)</label><input type="text" id="fileNameInput" placeholder="Kosongkan untuk pakai nama asli" /></div>
         <div class="form-group"><label>Pilih File (PDF, DOCX, XLSX, ZIP, dll — maks ~22MB)</label><input type="file" id="docFileInput" required multiple /></div>
@@ -860,7 +811,7 @@
   <!-- Modal Link -->
   <div class="modal-backdrop" id="linkModal">
     <div class="modal">
-      <div class="modal-header"><h3>🔗 Simpan Link (Otomatis ke Google Sheet)</h3><button class="close-btn" onclick="closeModal('linkModal')">&times;</button></div>
+      <div class="modal-header"><h3>🔗 Simpan Link (Otomatis ke Google Sheet)</h3><button type="button" class="close-btn" onclick="closeModal('linkModal')">&times;</button></div>
       <form onsubmit="saveLink(event)">
         <div class="form-group"><label>Judul Link</label><input type="text" id="linkName" required placeholder="Contoh: Repo GitHub" /></div>
         <div class="form-group"><label>URL Website</label><input type="url" id="linkUrl" required placeholder="https://..." /></div>
@@ -876,7 +827,7 @@
   <!-- Modal Pindah Folder -->
   <div class="modal-backdrop" id="moveModal">
     <div class="modal">
-      <div class="modal-header"><h3>🚀 Pindahkan ke Folder Dashboard</h3><button class="close-btn" onclick="closeModal('moveModal')">&times;</button></div>
+      <div class="modal-header"><h3>🚀 Pindahkan ke Folder Dashboard</h3><button type="button" class="close-btn" onclick="closeModal('moveModal')">&times;</button></div>
       <div class="form-group"><label>Folder Tujuan:</label><select id="moveTargetSelect"></select></div>
       <div class="form-group" style="display:flex; align-items:center; gap:8px; margin-top:10px;">
         <input type="checkbox" id="moveSyncDriveCheck" style="width:auto;" />
@@ -886,7 +837,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn" onclick="closeModal('moveModal')">Batal</button>
-        <button type="button" class="btn btn-primary" onclick="confirmMoveItem()">Pindahkan</button>
+        <button type="button" class="btn btn-primary" id="confirmMoveBtn" onclick="confirmMoveItem()">Pindahkan</button>
       </div>
     </div>
   </div>
@@ -894,12 +845,12 @@
   <!-- Lightbox Preview Foto -->
   <div class="modal-backdrop" id="previewModal" onclick="if(event.target===this) closeModal('previewModal')">
     <div class="modal modal-lg">
-      <div class="modal-header"><h3 id="previewTitle">Preview</h3><button class="close-btn" onclick="closeModal('previewModal')">&times;</button></div>
-      <img id="previewImage" class="preview-img-large" src="" alt="Preview" />
+      <div class="modal-header"><h3 id="previewTitle">Preview</h3><button type="button" class="close-btn" onclick="closeModal('previewModal')">&times;</button></div>
+      <img id="previewImage" class="preview-img-large" src="" alt="Preview" onerror="handleImgError(this)" />
       <div class="modal-footer" style="justify-content:center;">
         <a id="openDriveBtn" class="btn" target="_blank" rel="noopener noreferrer">📁 Buka di Drive ↗</a>
         <a id="downloadPhotoBtn" class="btn btn-primary" target="_blank" download>⬇ Download</a>
-        <button class="btn" onclick="closeModal('previewModal')">Tutup</button>
+        <button type="button" class="btn" onclick="closeModal('previewModal')">Tutup</button>
       </div>
     </div>
   </div>
@@ -907,7 +858,7 @@
   <!-- Modal Setup Google Drive & Sheets -->
   <div class="modal-backdrop" id="cloudModal">
     <div class="modal">
-      <div class="modal-header"><h3>⚙ Hubungkan Google Drive & Sheets</h3><button class="close-btn" onclick="closeModal('cloudModal')">&times;</button></div>
+      <div class="modal-header"><h3>⚙ Hubungkan Google Drive & Sheets</h3><button type="button" class="close-btn" onclick="closeModal('cloudModal')">&times;</button></div>
       <form onsubmit="saveCloudConfig(event)">
         <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:14px;">
           Cukup masukkan <strong>Web App URL</strong> dan <strong>Token Rahasia</strong> dari Google Apps Script Anda. Semua folder, foto, file, dan tabel link Google Sheet akan langsung aktif & real-time di semua perangkat!
@@ -934,7 +885,7 @@
       driveToken: ""
     };
 
-    // --- GENERATOR SVG CHIBI GUNDAM (POSE: WAVE, WALK, SIT/BERSILA, SLEEP/TIDUR) ---
+    // --- GENERATOR SVG CHIBI GUNDAM (4 POSE: WAVE, WALK, SIT, SLEEP) ---
     function getChibiHeadSvg(unit, eyeMood = "normal") {
       if (unit === "zaku") {
         let eyeSvg = `
@@ -1016,27 +967,23 @@
            <rect x="85" y="78" width="12" height="7" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
            <rect x="67" y="85" width="16" height="16" rx="3" fill="${p.accent}" stroke="#0f172a" stroke-width="2.5"/>`;
 
-      // 1. POSE BERSILA (SIT)
       if (pose === "sit") {
         return `
         <svg viewBox="0 0 150 150" fill="none">
-          <ellipse cx="75" cy="138" rx="45" ry="7" fill="rgba(15,23,42,0.18)"/>
+          <ellipse cx="75" cy="138" rx="47" ry="7" fill="rgba(15,23,42,0.16)"/>
           <g class="sit-sway">
             <path d="M22 36 L25 30 L28 36 L34 39 L28 42 L25 48 L22 42 L16 39 Z" fill="#facc15" class="chibi-sparkle"/>
-            <text x="116" y="36" font-size="16" font-weight="800" fill="${p.accent}" class="chibi-sparkle">♪</text>
+            <text x="118" y="36" font-size="16" font-weight="800" fill="${p.accent}" class="chibi-sparkle">♪</text>
             ${wingBack}
-            <!-- Kaki Bersila -->
-            <rect x="33" y="114" width="36" height="16" rx="8" transform="rotate(10 33 114)" fill="${p.limb}" stroke="#0f172a" stroke-width="3.2"/>
-            <rect x="81" y="120" width="36" height="16" rx="8" transform="rotate(-10 81 120)" fill="${p.limb}" stroke="#0f172a" stroke-width="3.2"/>
-            <rect x="69" y="119" width="18" height="11" rx="5" fill="${p.shoe}" stroke="#0f172a" stroke-width="2.8"/>
-            <rect x="57" y="122" width="18" height="11" rx="5" fill="${p.shoe}" stroke="#0f172a" stroke-width="2.8"/>
-            <!-- Pinggang & Badan -->
+            <path d="M47 112 Q28 119 37 130 Q53 135 73 128 L72 117 Z" fill="${p.limb}" stroke="#0f172a" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M103 112 Q122 119 113 130 Q97 135 77 128 L78 117 Z" fill="${p.limb}" stroke="#0f172a" stroke-width="3.2" stroke-linejoin="round"/>
+            <rect x="68" y="120" width="17" height="10" rx="5" transform="rotate(-8 68 120)" fill="${p.shoe}" stroke="#0f172a" stroke-width="2.6"/>
+            <rect x="65" y="123" width="17" height="10" rx="5" transform="rotate(8 65 123)" fill="${p.shoe}" stroke="#0f172a" stroke-width="2.6"/>
             <rect x="47" y="106" width="56" height="13" rx="5" fill="${p.limb}" stroke="#0f172a" stroke-width="3"/>
             <rect x="68" y="106" width="14" height="13" rx="3" fill="${p.accent}" stroke="#0f172a" stroke-width="2.5"/>
             <g transform="translate(0, 9)">
               <rect x="47" y="71" width="56" height="30" rx="8" fill="${p.body}" stroke="#0f172a" stroke-width="3.5"/>
               ${chestDetail}
-              <!-- Tangan ditaruh di lutut -->
               <rect x="31" y="73" width="16" height="15" rx="5" fill="${p.limb}" stroke="#0f172a" stroke-width="3"/>
               <path d="M36 88 L29 107 L41 110 L47 92 Z" fill="${p.limb}" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
               <circle cx="35" cy="109" r="6" fill="#334155" stroke="#0f172a" stroke-width="2.8"/>
@@ -1049,36 +996,27 @@
         </svg>`;
       }
 
-      // 2. POSE TIDUR (SLEEP)
       if (pose === "sleep") {
         return `
         <svg viewBox="0 0 150 150" fill="none">
-          <ellipse cx="75" cy="138" rx="46" ry="7" fill="rgba(15,23,42,0.18)"/>
-          <!-- Efek Zzz Tidur -->
-          <text x="108" y="42" font-family="Chakra Petch, sans-serif" font-size="18" font-weight="800" fill="#1d4ed8" class="zzz-1">Z</text>
-          <text x="122" y="28" font-family="Chakra Petch, sans-serif" font-size="14" font-weight="800" fill="#0284c7" class="zzz-2">z</text>
+          <ellipse cx="75" cy="136" rx="56" ry="7" fill="rgba(15,23,42,0.16)"/>
+          <text x="58" y="48" font-family="Chakra Petch, sans-serif" font-size="18" font-weight="800" fill="#1d4ed8" class="zzz-1">Z</text>
+          <text x="72" y="34" font-family="Chakra Petch, sans-serif" font-size="14" font-weight="800" fill="#0284c7" class="zzz-2">z</text>
+          <rect x="12" y="106" width="46" height="22" rx="11" fill="#fef3c7" stroke="#0f172a" stroke-width="3"/>
           <g class="sleep-breathe">
-            <!-- Kaki santai tidur -->
-            <rect x="35" y="116" width="35" height="15" rx="7" transform="rotate(8 35 116)" fill="${p.limb}" stroke="#0f172a" stroke-width="3"/>
-            <rect x="80" y="121" width="35" height="15" rx="7" transform="rotate(-8 80 121)" fill="${p.limb}" stroke="#0f172a" stroke-width="3"/>
-            <rect x="64" y="121" width="18" height="10" rx="5" fill="${p.shoe}" stroke="#0f172a" stroke-width="2.6"/>
-            <!-- Badan agak membungkuk nyaman -->
-            <g transform="translate(0, 12)">
-              <rect x="47" y="75" width="56" height="31" rx="9" fill="${p.body}" stroke="#0f172a" stroke-width="3.5"/>
-              ${chestDetail}
-              <!-- Bantal / Tangan terlipat di depan untuk sandaran -->
-              <rect x="42" y="96" width="66" height="16" rx="8" fill="${p.limb}" stroke="#0f172a" stroke-width="3"/>
-              <line x1="75" y1="96" x2="75" y2="112" stroke="#0f172a" stroke-width="2.5"/>
-              <!-- Kepala miring tertidur -->
-              <g transform="rotate(-8 75 68) translate(0, 6)">
-                ${getChibiHeadSvg(unit, "sleep")}
-              </g>
+            <rect x="116" y="101" width="18" height="13" rx="5" transform="rotate(8 116 101)" fill="${p.shoe}" stroke="#0f172a" stroke-width="2.8"/>
+            <rect x="114" y="114" width="18" height="13" rx="5" transform="rotate(-6 114 114)" fill="${p.shoe}" stroke="#0f172a" stroke-width="2.8"/>
+            <rect x="68" y="96" width="52" height="32" rx="13" fill="${p.body}" stroke="#0f172a" stroke-width="3.4"/>
+            <path d="M68 106 H82 V128 H68 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.8"/>
+            <rect x="86" y="105" width="22" height="14" rx="5" fill="${p.accent}" stroke="#0f172a" stroke-width="2.2"/>
+            <g transform="translate(46, 88) rotate(-72) scale(0.78) translate(-75, -45)">
+              ${getChibiHeadSvg(unit, "sleep")}
             </g>
+            <circle cx="58" cy="118" r="6.5" fill="${p.limb}" stroke="#0f172a" stroke-width="2.8"/>
           </g>
         </svg>`;
       }
 
-      // 3. POSE BERJALAN (WALK)
       if (pose === "walk") {
         return `
         <svg viewBox="0 0 150 150" fill="none">
@@ -1086,7 +1024,6 @@
             <ellipse cx="75" cy="140" rx="34" ry="5.5" fill="rgba(15,23,42,0.18)"/>
             <circle cx="34" cy="133" r="5" fill="#cbd5e1" class="walk-dust-1"/>
             <circle cx="24" cy="129" r="3.5" fill="#e2e8f0" class="walk-dust-2"/>
-            <!-- Kaki Melangkah -->
             <g class="walk-leg-l">
               <rect x="50" y="110" width="18" height="20" rx="5" fill="${p.limb}" stroke="#0f172a" stroke-width="3.2"/>
               <rect x="48" y="123" width="23" height="9" rx="4" fill="${p.shoe}" stroke="#0f172a" stroke-width="3"/>
@@ -1101,7 +1038,6 @@
               <rect x="68" y="100" width="14" height="15" rx="3" fill="${p.accent}" stroke="#0f172a" stroke-width="2.5"/>
               <rect x="47" y="71" width="56" height="31" rx="8" fill="${p.body}" stroke="#0f172a" stroke-width="3.5"/>
               ${chestDetail}
-              <!-- Tangan Mengayun -->
               <g class="walk-arm-l">
                 <rect x="30" y="72" width="17" height="15" rx="5" fill="${p.limb}" stroke="#0f172a" stroke-width="3"/>
                 <rect x="31" y="86" width="14" height="16" rx="4" fill="${p.limb}" stroke="#0f172a" stroke-width="3"/>
@@ -1118,7 +1054,6 @@
         </svg>`;
       }
 
-      // 4. POSE MENYAPA (WAVE - DEFAULT)
       return `
       <svg viewBox="0 0 150 150" fill="none">
         <ellipse cx="75" cy="140" rx="34" ry="6" fill="#0f172a" class="chibi-shadow"/>
@@ -1134,7 +1069,6 @@
           <rect x="68" y="101" width="14" height="16" rx="3" fill="${p.accent}" stroke="#0f172a" stroke-width="2.6"/>
           <rect x="47" y="71" width="56" height="32" rx="8" fill="${p.body}" stroke="#0f172a" stroke-width="3.5"/>
           ${chestDetail}
-          <!-- Lengan Kiri + Perisai Mini / Bahu Berduri -->
           ${p.isZaku
             ? `<path d="M27 71 L18 65 L24 78 L16 80 L25 87 L43 87 L43 71 Z" fill="${p.limb}" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
                <rect x="29" y="87" width="14" height="16" rx="5" fill="${p.bodyDark}" stroke="#0f172a" stroke-width="3"/>`
@@ -1144,7 +1078,6 @@
                <rect x="17" y="77" width="17" height="32" rx="6" stroke="#0f172a" stroke-width="2.8"/>
                <path d="M25.5 84 V102 M21 91 H30" stroke="#facc15" stroke-width="2.8" stroke-linecap="round"/>`
           }
-          <!-- Lengan Kanan Melambai -->
           <g class="chibi-wave-arm">
             <rect x="103" y="71" width="18" height="16" rx="5" fill="${p.limb}" stroke="#0f172a" stroke-width="3"/>
             <path d="M109 81 L125 63 L132 70 L116 89 Z" fill="${p.limb}" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
@@ -1155,9 +1088,10 @@
       </svg>`;
     }
 
-    // --- STATE & INTERAKSI POSE + BALON KOMIK ---
-    let currentChibiPose = "walk";
-    let autoWaveTimer = null;
+    // --- ENGINE POSE OTOMATIS RANDOM + WAKTU RANDOM ---
+    const CHIBI_POSES = ["wave", "walk", "sit", "sleep"];
+    let currentChibiPose = "wave";
+    let randomPoseTimer = null;
 
     function renderChibiStages() {
       const unit = document.documentElement.getAttribute("data-unit") || "rx78";
@@ -1165,7 +1099,6 @@
       const waveSvg = getChibiSvg(unit, "wave");
       document.getElementById("sidebarMascot").innerHTML = waveSvg;
       document.getElementById("overlayMascot").innerHTML = waveSvg;
-      document.getElementById("recallMiniMascot").innerHTML = waveSvg;
     }
 
     function updateWelcomeSummary() {
@@ -1185,25 +1118,33 @@
 
       const countTxt = total > 0 ? `(<strong>${total} data</strong> siap dibuka)` : "";
       const poseLines = {
-        walk: `Aku lagi patroli di Hangar nih! File, foto, dan link kamu sudah tersimpan ${countTxt}. <strong>Mr. Dekur butuh data apa?</strong>`,
-        wave: `File, foto, dan link kamu sudah tersimpan aman ${countTxt}. <strong>Butuh data apa?</strong>`,
-        sit: `Santai dulu sambil jaga Hangar... Semua file, foto, dan link kamu aman tersimpan ${countTxt}. <strong>Mr. Dekur butuh data apa?</strong>`,
-        sleep: `Zzz... Mode hemat daya... Tapi file, foto, dan link kamu tetap aman ${countTxt}. <strong>Butuh data apa?</strong>`
+        walk: `Aku lagi patroli di Hangar! File, foto, dan link kamu sudah tersimpan ${countTxt}. <strong>Butuh data apa?</strong>`,
+        wave: `File, foto, dan link kamu sudah tersimpan rapi ${countTxt}. <strong>Butuh data apa?</strong>`,
+        sit: `Santai dulu sambil jaga Hangar... File, foto, dan link kamu aman tersimpan ${countTxt}. <strong>Butuh data apa?</strong>`,
+        sleep: `Zzz... Lagi istirahat sebentar... Tapi file, foto, dan link kamu tetap aman ${countTxt}. <strong>Butuh data apa?</strong>`
       };
       speechEl.innerHTML = poseLines[currentChibiPose] || poseLines.wave;
     }
 
-    function setChibiPose(pose, isManual = true) {
-      if (isManual && autoWaveTimer) {
-        clearTimeout(autoWaveTimer);
-        autoWaveTimer = null;
-      }
+    function scheduleRandomChibiPose() {
+      if (randomPoseTimer) clearTimeout(randomPoseTimer);
+      // Durasi random antara 4,5 detik sampai 10 detik
+      const randomMs = 4500 + Math.floor(Math.random() * 5500);
+      randomPoseTimer = setTimeout(() => {
+        const candidates = CHIBI_POSES.filter(p => p !== currentChibiPose);
+        const nextPose = candidates[Math.floor(Math.random() * candidates.length)];
+        setChibiPose(nextPose);
+      }, randomMs);
+    }
+
+    function setChibiPose(pose) {
       currentChibiPose = pose;
       document.querySelectorAll(".pose-pill").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-pose") === pose);
       });
       renderChibiStages();
       updateWelcomeSummary();
+      scheduleRandomChibiPose();
     }
 
     function pokeChibiMascot() {
@@ -1212,39 +1153,23 @@
       void stage.offsetWidth;
       stage.classList.add("chibi-pop");
 
-      const order = ["wave", "walk", "sit", "sleep"];
-      const nextPose = order[(order.indexOf(currentChibiPose) + 1) % order.length];
-      setChibiPose(nextPose, true);
+      const candidates = CHIBI_POSES.filter(p => p !== currentChibiPose);
+      const nextPose = candidates[Math.floor(Math.random() * candidates.length)];
+      setChibiPose(nextPose);
     }
 
-    function hideWelcomeCard() {
-      document.getElementById("welcomeComicStage").classList.add("hidden");
-      document.getElementById("chibiRecallPill").classList.add("show");
-    }
-
-    function showWelcomeCard() {
-      setChibiPose("wave", true);
-      document.getElementById("welcomeComicStage").classList.remove("hidden");
-      document.getElementById("chibiRecallPill").classList.remove("show");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function syncWelcomeSearch(val) {
-      const mainInput = document.getElementById("searchInput");
-      if (mainInput.value !== val) mainInput.value = val;
+    function onSearchInput() {
+      const val = document.getElementById("searchInput").value;
+      const clearBtn = document.getElementById("searchClearBtn");
+      if (clearBtn) clearBtn.classList.toggle("show", val.trim().length > 0);
       renderItems();
     }
 
-    function syncMainSearch(val) {
-      const welcomeInput = document.getElementById("welcomeAskInput");
-      if (welcomeInput && welcomeInput.value !== val) welcomeInput.value = val;
-      renderItems();
-    }
-
-    function quickAskFilter(filter) {
-      const targetBtn = document.querySelector(`.nav-btn[data-filter="${filter}"]`);
-      setFilter(filter, targetBtn, true);
-      showToast(`🤖 Menampilkan: ${filter === "all" ? "Semua Unit" : filter.toUpperCase()}`);
+    function clearSearch() {
+      const input = document.getElementById("searchInput");
+      input.value = "";
+      onSearchInput();
+      input.focus();
     }
 
     // --- INDEXEDDB & PENGATURAN SIDEBAR / FOLDER DASHBOARD ---
@@ -1496,6 +1421,14 @@
       if (allowData && t.startsWith("data:")) return true;
       try { const u = new URL(t); return u.protocol === "http:" || u.protocol === "https:"; } catch { return false; }
     }
+    function handleImgError(img) {
+      if (img.dataset.fallbackTried) return;
+      img.dataset.fallbackTried = "1";
+      const m = img.src.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m && img.src.includes("drive.google.com")) {
+        img.src = `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000`;
+      }
+    }
     function formatBytes(bytes) {
       if (!bytes) return "";
       if (bytes < 1024) return bytes + " B";
@@ -1533,12 +1466,17 @@
       if (btn) btn.classList.add("active");
       const labels = { rx78: "RX-78-2 VAULT", zaku: "MS-06S CHAR", strike: "ZGMF-X20A CYBER" };
       document.getElementById("unitLabel").textContent = labels[unit] || "SD VAULT";
-
       renderChibiStages();
       renderItems();
     }
 
-    const toggleSidebar = () => document.getElementById("sidebar").classList.toggle("open");
+    function toggleSidebar(forceState) {
+      const sb = document.getElementById("sidebar");
+      const bd = document.getElementById("sidebarBackdrop");
+      const open = typeof forceState === "boolean" ? forceState : !sb.classList.contains("open");
+      sb.classList.toggle("open", open);
+      if (bd) bd.classList.toggle("open", open);
+    }
     const openModal = (id) => document.getElementById(id).classList.add("open");
     const closeModal = (id) => document.getElementById(id).classList.remove("open");
 
@@ -1547,15 +1485,14 @@
       document.querySelectorAll(".nav-btn, .mob-nav-btn").forEach(b => b.classList.remove("active"));
       document.querySelectorAll(`.nav-btn[data-filter="${filter}"], .mob-nav-btn[data-filter="${filter}"]`).forEach(b => b.classList.add("active"));
       if (btnEl) btnEl.classList.add("active");
-      if (!isMobile && window.innerWidth <= 860 && document.getElementById("sidebar").classList.contains("open")) {
-        toggleSidebar();
-      }
+      if (!isMobile && window.innerWidth <= 860) toggleSidebar(false);
+      renderBreadcrumb();
       renderItems();
     }
 
     function navigateToFolder(id) {
       currentFolderId = id;
-      if (id !== "root" && currentFilter === "folder") {
+      if (currentFilter !== "all") {
         currentFilter = "all";
         document.querySelectorAll(".nav-btn, .mob-nav-btn").forEach(b => b.classList.remove("active"));
         document.querySelectorAll('[data-filter="all"]').forEach(b => b.classList.add("active"));
@@ -1734,7 +1671,7 @@
 
       const toDelete = [target];
       if (target.type === "folder") {
-        const collect = (pid) => allItems.filter(i => i.parentId === pid).forEach(c => { toDelete.push(c); if (c.type === "folder") collect(c.id); });
+        const collect = (pid) => allItems.filter(i => (i.parentId || "root") === pid).forEach(c => { toDelete.push(c); if (c.type === "folder") collect(c.id); });
         collect(id);
       }
 
@@ -1768,14 +1705,14 @@
       while (curr && curr !== "root") {
         if (curr === parentId) return true;
         const f = allItems.find(i => i.id === curr);
-        curr = f ? f.parentId : null;
+        curr = f ? (f.parentId || "root") : null;
       }
       return false;
     }
 
     async function moveItemToFolder(itemId, targetFolderId, syncToGoogle = false) {
       const item = allItems.find(i => i.id === itemId);
-      if (!item || item.parentId === targetFolderId) return;
+      if (!item || (item.parentId || "root") === targetFolderId) return;
       if (item.type === "folder" && isDescendant(targetFolderId, item.id)) {
         return showToast("⚠️ Tidak bisa pindah ke dalam diri sendiri!");
       }
@@ -1809,12 +1746,19 @@
       if (e) e.stopPropagation();
       movingItemId = itemId;
       const item = allItems.find(i => i.id === itemId);
+      const itemParent = item.parentId || "root";
       const sel = document.getElementById("moveTargetSelect");
-      let opt = item.parentId !== "root" ? `<option value="root">🏠 Hangar Base (Home)</option>` : "";
+      const btn = document.getElementById("confirmMoveBtn");
+      let opt = itemParent !== "root" ? `<option value="root">🏠 Hangar Base (Home)</option>` : "";
       allItems.filter(i => i.type === "folder" && !isDescendant(i.id, itemId)).forEach(f => {
-        if (f.id !== item.parentId) opt += `<option value="${f.id}">📦 ${escapeHtml(f.name)}</option>`;
+        if (f.id !== itemParent) opt += `<option value="${f.id}">📦 ${escapeHtml(f.name)}</option>`;
       });
-      if (!opt) opt = `<option value="${item.parentId}">Tidak ada folder tujuan lain</option>`;
+      if (!opt) {
+        opt = `<option value="" disabled selected>Tidak ada folder tujuan lain</option>`;
+        if (btn) btn.disabled = true;
+      } else {
+        if (btn) btn.disabled = false;
+      }
       sel.innerHTML = opt;
       const chk = document.getElementById("moveSyncDriveCheck");
       if (chk) chk.checked = false;
@@ -1823,6 +1767,7 @@
 
     async function confirmMoveItem() {
       const targetId = document.getElementById("moveTargetSelect").value;
+      if (!targetId) return;
       const syncToGoogle = document.getElementById("moveSyncDriveCheck")?.checked || false;
       closeModal("moveModal");
       if (movingItemId) {
@@ -1867,7 +1812,9 @@
       const p = allItems.find(i => i.id === id);
       if (!p) return;
       document.getElementById("previewTitle").textContent = p.name;
-      document.getElementById("previewImage").src = p.url;
+      const img = document.getElementById("previewImage");
+      delete img.dataset.fallbackTried;
+      img.src = p.url;
       document.getElementById("downloadPhotoBtn").href = p.downloadUrl || p.url;
       document.getElementById("downloadPhotoBtn").download = p.name || "photo";
       const drvBtn = document.getElementById("openDriveBtn");
@@ -1882,6 +1829,20 @@
 
     function renderBreadcrumb() {
       const container = document.getElementById("breadcrumb");
+      if (currentFilter !== "all") {
+        const filterNames = {
+          folder: "📦 Semua Folder Drive",
+          photo: "🖼️ Semua Galeri Foto",
+          file: "📄 Semua Dokumen & File",
+          link: "🔗 Semua Link (Sheets)"
+        };
+        container.innerHTML = `
+          <span class="breadcrumb-item" onclick="navigateToFolder('root')">🏠 Hangar Base</span>
+          <span>▸</span>
+          <span class="breadcrumb-item current">${filterNames[currentFilter] || "Filter"}</span>`;
+        return;
+      }
+
       const path = [];
       let curr = currentFolderId;
       while (curr !== "root") {
@@ -1904,6 +1865,12 @@
       updateWelcomeSummary();
     }
 
+    function getFolderNameById(folderId) {
+      if (!folderId || folderId === "root") return "";
+      const f = allItems.find(i => i.id === folderId && i.type === "folder");
+      return f ? f.name : "";
+    }
+
     function renderItems() {
       const grid = document.getElementById("itemsGrid");
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
@@ -1912,7 +1879,8 @@
       const filtered = allItems.filter(item => {
         const itemParent = item.parentId || "root";
         const matchQ = !q || item.name.toLowerCase().includes(q) || (item.description && item.description.toLowerCase().includes(q));
-        const matchF = q ? true : itemParent === currentFolderId;
+        // Jika sedang mencari ATAU memilih menu kategori sidebar (Folder/Foto/File/Link), tampilkan seluruh data kategori tsb lintas folder
+        const matchF = (q || currentFilter !== "all") ? true : itemParent === currentFolderId;
         const matchT = currentFilter === "all" ? true : item.type === currentFilter;
         return matchQ && matchF && matchT;
       });
@@ -1924,20 +1892,25 @@
         return;
       }
 
+      const showFolderOrigin = Boolean(q || currentFilter !== "all");
+
       grid.innerHTML = filtered.map(item => {
+        const originName = showFolderOrigin ? getFolderNameById(item.parentId) : "";
+        const originBadge = originName ? `<span class="badge-folder-origin" title="Di folder: ${escapeHtml(originName)}">📁 ${escapeHtml(originName)}</span>` : "";
+
         if (item.type === "folder") {
           const count = allItems.filter(c => (c.parentId || "root") === item.id).length;
           return `
             <div class="card card-folder" draggable="true" ondragstart="handleCardDragStart(event,'${item.id}')" ondragend="handleCardDragEnd(event)" ondragover="handleDropTargetDragOver(event)" ondragleave="handleDropTargetDragLeave(event)" ondrop="handleDropTargetDrop(event,'${item.id}')" onclick="navigateToFolder('${item.id}')">
               <div class="folder-left">
                 <div class="folder-crate-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg></div>
-                <div style="min-width:0"><div class="card-title">${escapeHtml(item.name)}</div><div class="card-sub">${count} item</div></div>
+                <div style="min-width:0"><div class="card-title">${escapeHtml(item.name)}</div><div class="card-sub">${count} item</div>${originBadge}</div>
               </div>
               <div class="card-actions" style="padding:8px 0 0;background:transparent;">
-                <button class="btn btn-sm" onclick="openMoveModal('${item.id}',event)">Pindah</button>
+                <button type="button" class="btn btn-sm" onclick="openMoveModal('${item.id}',event)">Pindah</button>
                 <div style="display:flex;gap:4px;">
-                  <button class="btn btn-sm" onclick="renameItem('${item.id}',event)" title="Rename">✎</button>
-                  <button class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}',event)">🗑</button>
+                  <button type="button" class="btn btn-sm" onclick="renameItem('${item.id}',event)" title="Rename">✎</button>
+                  <button type="button" class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}',event)">🗑</button>
                 </div>
               </div>
             </div>`;
@@ -1949,14 +1922,14 @@
             <div class="card" draggable="true" ondragstart="handleCardDragStart(event,'${item.id}')" ondragend="handleCardDragEnd(event)">
               <span class="badge-mecha">OPTIC-DATA</span>
               ${item.driveUrl ? `<span class="badge-drive">DRIVE</span>` : ""}
-              <div class="photo-thumb-wrap" onclick="openPreview('${item.id}')"><img src="${escapeHtml(src)}" alt="${escapeHtml(item.name)}" loading="lazy" /></div>
-              <div class="card-body"><div class="card-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div></div>
+              <div class="photo-thumb-wrap" onclick="openPreview('${item.id}')"><img src="${escapeHtml(src)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="handleImgError(this)" /></div>
+              <div class="card-body"><div class="card-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>${originBadge}</div>
               <div class="card-actions">
-                <button class="btn btn-sm" onclick="openMoveModal('${item.id}',event)">Pindah</button>
+                <button type="button" class="btn btn-sm" onclick="openMoveModal('${item.id}',event)">Pindah</button>
                 <div style="display:flex;gap:4px;">
-                  <button class="btn btn-sm btn-primary" onclick="openPreview('${item.id}')">Lihat</button>
-                  <button class="btn btn-sm" onclick="renameItem('${item.id}',event)" title="Rename">✎</button>
-                  <button class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}',event)">🗑</button>
+                  <button type="button" class="btn btn-sm btn-primary" onclick="openPreview('${item.id}')">Lihat</button>
+                  <button type="button" class="btn btn-sm" onclick="renameItem('${item.id}',event)" title="Rename">✎</button>
+                  <button type="button" class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}',event)">🗑</button>
                 </div>
               </div>
             </div>`;
@@ -1973,13 +1946,13 @@
                 <span style="font-size:2.3rem;">📄</span>
                 <span style="font-size:0.72rem;font-weight:700;color:var(--teal);">${escapeHtml(formatBytes(item.fileSize) || "FILE")}</span>
               </div>
-              <div class="card-body"><div class="card-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div></div>
+              <div class="card-body"><div class="card-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>${originBadge}</div>
               <div class="card-actions">
-                <button class="btn btn-sm" onclick="openMoveModal('${item.id}',event)">Pindah</button>
+                <button type="button" class="btn btn-sm" onclick="openMoveModal('${item.id}',event)">Pindah</button>
                 <div style="display:flex;gap:4px;">
                   <a class="btn btn-sm btn-teal" href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer">Buka</a>
                   <a class="btn btn-sm btn-primary" href="${escapeHtml(safeDl)}" target="_blank" download="${escapeHtml(item.name)}">⬇</a>
-                  <button class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}',event)">🗑</button>
+                  <button type="button" class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}',event)">🗑</button>
                 </div>
               </div>
             </div>`;
@@ -1993,13 +1966,14 @@
               <div class="card-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>
               <a class="link-url" href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.url)}</a>
               ${item.description ? `<div class="card-desc">${escapeHtml(item.description)}</div>` : ""}
+              ${originBadge}
             </div>
             <div class="card-actions">
-              <button class="btn btn-sm" onclick="openMoveModal('${item.id}',event)">Pindah</button>
+              <button type="button" class="btn btn-sm" onclick="openMoveModal('${item.id}',event)">Pindah</button>
               <div style="display:flex;gap:4px;">
                 <a class="btn btn-sm btn-primary" href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer">Buka ↗</a>
-                <button class="btn btn-sm" onclick="renameItem('${item.id}',event)" title="Rename">✎</button>
-                <button class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}',event)">🗑</button>
+                <button type="button" class="btn btn-sm" onclick="renameItem('${item.id}',event)" title="Rename">✎</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}',event)">🗑</button>
               </div>
             </div>
           </div>`;
@@ -2049,17 +2023,16 @@
       const map = { rx78: 0, zaku: 1, strike: 2 };
       setUnitTheme(unit, document.querySelectorAll(".unit-btn")[map[unit] || 0]);
 
-      // Tampilan awal selalu "Semua Unit" & Chibi berjalan menyambut lalu melambai
+      // Tampilan awal selalu "Semua Unit" di Hangar Base
       currentFolderId = "root";
       currentFilter = "all";
       applySidebarMenuPrefs(false);
       document.querySelectorAll(".nav-btn, .mob-nav-btn").forEach(b => b.classList.remove("active"));
       document.querySelectorAll('[data-filter="all"]').forEach(b => b.classList.add("active"));
 
-      setChibiPose("walk", false);
-      autoWaveTimer = setTimeout(() => {
-        setChibiPose("wave", false);
-      }, 3200);
+      // Mulai dengan pose acak & langsung aktifkan timer pose random otomatis
+      const startPose = CHIBI_POSES[Math.floor(Math.random() * CHIBI_POSES.length)];
+      setChibiPose(startPose);
 
       await initDB();
       const cached = await dbGetAll();
