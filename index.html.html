@@ -364,7 +364,7 @@
     </div>
 
     <div class="drop-hint-bar">
-      <span>⚡ <strong>Live Sync Google Drive & Sheets:</strong> Buat folder otomatis terbuat di Drive, Link otomatis masuk tabel Sheet, & sinkron real-time!</span>
+      <span>⚡ <strong>Live Sync Google Drive & Sheets:</strong> Susunan folder di dashboard tersimpan otomatis tanpa harus memindahkan file di Google Drive!</span>
       <div style="display:flex; gap:6px;">
         <button class="btn btn-sm" onclick="syncWithGoogle(true)">🔄 Sync</button>
         <button class="btn btn-sm btn-primary" onclick="openModal('cloudModal')">⚙ Pengaturan</button>
@@ -377,11 +377,11 @@
 
   <!-- Mobile Bottom Nav -->
   <nav class="mobile-bottom-nav">
-    <button class="mob-nav-btn active" onclick="setFilter('all', this, true)"><span>🤖</span>Semua</button>
-    <button class="mob-nav-btn" onclick="setFilter('folder', this, true)"><span>📦</span>Folder</button>
-    <button class="mob-nav-btn" onclick="setFilter('photo', this, true)"><span>🖼️</span>Foto</button>
-    <button class="mob-nav-btn" onclick="setFilter('file', this, true)"><span>📄</span>File</button>
-    <button class="mob-nav-btn" onclick="setFilter('link', this, true)"><span>🔗</span>Link</button>
+    <button class="mob-nav-btn active" data-filter="all" onclick="setFilter('all', this, true)"><span>🤖</span>Semua</button>
+    <button class="mob-nav-btn" data-filter="folder" onclick="setFilter('folder', this, true)"><span>📦</span>Folder</button>
+    <button class="mob-nav-btn" data-filter="photo" onclick="setFilter('photo', this, true)"><span>🖼️</span>Foto</button>
+    <button class="mob-nav-btn" data-filter="file" onclick="setFilter('file', this, true)"><span>📄</span>File</button>
+    <button class="mob-nav-btn" data-filter="link" onclick="setFilter('link', this, true)"><span>🔗</span>Link</button>
   </nav>
 
   <div class="toast" id="toast"></div>
@@ -394,7 +394,7 @@
         <div class="form-group"><label>Nama Folder</label><input type="text" id="folderName" required placeholder="Contoh: Proyek Gunpla 2026" /></div>
         <div class="modal-footer">
           <button type="button" class="btn" onclick="closeModal('folderModal')">Batal</button>
-          <button type="submit" class="btn btn-primary">Buat di Drive</button>
+          <button type="submit" class="btn btn-primary">Buat Folder</button>
         </div>
       </form>
     </div>
@@ -409,7 +409,7 @@
         <div class="form-group"><label>Pilih File Foto (bisa banyak)</label><input type="file" id="photoFile" accept="image/*" required multiple /></div>
         <div class="modal-footer">
           <button type="button" class="btn" onclick="closeModal('photoModal')">Batal</button>
-          <button type="submit" class="btn btn-accent">Upload ke Drive</button>
+          <button type="submit" class="btn btn-accent">Upload Foto</button>
         </div>
       </form>
     </div>
@@ -424,7 +424,7 @@
         <div class="form-group"><label>Pilih File (PDF, DOCX, XLSX, ZIP, dll — maks ~22MB)</label><input type="file" id="docFileInput" required multiple /></div>
         <div class="modal-footer">
           <button type="button" class="btn" onclick="closeModal('fileModal')">Batal</button>
-          <button type="submit" class="btn btn-teal">Upload ke Drive</button>
+          <button type="submit" class="btn btn-teal">Upload File</button>
         </div>
       </form>
     </div>
@@ -440,7 +440,7 @@
         <div class="form-group"><label>Catatan (opsional)</label><textarea id="linkDesc" rows="2"></textarea></div>
         <div class="modal-footer">
           <button type="button" class="btn" onclick="closeModal('linkModal')">Batal</button>
-          <button type="submit" class="btn btn-primary">Simpan ke Sheet</button>
+          <button type="submit" class="btn btn-primary">Simpan Link</button>
         </div>
       </form>
     </div>
@@ -449,8 +449,14 @@
   <!-- Modal Pindah Folder -->
   <div class="modal-backdrop" id="moveModal">
     <div class="modal">
-      <div class="modal-header"><h3>🚀 Pindahkan ke Folder</h3><button class="close-btn" onclick="closeModal('moveModal')">&times;</button></div>
+      <div class="modal-header"><h3>🚀 Pindahkan ke Folder Dashboard</h3><button class="close-btn" onclick="closeModal('moveModal')">&times;</button></div>
       <div class="form-group"><label>Folder Tujuan:</label><select id="moveTargetSelect"></select></div>
+      <div class="form-group" style="display:flex; align-items:center; gap:8px; margin-top:10px;">
+        <input type="checkbox" id="moveSyncDriveCheck" style="width:auto;" />
+        <label for="moveSyncDriveCheck" style="margin:0; font-weight:500; font-size:0.82rem; cursor:pointer;">
+          Ikut pindahkan di Google Drive / Sheet (opsional)
+        </label>
+      </div>
       <div class="modal-footer">
         <button type="button" class="btn" onclick="closeModal('moveModal')">Batal</button>
         <button type="button" class="btn btn-primary" onclick="confirmMoveItem()">Pindahkan</button>
@@ -496,8 +502,6 @@
   </div>
 
   <script>
-    // OPSIONAL: Jika ingin langsung terhubung otomatis tanpa mengetik di tiap perangkat,
-    // Anda bisa mengisinya di sini (hanya jika repo GitHub bersifat PRIVATE).
     const DEFAULT_GOOGLE_CONFIG = {
       driveUrl: "",
       driveToken: ""
@@ -512,12 +516,35 @@
       return `<svg viewBox="0 0 100 100" fill="none"><path d="M50 28L16 12L26 32L50 36L74 32L84 12L50 28Z" fill="#eab308" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/><rect x="44" y="20" width="12" height="14" rx="2" fill="${accentColor}" stroke="#0f172a" stroke-width="3"/><rect x="20" y="30" width="60" height="40" rx="14" fill="#ffffff" stroke="#0f172a" stroke-width="4"/><rect x="27" y="42" width="46" height="15" rx="6" fill="#0f172a"/><rect x="33" y="46" width="12" height="7" rx="3" fill="#22d3ee"/><rect x="55" y="46" width="12" height="7" rx="3" fill="#22d3ee"/><path d="M43 63H57L54 70H46L43 63Z" fill="${accentColor}" stroke="#0f172a" stroke-width="2.5"/><rect x="26" y="72" width="48" height="22" rx="8" fill="${mainColor}" stroke="#0f172a" stroke-width="4"/><rect x="33" y="77" width="10" height="6" rx="1" fill="#eab308"/><rect x="57" y="77" width="10" height="6" rx="1" fill="#eab308"/></svg>`;
     }
 
-    // --- INDEXEDDB CACHE ---
+    // --- INDEXEDDB CACHE & PENYIMPANAN SUSUNAN FOLDER DASHBOARD ---
     const DB_NAME = "SDHangarGoogleRealtimeDB";
     const DB_VERSION = 1;
     const STORE_NAME = "items";
+    const DASHBOARD_PARENTS_KEY = "sd_hangar_dashboard_parents";
     let db, allItems = [], currentFolderId = "root", currentFilter = "all", draggedItemId = null, movingItemId = null;
     let isBusy = false;
+
+    function getDashboardParents() {
+      try {
+        return JSON.parse(localStorage.getItem(DASHBOARD_PARENTS_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function setDashboardParent(itemId, parentId) {
+      const map = getDashboardParents();
+      map[itemId] = parentId;
+      localStorage.setItem(DASHBOARD_PARENTS_KEY, JSON.stringify(map));
+    }
+
+    function removeDashboardParent(itemId) {
+      const map = getDashboardParents();
+      if (itemId in map) {
+        delete map[itemId];
+        localStorage.setItem(DASHBOARD_PARENTS_KEY, JSON.stringify(map));
+      }
+    }
 
     function initDB() {
       return new Promise((resolve, reject) => {
@@ -619,14 +646,26 @@
       return json;
     }
 
-    // --- REAL-TIME SYNC ---
+    // --- REAL-TIME SYNC (TETAP MENJAGA SUSUNAN FOLDER DASHBOARD) ---
     async function syncWithGoogle(showFeedback = false) {
       if (!isGoogleConnected() || isBusy) return;
       isBusy = true;
       setSyncStatus("syncing", "Menyinkronkan...");
       try {
         const res = await callGoogleScript({ action: "sync" });
-        allItems = res.items || [];
+        const rawItems = res.items || [];
+        const overrides = getDashboardParents();
+        const validIds = new Set(rawItems.map(i => i.id));
+
+        allItems = rawItems.map(item => {
+          const normalizedParent = item.parentId || "root";
+          const overrideParent = overrides[item.id];
+          if (overrideParent && (overrideParent === "root" || validIds.has(overrideParent))) {
+            return { ...item, parentId: overrideParent };
+          }
+          return { ...item, parentId: normalizedParent };
+        });
+
         await dbClearAndPutAll(allItems);
 
         if (res.rootFolderUrl) {
@@ -640,7 +679,6 @@
           sBtn.style.display = "inline-flex";
         }
 
-        // Jika folder aktif ternyata sudah dihapus di Drive, kembali ke root
         if (currentFolderId !== "root" && !allItems.some(i => i.id === currentFolderId && i.type === "folder")) {
           currentFolderId = "root";
         }
@@ -719,13 +757,25 @@
     function setFilter(filter, btnEl, isMobile = false) {
       currentFilter = filter;
       document.querySelectorAll(".nav-btn, .mob-nav-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(`.nav-btn[data-filter="${filter}"], .mob-nav-btn[data-filter="${filter}"]`).forEach(b => b.classList.add("active"));
       if (btnEl) btnEl.classList.add("active");
       if (!isMobile && window.innerWidth <= 860) toggleSidebar();
       renderItems();
     }
-    function navigateToFolder(id) { currentFolderId = id; renderBreadcrumb(); renderItems(); }
 
-    // --- CRUD REAL-TIME KE GOOGLE DRIVE & SHEETS ---
+    function navigateToFolder(id) {
+      currentFolderId = id;
+      // Jika sebelumnya filter di "folder", kembalikan ke "all" agar Foto & Link di dalam folder langsung muncul
+      if (id !== "root" && currentFilter === "folder") {
+        currentFilter = "all";
+        document.querySelectorAll(".nav-btn, .mob-nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll('[data-filter="all"]').forEach(b => b.classList.add("active"));
+      }
+      renderBreadcrumb();
+      renderItems();
+    }
+
+    // --- CRUD ---
     async function saveFolder(e) {
       e.preventDefault();
       const name = document.getElementById("folderName").value.trim();
@@ -738,6 +788,10 @@
           isBusy = true;
           setSyncStatus("syncing", "Membuat Folder di Drive...");
           const res = await callGoogleScript({ action: "createFolder", parentId: currentFolderId, name });
+          if (res.item.parentId !== currentFolderId) {
+            res.item.parentId = currentFolderId;
+            setDashboardParent(res.item.id, currentFolderId);
+          }
           await dbPut(res.item);
           allItems.push(res.item);
           setSyncStatus("cloud", "Live: Drive & Sheets");
@@ -777,6 +831,10 @@
               mimeType: file.type || "application/octet-stream",
               base64
             });
+            if (res.item.parentId !== currentFolderId) {
+              res.item.parentId = currentFolderId;
+              setDashboardParent(res.item.id, currentFolderId);
+            }
             await dbPut(res.item);
             allItems.push(res.item);
           } else {
@@ -835,6 +893,10 @@
           const res = await callGoogleScript({
             action: "saveLink", id: tempId, parentId: currentFolderId, name, url, description, createdAt: Date.now()
           });
+          if (res.item.parentId !== currentFolderId) {
+            res.item.parentId = currentFolderId;
+            setDashboardParent(res.item.id, currentFolderId);
+          }
           await dbPut(res.item);
           allItems.push(res.item);
           setSyncStatus("cloud", "Live: Drive & Sheets");
@@ -902,13 +964,16 @@
       }
 
       const delSet = new Set(toDelete.map(x => x.id));
-      for (const delId of delSet) await dbDelete(delId);
+      for (const delId of delSet) {
+        await dbDelete(delId);
+        removeDashboardParent(delId);
+      }
       allItems = allItems.filter(i => !delSet.has(i.id));
       renderStats(); renderItems();
       showToast("🗑 Berhasil dihapus!");
     }
 
-    // --- MOVE & DRAG DROP ---
+    // --- MOVE & DRAG DROP (DASHBOARD PRIORITAS, DRIVE OPSIONAL) ---
     function isDescendant(childId, parentId) {
       let curr = childId;
       while (curr && curr !== "root") {
@@ -919,28 +984,37 @@
       return false;
     }
 
-    async function moveItemToFolder(itemId, targetFolderId) {
+    async function moveItemToFolder(itemId, targetFolderId, syncToGoogle = false) {
       const item = allItems.find(i => i.id === itemId);
       if (!item || item.parentId === targetFolderId) return;
-      if (item.type === "folder" && isDescendant(targetFolderId, item.id)) return showToast("⚠️ Tidak bisa pindah ke dalam diri sendiri!");
+      if (item.type === "folder" && isDescendant(targetFolderId, item.id)) {
+        return showToast("⚠️ Tidak bisa pindah ke dalam diri sendiri!");
+      }
 
-      if (isGoogleConnected()) {
+      // Langsung simpan ke Dashboard (IndexedDB + override localStorage) agar tampil & tidak tertimpa auto-sync
+      item.parentId = targetFolderId;
+      setDashboardParent(item.id, targetFolderId);
+      await dbPut(item);
+      renderStats();
+      renderItems();
+
+      if (syncToGoogle && isGoogleConnected()) {
         try {
           isBusy = true;
           setSyncStatus("syncing", "Memindahkan di Drive/Sheet...");
           await callGoogleScript({ action: "moveItem", id: item.id, type: item.type, targetParentId: targetFolderId });
           setSyncStatus("cloud", "Live: Drive & Sheets");
+          showToast(`🚀 "${item.name}" dipindahkan di Dashboard & Drive/Sheet!`);
         } catch (err) {
-          alert("Gagal memindahkan: " + err.message);
+          console.warn("Move di Google Drive/Sheet gagal, tetapi tetap tampil di Dashboard:", err);
+          setSyncStatus("cloud", "Live: Drive & Sheets");
+          showToast(`🚀 "${item.name}" muncul di folder Dashboard (Drive tidak diubah).`);
+        } finally {
           isBusy = false;
-          return;
-        } finally { isBusy = false; }
+        }
+      } else {
+        showToast(`🚀 "${item.name}" dipindahkan ke folder Dashboard!`);
       }
-
-      item.parentId = targetFolderId;
-      await dbPut(item);
-      renderStats(); renderItems();
-      showToast(`🚀 "${item.name}" dipindahkan di Google Drive/Sheet!`);
     }
 
     function openMoveModal(itemId, e) {
@@ -948,18 +1022,25 @@
       movingItemId = itemId;
       const item = allItems.find(i => i.id === itemId);
       const sel = document.getElementById("moveTargetSelect");
-      let opt = `<option value="root">🏠 Hangar Base (Home)</option>`;
+      let opt = item.parentId !== "root" ? `<option value="root">🏠 Hangar Base (Home)</option>` : "";
       allItems.filter(i => i.type === "folder" && !isDescendant(i.id, itemId)).forEach(f => {
         if (f.id !== item.parentId) opt += `<option value="${f.id}">📦 ${escapeHtml(f.name)}</option>`;
       });
+      if (!opt) opt = `<option value="${item.parentId}">Tidak ada folder tujuan lain</option>`;
       sel.innerHTML = opt;
+      const chk = document.getElementById("moveSyncDriveCheck");
+      if (chk) chk.checked = false;
       openModal("moveModal");
     }
 
     async function confirmMoveItem() {
       const targetId = document.getElementById("moveTargetSelect").value;
+      const syncToGoogle = document.getElementById("moveSyncDriveCheck")?.checked || false;
       closeModal("moveModal");
-      if (movingItemId) { await moveItemToFolder(movingItemId, targetId); movingItemId = null; }
+      if (movingItemId) {
+        await moveItemToFolder(movingItemId, targetId, syncToGoogle);
+        movingItemId = null;
+      }
     }
 
     function handleCardDragStart(e, id) { draggedItemId = id; e.dataTransfer.setData("text/plain", id); e.currentTarget.classList.add("dragging"); }
@@ -969,7 +1050,7 @@
     async function handleDropTargetDrop(e, targetId) {
       e.preventDefault(); e.stopPropagation(); e.currentTarget.classList.remove("drag-over");
       const id = draggedItemId || e.dataTransfer.getData("text/plain");
-      if (id) await moveItemToFolder(id, targetId);
+      if (id) await moveItemToFolder(id, targetId, false);
       draggedItemId = null;
     }
 
@@ -1017,7 +1098,7 @@
       let curr = currentFolderId;
       while (curr !== "root") {
         const f = allItems.find(i => i.id === curr && i.type === "folder");
-        if (!f) break; path.unshift(f); curr = f.parentId;
+        if (!f) break; path.unshift(f); curr = f.parentId || "root";
       }
       let html = `<span class="breadcrumb-item ${currentFolderId === 'root' ? 'current' : ''}" onclick="navigateToFolder('root')" ondragover="handleDropTargetDragOver(event)" ondragleave="handleDropTargetDragLeave(event)" ondrop="handleDropTargetDrop(event, 'root')">🏠 Hangar Base</span>`;
       path.forEach((f, idx) => {
@@ -1040,8 +1121,9 @@
       const unit = document.documentElement.getAttribute("data-unit") || "rx78";
 
       const filtered = allItems.filter(item => {
+        const itemParent = item.parentId || "root";
         const matchQ = !q || item.name.toLowerCase().includes(q) || (item.description && item.description.toLowerCase().includes(q));
-        const matchF = q ? true : item.parentId === currentFolderId;
+        const matchF = q ? true : itemParent === currentFolderId;
         const matchT = currentFilter === "all" ? true : item.type === currentFilter;
         return matchQ && matchF && matchT;
       });
@@ -1055,7 +1137,7 @@
 
       grid.innerHTML = filtered.map(item => {
         if (item.type === "folder") {
-          const count = allItems.filter(c => c.parentId === item.id).length;
+          const count = allItems.filter(c => (c.parentId || "root") === item.id).length;
           return `
             <div class="card card-folder" draggable="true" ondragstart="handleCardDragStart(event,'${item.id}')" ondragend="handleCardDragEnd(event)" ondragover="handleDropTargetDragOver(event)" ondragleave="handleDropTargetDragLeave(event)" ondrop="handleDropTargetDrop(event,'${item.id}')" onclick="navigateToFolder('${item.id}')">
               <div class="folder-left">
@@ -1146,7 +1228,13 @@
       const f = e.target.files[0]; if (!f) return;
       try {
         const arr = JSON.parse(await f.text());
-        for (const item of arr) { if (item.id && item.type) await dbPut(item); }
+        for (const item of arr) {
+          if (item.id && item.type) {
+            item.parentId = item.parentId || "root";
+            setDashboardParent(item.id, item.parentId);
+            await dbPut(item);
+          }
+        }
         allItems = await dbGetAll();
         renderStats(); renderBreadcrumb(); renderItems();
         showToast("⬆ Backup lokal direstore!");
@@ -1173,7 +1261,12 @@
       setUnitTheme(unit, document.querySelectorAll(".unit-btn")[map[unit] || 0]);
 
       await initDB();
-      allItems = await dbGetAll();
+      const cached = await dbGetAll();
+      const overrides = getDashboardParents();
+      allItems = cached.map(i => ({
+        ...i,
+        parentId: overrides[i.id] || i.parentId || "root"
+      }));
       renderStats(); renderBreadcrumb(); renderItems();
 
       loadConfigUI();
