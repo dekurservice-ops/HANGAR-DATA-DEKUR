@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SD Hangar Vault — Gundam Chibi Cloud & Drive</title>
+  <title>SD Hangar Vault — Real-Time Google Drive & Sheets</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --primary: #1d4ed8;
@@ -84,15 +83,9 @@
     }
 
     .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px;
+      display: flex; align-items: center; gap: 12px; padding: 12px;
       background: linear-gradient(135deg, var(--primary-soft), #fff);
-      border: 2px solid var(--primary);
-      border-radius: 14px;
-      margin-bottom: 16px;
-      position: relative;
+      border: 2px solid var(--primary); border-radius: 14px; margin-bottom: 16px;
     }
 
     .chibi-mascot { width: 50px; height: 50px; flex-shrink: 0; animation: floatBot 3s ease-in-out infinite; }
@@ -161,7 +154,7 @@
     .btn-accent:hover { filter: brightness(0.92); color: #fff; }
     .btn-teal { background: var(--teal); color: #fff; border-color: var(--teal); }
     .btn-teal:hover { filter: brightness(0.92); color: #fff; }
-    .btn-sm { padding: 6px 10px; font-size: 0.77rem; border-radius: 8px; }
+    .btn-sm { padding: 6px 9px; font-size: 0.76rem; border-radius: 8px; }
     .btn-danger { color: var(--danger); border-color: transparent; background: var(--danger-soft); }
     .btn-danger:hover { background: #fecaca; border-color: var(--danger); color: var(--danger); }
 
@@ -181,7 +174,7 @@
       background: linear-gradient(90deg, var(--primary-soft), var(--bg-surface));
       border: 2px dashed var(--primary); border-radius: 12px; padding: 10px 15px;
       margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 8px; font-size: 0.84rem;
+      flex-wrap: wrap; gap: 8px; font-size: 0.83rem;
     }
 
     .breadcrumb {
@@ -194,7 +187,7 @@
     .breadcrumb-item.drag-over { border-color: var(--accent); background: var(--primary-soft); transform: scale(1.05); }
 
     /* Grid */
-    .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 16px; }
     .card {
       background: var(--bg-surface); border: 2px solid var(--border); border-radius: var(--radius);
       overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
@@ -228,16 +221,16 @@
     .photo-thumb-wrap:hover img { transform: scale(1.05); }
 
     .file-hero {
-      height: 110px; background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      height: 105px; background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
       border-bottom: 1px solid var(--border);
     }
 
     .card-body { padding: 13px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
     .card-desc { font-size: 0.79rem; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .card-actions {
-      display: flex; justify-content: space-between; align-items: center; gap: 5px;
-      padding: 8px 12px 11px; border-top: 1px solid var(--border); margin-top: auto; background: var(--bg-panel);
+      display: flex; justify-content: space-between; align-items: center; gap: 4px;
+      padding: 8px 10px 10px; border-top: 1px solid var(--border); margin-top: auto; background: var(--bg-panel);
     }
     .link-url { font-size: 0.77rem; color: var(--primary); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
     .link-url:hover { text-decoration: underline; }
@@ -251,7 +244,7 @@
     /* Modal */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: var(--bg-surface); border: 2px solid var(--primary); width: 100%; max-width: 500px; border-radius: 16px; padding: 22px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25); max-height: 90vh; overflow-y: auto; }
+    .modal { background: var(--bg-surface); border: 2px solid var(--primary); width: 100%; max-width: 480px; border-radius: 16px; padding: 22px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25); max-height: 90vh; overflow-y: auto; }
     .modal-lg { max-width: 820px; text-align: center; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--bg-panel); }
     .close-btn { background: var(--bg-panel); border: 1px solid var(--border); width: 32px; height: 32px; border-radius: 8px; font-size: 1.2rem; cursor: pointer; }
@@ -264,8 +257,6 @@
     .form-group input:focus, .form-group textarea:focus { border-color: var(--primary); background: #fff; }
     .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
     .preview-img-large { max-width: 100%; max-height: 68vh; border-radius: 10px; margin-bottom: 12px; border: 2px solid var(--border); }
-
-    .code-box { background: #0f172a; color: #38bdf8; padding: 10px; border-radius: 10px; font-family: monospace; font-size: 0.74rem; overflow-x: auto; text-align: left; white-space: pre; margin: 8px 0; }
 
     .mobile-menu-btn, .mobile-bottom-nav { display: none; }
     .toast { position: fixed; bottom: 75px; right: 20px; background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 10px; border-left: 4px solid var(--visor); font-size: 0.86rem; font-weight: 600; z-index: 95; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: none; }
@@ -294,8 +285,8 @@
   <div class="file-drop-overlay" id="fileDropOverlay">
     <div class="drop-target-box">
       <div id="overlayMascot" style="width:84px; height:84px; margin:0 auto 14px;"></div>
-      <h2 class="hud-font" style="font-size:1.45rem; margin-bottom:8px;">DROP FOTO / FILE KE HANGAR!</h2>
-      <p style="font-size:0.92rem; opacity:0.9;">File akan otomatis diupload ke Google Drive (jika terhubung) & disimpan di folder aktif.</p>
+      <h2 class="hud-font" style="font-size:1.45rem; margin-bottom:8px;">DROP KE GOOGLE DRIVE!</h2>
+      <p style="font-size:0.92rem; opacity:0.9;">File akan otomatis masuk ke folder aktif di Google Drive Anda.</p>
     </div>
   </div>
 
@@ -318,23 +309,26 @@
 
       <nav class="nav-group">
         <button class="nav-btn active" data-filter="all" onclick="setFilter('all', this)">🤖 Semua Unit</button>
-        <button class="nav-btn" data-filter="folder" onclick="setFilter('folder', this)">📦 Folder Hangar</button>
+        <button class="nav-btn" data-filter="folder" onclick="setFilter('folder', this)">📦 Folder Drive</button>
         <button class="nav-btn" data-filter="photo" onclick="setFilter('photo', this)">🖼️ Galeri Foto</button>
         <button class="nav-btn" data-filter="file" onclick="setFilter('file', this)">📄 Dokumen & File</button>
-        <button class="nav-btn" data-filter="link" onclick="setFilter('link', this)">🔗 Hyper-Link</button>
+        <button class="nav-btn" data-filter="link" onclick="setFilter('link', this)">🔗 Link (Sheets)</button>
       </nav>
     </div>
 
     <div class="sidebar-footer">
       <div class="sync-badge">
-        <span><span class="status-dot dot-local" id="syncDot"></span><span id="syncStatusText">Mode Lokal</span></span>
-        <button class="btn btn-sm" onclick="syncNow()" title="Sinkronkan Cloud">🔄</button>
+        <span><span class="status-dot dot-local" id="syncDot"></span><span id="syncStatusText">Belum Terhubung</span></span>
+        <button class="btn btn-sm" onclick="syncWithGoogle(true)" title="Sync Real-Time Sekarang">🔄</button>
       </div>
-      <div class="sync-badge">
-        <span><span class="status-dot dot-local" id="driveDot"></span><span id="driveStatusText">Drive: Belum</span></span>
+
+      <div style="display:flex; gap:6px;" id="quickGoogleLinks">
+        <a id="btnOpenDriveRoot" class="btn btn-sm" style="flex:1; display:none;" target="_blank" rel="noopener noreferrer">📁 Drive</a>
+        <a id="btnOpenSheet" class="btn btn-sm" style="flex:1; display:none;" target="_blank" rel="noopener noreferrer">📊 Sheet</a>
       </div>
+
       <button class="btn btn-sm btn-primary" onclick="openModal('cloudModal')">
-        ⚙ Setup Cloud & Drive
+        ⚙ Hubungkan Drive & Sheet
       </button>
       <div style="display:flex; gap:6px;">
         <button class="btn btn-sm" style="flex:1" onclick="exportData()">⬇ Backup</button>
@@ -363,15 +357,18 @@
     </div>
 
     <div class="stats-row">
-      <div class="stat-card gold"><div><div class="stat-label">Folder</div><div class="stat-value" id="statFolders">0</div></div><span style="font-size:1.4rem;">📦</span></div>
-      <div class="stat-card accent"><div><div class="stat-label">Foto</div><div class="stat-value" id="statPhotos">0</div></div><span style="font-size:1.4rem;">🖼️</span></div>
-      <div class="stat-card teal"><div><div class="stat-label">File</div><div class="stat-value" id="statFiles">0</div></div><span style="font-size:1.4rem;">📄</span></div>
-      <div class="stat-card"><div><div class="stat-label">Link</div><div class="stat-value" id="statLinks">0</div></div><span style="font-size:1.4rem;">🔗</span></div>
+      <div class="stat-card gold"><div><div class="stat-label">Folder Drive</div><div class="stat-value" id="statFolders">0</div></div><span style="font-size:1.4rem;">📦</span></div>
+      <div class="stat-card accent"><div><div class="stat-label">Foto Drive</div><div class="stat-value" id="statPhotos">0</div></div><span style="font-size:1.4rem;">🖼️</span></div>
+      <div class="stat-card teal"><div><div class="stat-label">File Drive</div><div class="stat-value" id="statFiles">0</div></div><span style="font-size:1.4rem;">📄</span></div>
+      <div class="stat-card"><div><div class="stat-label">Link (Sheet)</div><div class="stat-value" id="statLinks">0</div></div><span style="font-size:1.4rem;">🔗</span></div>
     </div>
 
     <div class="drop-hint-bar">
-      <span>⚡ <strong>Drag & Drop Aktif:</strong> Tarik <strong>Foto atau File (PDF/ZIP/DOC)</strong> dari PC/Laptop ke layar ini untuk simpan ke Google Drive, atau seret kartu ke dalam <strong>Folder</strong>!</span>
-      <button class="btn btn-sm" onclick="openModal('cloudModal')">☁ Cloud & Drive</button>
+      <span>⚡ <strong>Live Sync Google Drive & Sheets:</strong> Buat folder otomatis terbuat di Drive, Link otomatis masuk tabel Sheet, & sinkron real-time!</span>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-sm" onclick="syncWithGoogle(true)">🔄 Sync</button>
+        <button class="btn btn-sm btn-primary" onclick="openModal('cloudModal')">⚙ Pengaturan</button>
+      </div>
     </div>
 
     <div class="breadcrumb" id="breadcrumb"></div>
@@ -392,12 +389,12 @@
   <!-- Modal Folder -->
   <div class="modal-backdrop" id="folderModal">
     <div class="modal">
-      <div class="modal-header"><h3>📦 Buat Folder Baru</h3><button class="close-btn" onclick="closeModal('folderModal')">&times;</button></div>
+      <div class="modal-header"><h3>📦 Buat Folder Baru (Otomatis di Drive)</h3><button class="close-btn" onclick="closeModal('folderModal')">&times;</button></div>
       <form onsubmit="saveFolder(event)">
-        <div class="form-group"><label>Nama Folder</label><input type="text" id="folderName" required placeholder="Contoh: Arsip Proyek 2026" /></div>
+        <div class="form-group"><label>Nama Folder</label><input type="text" id="folderName" required placeholder="Contoh: Proyek Gunpla 2026" /></div>
         <div class="modal-footer">
           <button type="button" class="btn" onclick="closeModal('folderModal')">Batal</button>
-          <button type="submit" class="btn btn-primary">Simpan</button>
+          <button type="submit" class="btn btn-primary">Buat di Drive</button>
         </div>
       </form>
     </div>
@@ -406,15 +403,13 @@
   <!-- Modal Foto -->
   <div class="modal-backdrop" id="photoModal">
     <div class="modal">
-      <div class="modal-header"><h3>🖼️ Upload Foto (Google Drive / Lokal)</h3><button class="close-btn" onclick="closeModal('photoModal')">&times;</button></div>
+      <div class="modal-header"><h3>🖼️ Upload Foto ke Folder Drive</h3><button class="close-btn" onclick="closeModal('photoModal')">&times;</button></div>
       <form onsubmit="savePhoto(event)">
-        <div class="form-group"><label>Judul Foto</label><input type="text" id="photoName" required placeholder="Contoh: Desain Chibi" /></div>
-        <div class="form-group"><label>Pilih File Foto (bisa banyak)</label><input type="file" id="photoFile" accept="image/*" multiple /></div>
-        <div class="form-group"><label>Atau URL Foto (opsional)</label><input type="url" id="photoUrl" placeholder="https://..." /></div>
-        <div class="form-group"><label>Catatan (opsional)</label><textarea id="photoDesc" rows="2"></textarea></div>
+        <div class="form-group"><label>Nama Foto (opsional, default nama file)</label><input type="text" id="photoName" placeholder="Contoh: Desain Chibi" /></div>
+        <div class="form-group"><label>Pilih File Foto (bisa banyak)</label><input type="file" id="photoFile" accept="image/*" required multiple /></div>
         <div class="modal-footer">
           <button type="button" class="btn" onclick="closeModal('photoModal')">Batal</button>
-          <button type="submit" class="btn btn-accent">Upload & Simpan</button>
+          <button type="submit" class="btn btn-accent">Upload ke Drive</button>
         </div>
       </form>
     </div>
@@ -423,11 +418,10 @@
   <!-- Modal File Dokumen -->
   <div class="modal-backdrop" id="fileModal">
     <div class="modal">
-      <div class="modal-header"><h3>📄 Upload File ke Google Drive</h3><button class="close-btn" onclick="closeModal('fileModal')">&times;</button></div>
+      <div class="modal-header"><h3>📄 Upload File ke Folder Drive</h3><button class="close-btn" onclick="closeModal('fileModal')">&times;</button></div>
       <form onsubmit="saveFile(event)">
-        <div class="form-group"><label>Nama File</label><input type="text" id="fileNameInput" placeholder="Kosongkan untuk pakai nama asli file" /></div>
-        <div class="form-group"><label>Pilih File (PDF, DOCX, XLSX, ZIP, dll — maks ~20MB)</label><input type="file" id="docFileInput" required multiple /></div>
-        <div class="form-group"><label>Catatan (opsional)</label><textarea id="fileDesc" rows="2"></textarea></div>
+        <div class="form-group"><label>Nama File (opsional, default nama file asli)</label><input type="text" id="fileNameInput" placeholder="Kosongkan untuk pakai nama asli" /></div>
+        <div class="form-group"><label>Pilih File (PDF, DOCX, XLSX, ZIP, dll — maks ~22MB)</label><input type="file" id="docFileInput" required multiple /></div>
         <div class="modal-footer">
           <button type="button" class="btn" onclick="closeModal('fileModal')">Batal</button>
           <button type="submit" class="btn btn-teal">Upload ke Drive</button>
@@ -439,14 +433,14 @@
   <!-- Modal Link -->
   <div class="modal-backdrop" id="linkModal">
     <div class="modal">
-      <div class="modal-header"><h3>🔗 Simpan Hyper-Link</h3><button class="close-btn" onclick="closeModal('linkModal')">&times;</button></div>
+      <div class="modal-header"><h3>🔗 Simpan Link (Otomatis ke Google Sheet)</h3><button class="close-btn" onclick="closeModal('linkModal')">&times;</button></div>
       <form onsubmit="saveLink(event)">
-        <div class="form-group"><label>Judul Link</label><input type="text" id="linkName" required placeholder="Contoh: Repository GitHub" /></div>
+        <div class="form-group"><label>Judul Link</label><input type="text" id="linkName" required placeholder="Contoh: Repo GitHub" /></div>
         <div class="form-group"><label>URL Website</label><input type="url" id="linkUrl" required placeholder="https://..." /></div>
         <div class="form-group"><label>Catatan (opsional)</label><textarea id="linkDesc" rows="2"></textarea></div>
         <div class="modal-footer">
           <button type="button" class="btn" onclick="closeModal('linkModal')">Batal</button>
-          <button type="submit" class="btn btn-primary">Simpan Link</button>
+          <button type="submit" class="btn btn-primary">Simpan ke Sheet</button>
         </div>
       </form>
     </div>
@@ -469,70 +463,42 @@
     <div class="modal modal-lg">
       <div class="modal-header"><h3 id="previewTitle">Preview</h3><button class="close-btn" onclick="closeModal('previewModal')">&times;</button></div>
       <img id="previewImage" class="preview-img-large" src="" alt="Preview" />
-      <p id="previewDesc" style="color:var(--text-muted); margin-bottom:12px;"></p>
       <div class="modal-footer" style="justify-content:center;">
-        <a id="openDriveBtn" class="btn" target="_blank" rel="noopener noreferrer" style="display:none">☁ Buka di Drive ↗</a>
+        <a id="openDriveBtn" class="btn" target="_blank" rel="noopener noreferrer">📁 Buka di Drive ↗</a>
         <a id="downloadPhotoBtn" class="btn btn-primary" target="_blank" download>⬇ Download</a>
         <button class="btn" onclick="closeModal('previewModal')">Tutup</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal Setup Cloud (Supabase + Google Drive Apps Script) -->
+  <!-- Modal Setup Google Drive & Sheets -->
   <div class="modal-backdrop" id="cloudModal">
     <div class="modal">
-      <div class="modal-header"><h3>⚙ Setup Cloud Sync & Google Drive</h3><button class="close-btn" onclick="closeModal('cloudModal')">&times;</button></div>
+      <div class="modal-header"><h3>⚙ Hubungkan Google Drive & Sheets</h3><button class="close-btn" onclick="closeModal('cloudModal')">&times;</button></div>
       <form onsubmit="saveCloudConfig(event)">
-        <h4 class="hud-font" style="color:var(--primary); margin-bottom:8px;">1. Sinkronisasi Folder & Link (Supabase)</h4>
-        <div class="form-group"><label>Supabase Project URL</label><input type="url" id="cfgUrl" placeholder="https://xxxxx.supabase.co" /></div>
-        <div class="form-group"><label>Supabase Publishable / Anon Key</label><input type="text" id="cfgKey" placeholder="sb_publishable_... atau eyJhbGci..." /></div>
-        <div class="form-group"><label>Kode Hangar Rahasia (sama di HP/Laptop/PC)</label><input type="text" id="cfgHangarId" placeholder="Contoh: GUNDAM-VAULT-2026" /></div>
-
-        <hr style="margin:14px 0; border:none; border-top:1px dashed var(--border);">
-
-        <h4 class="hud-font" style="color:var(--teal); margin-bottom:8px;">2. Penyimpanan Foto & File (Google Drive)</h4>
-        <div class="form-group"><label>Google Apps Script Web App URL</label><input type="url" id="cfgDriveUrl" placeholder="https://script.google.com/macros/s/.../exec" /></div>
-        <div class="form-group"><label>Token Rahasia Apps Script</label><input type="password" id="cfgDriveToken" placeholder="Sesuai SECRET_TOKEN di Code.gs" /></div>
-
-        <details style="text-align:left; font-size:0.78rem; background:var(--bg-panel); padding:10px; border-radius:8px; border:1px solid var(--border); margin-bottom:12px;">
-          <summary style="cursor:pointer; font-weight:700; color:var(--primary);">📋 Script SQL Supabase (Copy & Run)</summary>
-          <div class="code-box" id="sqlCode">create table if not exists public.hangar_items (
-  id text primary key,
-  hangar_id text not null,
-  type text not null,
-  parent_id text not null,
-  name text not null,
-  url text,
-  description text,
-  created_at bigint not null
-);
-
-alter table public.hangar_items add column if not exists drive_file_id text;
-alter table public.hangar_items add column if not exists download_url text;
-alter table public.hangar_items add column if not exists mime_type text;
-alter table public.hangar_items add column if not exists file_size bigint;
-
-alter table public.hangar_items enable row level security;
-drop policy if exists "Allow Hangar Access" on public.hangar_items;
-create policy "Allow Hangar Access" on public.hangar_items for all to anon, authenticated using (true) with check (true);</div>
-          <button type="button" class="btn btn-sm" onclick="copySql()">Salin SQL</button>
-        </details>
-
+        <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:14px;">
+          Cukup masukkan <strong>Web App URL</strong> dan <strong>Token Rahasia</strong> dari Google Apps Script Anda. Semua folder, foto, file, dan tabel link Google Sheet akan langsung aktif & real-time di semua perangkat!
+        </p>
+        <div class="form-group">
+          <label>Google Apps Script Web App URL</label>
+          <input type="url" id="cfgDriveUrl" required placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div class="form-group">
+          <label>Token Rahasia (SECRET_TOKEN di Code.gs)</label>
+          <input type="password" id="cfgDriveToken" required placeholder="Masukkan token rahasia Anda" />
+        </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-danger" onclick="disconnectCloud()">Reset</button>
-          <button type="submit" class="btn btn-primary">Simpan & Hubungkan</button>
+          <button type="button" class="btn btn-danger" onclick="disconnectCloud()">Putuskan</button>
+          <button type="submit" class="btn btn-primary">Hubungkan & Sync Real-Time</button>
         </div>
       </form>
     </div>
   </div>
 
   <script>
-    // Opsional: Isi default di sini sebelum push ke GitHub/Vercel agar langsung terhubung di semua device
-    // CATATAN KEAMANAN: Jangan menaruh token rahasia di repo GitHub PUBLIC! Gunakan repo PRIVATE atau isi via menu Setup di browser.
-    const DEFAULT_CLOUD_CONFIG = {
-      url: "",
-      key: "",
-      hangarId: "",
+    // OPSIONAL: Jika ingin langsung terhubung otomatis tanpa mengetik di tiap perangkat,
+    // Anda bisa mengisinya di sini (hanya jika repo GitHub bersifat PRIVATE).
+    const DEFAULT_GOOGLE_CONFIG = {
       driveUrl: "",
       driveToken: ""
     };
@@ -546,11 +512,12 @@ create policy "Allow Hangar Access" on public.hangar_items for all to anon, auth
       return `<svg viewBox="0 0 100 100" fill="none"><path d="M50 28L16 12L26 32L50 36L74 32L84 12L50 28Z" fill="#eab308" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/><rect x="44" y="20" width="12" height="14" rx="2" fill="${accentColor}" stroke="#0f172a" stroke-width="3"/><rect x="20" y="30" width="60" height="40" rx="14" fill="#ffffff" stroke="#0f172a" stroke-width="4"/><rect x="27" y="42" width="46" height="15" rx="6" fill="#0f172a"/><rect x="33" y="46" width="12" height="7" rx="3" fill="#22d3ee"/><rect x="55" y="46" width="12" height="7" rx="3" fill="#22d3ee"/><path d="M43 63H57L54 70H46L43 63Z" fill="${accentColor}" stroke="#0f172a" stroke-width="2.5"/><rect x="26" y="72" width="48" height="22" rx="8" fill="${mainColor}" stroke="#0f172a" stroke-width="4"/><rect x="33" y="77" width="10" height="6" rx="1" fill="#eab308"/><rect x="57" y="77" width="10" height="6" rx="1" fill="#eab308"/></svg>`;
     }
 
-    // --- INDEXEDDB ---
-    const DB_NAME = "SDHangarDriveDB";
+    // --- INDEXEDDB CACHE ---
+    const DB_NAME = "SDHangarGoogleRealtimeDB";
     const DB_VERSION = 1;
     const STORE_NAME = "items";
-    let db, supabaseClient = null, allItems = [], currentFolderId = "root", currentFilter = "all", draggedItemId = null, movingItemId = null;
+    let db, allItems = [], currentFolderId = "root", currentFilter = "all", draggedItemId = null, movingItemId = null;
+    let isBusy = false;
 
     function initDB() {
       return new Promise((resolve, reject) => {
@@ -569,6 +536,14 @@ create policy "Allow Hangar Access" on public.hangar_items for all to anon, auth
       const req = db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).getAll();
       req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error);
     });
+    const dbClearAndPutAll = (items) => new Promise((res, rej) => {
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      const store = tx.objectStore(STORE_NAME);
+      store.clear();
+      items.forEach(i => store.put(i));
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
     const dbPut = (item) => new Promise((res, rej) => {
       const req = db.transaction(STORE_NAME, "readwrite").objectStore(STORE_NAME).put(item);
       req.onsuccess = () => res(); req.onerror = () => rej(req.error);
@@ -578,41 +553,18 @@ create policy "Allow Hangar Access" on public.hangar_items for all to anon, auth
       req.onsuccess = () => res(); req.onerror = () => rej(req.error);
     });
 
-    // --- CLOUD & GOOGLE DRIVE CONFIG ---
-    function getCloudConfig() {
+    // --- KONFIGURASI GOOGLE APPS SCRIPT ---
+    function getGoogleConfig() {
       try {
-        const saved = localStorage.getItem("sd_hangar_full_cfg");
-        if (saved) return JSON.parse(saved);
+        const s = localStorage.getItem("sd_hangar_google_only_cfg");
+        if (s) return JSON.parse(s);
       } catch {}
-      return DEFAULT_CLOUD_CONFIG;
+      return DEFAULT_GOOGLE_CONFIG;
     }
 
-    function initCloudClient() {
-      const cfg = getCloudConfig();
-      document.getElementById("cfgUrl").value = cfg.url || "";
-      document.getElementById("cfgKey").value = cfg.key || "";
-      document.getElementById("cfgHangarId").value = cfg.hangarId || "";
-      document.getElementById("cfgDriveUrl").value = cfg.driveUrl || "";
-      document.getElementById("cfgDriveToken").value = cfg.driveToken || "";
-
-      const driveDot = document.getElementById("driveDot");
-      const driveTxt = document.getElementById("driveStatusText");
-      if (cfg.driveUrl && cfg.driveToken) {
-        driveDot.className = "status-dot dot-cloud";
-        driveTxt.textContent = "Drive: Terhubung";
-      } else {
-        driveDot.className = "status-dot dot-local";
-        driveTxt.textContent = "Drive: Belum";
-      }
-
-      if (cfg.url && cfg.key && cfg.hangarId && window.supabase?.createClient) {
-        supabaseClient = window.supabase.createClient(cfg.url, cfg.key);
-        setSyncStatus("cloud", `Cloud: ${cfg.hangarId}`);
-        return true;
-      }
-      supabaseClient = null;
-      setSyncStatus("local", "Mode Lokal");
-      return false;
+    function isGoogleConnected() {
+      const cfg = getGoogleConfig();
+      return !!(cfg.driveUrl && cfg.driveToken);
     }
 
     function setSyncStatus(state, text) {
@@ -620,156 +572,90 @@ create policy "Allow Hangar Access" on public.hangar_items for all to anon, auth
       document.getElementById("syncStatusText").textContent = text;
     }
 
+    function loadConfigUI() {
+      const cfg = getGoogleConfig();
+      document.getElementById("cfgDriveUrl").value = cfg.driveUrl || "";
+      document.getElementById("cfgDriveToken").value = cfg.driveToken || "";
+      if (isGoogleConnected()) {
+        setSyncStatus("cloud", "Live: Drive & Sheets");
+      } else {
+        setSyncStatus("local", "Mode Lokal (Belum Sync)");
+        document.getElementById("btnOpenDriveRoot").style.display = "none";
+        document.getElementById("btnOpenSheet").style.display = "none";
+      }
+    }
+
     async function saveCloudConfig(e) {
       e.preventDefault();
       const cfg = {
-        url: document.getElementById("cfgUrl").value.trim(),
-        key: document.getElementById("cfgKey").value.trim(),
-        hangarId: document.getElementById("cfgHangarId").value.trim(),
         driveUrl: document.getElementById("cfgDriveUrl").value.trim(),
         driveToken: document.getElementById("cfgDriveToken").value.trim()
       };
-      localStorage.setItem("sd_hangar_full_cfg", JSON.stringify(cfg));
-      const hasCloud = initCloudClient();
+      localStorage.setItem("sd_hangar_google_only_cfg", JSON.stringify(cfg));
+      loadConfigUI();
       closeModal("cloudModal");
-      if (hasCloud) await syncNow(true);
-      else showToast("⚙️ Pengaturan disimpan!");
+      await syncWithGoogle(true);
     }
 
     function disconnectCloud() {
-      localStorage.removeItem("sd_hangar_full_cfg");
-      initCloudClient();
+      localStorage.removeItem("sd_hangar_google_only_cfg");
+      loadConfigUI();
       closeModal("cloudModal");
-      showToast("Koneksi Cloud & Drive direset.");
+      showToast("Koneksi Google Drive & Sheets diputuskan.");
     }
 
-    // --- GOOGLE DRIVE BRIDGE UPLOAD & DELETE ---
-    function fileToRawBase64(file) {
-      return new Promise((resolve, reject) => {
-        const r = new FileReader();
-        r.onload = () => resolve(r.result.split(",")[1]);
-        r.onerror = reject;
-        r.readAsDataURL(file);
-      });
-    }
-
-    function fileToDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const r = new FileReader();
-        r.onload = () => resolve(r.result);
-        r.onerror = reject;
-        r.readAsDataURL(file);
-      });
-    }
-
-    async function uploadToGoogleDrive(file) {
-      const cfg = getCloudConfig();
-      if (!cfg.driveUrl || !cfg.driveToken) return null;
-
-      if (file.size > 22 * 1024 * 1024) {
-        throw new Error("Ukuran file melebihi batas 22MB Apps Script.");
+    async function callGoogleScript(payload) {
+      const cfg = getGoogleConfig();
+      if (!cfg.driveUrl || !cfg.driveToken) {
+        throw new Error("Google Apps Script belum dihubungkan.");
       }
-
-      const base64 = await fileToRawBase64(file);
       const res = await fetch(cfg.driveUrl, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          token: cfg.driveToken,
-          action: "upload",
-          fileName: file.name,
-          mimeType: file.type || "application/octet-stream",
-          base64
-        })
+        body: JSON.stringify({ token: cfg.driveToken, ...payload })
       });
       const json = await res.json();
-      if (!json.ok) throw new Error(json.error || "Upload Drive gagal");
+      if (!json.ok) throw new Error(json.error || "Terjadi kesalahan di Google Script");
       return json;
     }
 
-    async function deleteFromGoogleDrive(fileId) {
-      const cfg = getCloudConfig();
-      if (!cfg.driveUrl || !cfg.driveToken || !fileId) return;
+    // --- REAL-TIME SYNC ---
+    async function syncWithGoogle(showFeedback = false) {
+      if (!isGoogleConnected() || isBusy) return;
+      isBusy = true;
+      setSyncStatus("syncing", "Menyinkronkan...");
       try {
-        await fetch(cfg.driveUrl, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ token: cfg.driveToken, action: "delete", fileId })
-        });
-      } catch (e) { console.error(e); }
-    }
+        const res = await callGoogleScript({ action: "sync" });
+        allItems = res.items || [];
+        await dbClearAndPutAll(allItems);
 
-    // --- SUPABASE SYNC ---
-    function toCloudRow(item, hangarId) {
-      return {
-        id: item.id,
-        hangar_id: hangarId,
-        type: item.type,
-        parent_id: item.parentId,
-        name: item.name,
-        url: item.url || null,
-        description: item.description || null,
-        drive_file_id: item.driveFileId || null,
-        download_url: item.downloadUrl || null,
-        mime_type: item.mimeType || null,
-        file_size: item.fileSize || null,
-        created_at: item.createdAt
-      };
-    }
-
-    async function pushItemToCloud(item) {
-      const cfg = getCloudConfig();
-      if (!supabaseClient || !cfg.hangarId) return;
-      setSyncStatus("syncing", "Sync...");
-      const { error } = await supabaseClient.from("hangar_items").upsert(toCloudRow(item, cfg.hangarId));
-      if (error) showToast("⚠️ Sync error: " + error.message);
-      setSyncStatus("cloud", `Cloud: ${cfg.hangarId}`);
-    }
-
-    async function deleteIdsFromCloud(ids) {
-      const cfg = getCloudConfig();
-      if (!supabaseClient || !cfg.hangarId || ids.length === 0) return;
-      await supabaseClient.from("hangar_items").delete().eq("hangar_id", cfg.hangarId).in("id", ids);
-    }
-
-    async function syncNow(pushLocal = false) {
-      const cfg = getCloudConfig();
-      if (!supabaseClient || !cfg.hangarId) {
-        showToast("Supabase belum diatur.");
-        return;
-      }
-      setSyncStatus("syncing", "Sinkronisasi...");
-      try {
-        if (pushLocal) {
-          const localItems = await dbGetAll();
-          if (localItems.length > 0) {
-            await supabaseClient.from("hangar_items").upsert(localItems.map(i => toCloudRow(i, cfg.hangarId)));
-          }
+        if (res.rootFolderUrl) {
+          const dBtn = document.getElementById("btnOpenDriveRoot");
+          dBtn.href = res.rootFolderUrl;
+          dBtn.style.display = "inline-flex";
         }
-        const { data, error } = await supabaseClient.from("hangar_items").select("*").eq("hangar_id", cfg.hangarId);
-        if (error) throw error;
+        if (res.sheetUrl) {
+          const sBtn = document.getElementById("btnOpenSheet");
+          sBtn.href = res.sheetUrl;
+          sBtn.style.display = "inline-flex";
+        }
 
-        for (const r of data) {
-          await dbPut({
-            id: r.id, type: r.type, parentId: r.parent_id, name: r.name,
-            url: r.url || "", description: r.description || "",
-            driveFileId: r.drive_file_id || "", downloadUrl: r.download_url || "",
-            mimeType: r.mime_type || "", fileSize: r.file_size || 0,
-            createdAt: Number(r.created_at)
-          });
+        // Jika folder aktif ternyata sudah dihapus di Drive, kembali ke root
+        if (currentFolderId !== "root" && !allItems.some(i => i.id === currentFolderId && i.type === "folder")) {
+          currentFolderId = "root";
         }
-        if (!pushLocal) {
-          const cloudIds = new Set(data.map(r => r.id));
-          for (const loc of await dbGetAll()) {
-            if (!cloudIds.has(loc.id)) await dbDelete(loc.id);
-          }
-        }
-        setSyncStatus("cloud", `Cloud: ${cfg.hangarId}`);
-        await refreshData(false);
-        showToast("🤖 Data tersinkronisasi!");
+
+        setSyncStatus("cloud", "Live: Drive & Sheets");
+        renderStats();
+        renderBreadcrumb();
+        renderItems();
+        if (showFeedback) showToast("🔄 Tersinkronisasi real-time dengan Drive & Sheets!");
       } catch (err) {
-        setSyncStatus("local", "Error Sync");
-        showToast("⚠️ Error: " + err.message);
+        console.error(err);
+        setSyncStatus("local", "Gagal Sync");
+        if (showFeedback) showToast("⚠️ " + err.message);
+      } finally {
+        isBusy = false;
       }
     }
 
@@ -797,25 +683,20 @@ create policy "Allow Hangar Access" on public.hangar_items for all to anon, auth
       clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove("show"), 3500);
     }
 
-    function compressImageToBase64(file) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const raw = e.target.result;
-          if (file.type === "image/gif" || file.type === "image/svg+xml" || file.size < 300 * 1024) return resolve(raw);
-          const img = new Image();
-          img.onload = () => {
-            const MAX_W = 1280;
-            let w = img.width, h = img.height;
-            if (w > MAX_W) { h = Math.round(h * (MAX_W / w)); w = MAX_W; }
-            const c = document.createElement("canvas"); c.width = w; c.height = h;
-            c.getContext("2d").drawImage(img, 0, 0, w, h);
-            resolve(c.toDataURL("image/jpeg", 0.82));
-          };
-          img.onerror = () => resolve(raw);
-          img.src = raw;
-        };
-        reader.readAsDataURL(file);
+    function fileToRawBase64(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result.split(",")[1]);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(file);
       });
     }
 
@@ -844,81 +725,87 @@ create policy "Allow Hangar Access" on public.hangar_items for all to anon, auth
     }
     function navigateToFolder(id) { currentFolderId = id; renderBreadcrumb(); renderItems(); }
 
-    // --- UPLOAD PROCESSOR (DRIVE + FALLBACK LOKAL) ---
-    async function processUploadFiles(files, customTitle = "", customDesc = "") {
-      const cfg = getCloudConfig();
-      const useDrive = !!(cfg.driveUrl && cfg.driveToken);
-
-      for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        const isImg = file.type.startsWith("image/");
-        const cleanName = customTitle
-          ? (files.length === 1 ? customTitle : `${customTitle} (${i + 1})`)
-          : file.name;
-
-        let item = {
-          id: generateId(),
-          type: isImg ? "photo" : "file",
-          parentId: currentFolderId,
-          name: cleanName,
-          description: customDesc,
-          mimeType: file.type || "application/octet-stream",
-          fileSize: file.size,
-          createdAt: Date.now() + i
-        };
-
-        if (useDrive) {
-          showToast(`☁ Mengupload "${file.name}" ke Google Drive...`);
-          const driveRes = await uploadToGoogleDrive(file);
-          item.driveFileId = driveRes.fileId;
-          item.url = isImg ? driveRes.thumbUrl : driveRes.viewUrl;
-          item.downloadUrl = driveRes.downloadUrl;
-          if (!item.description) item.description = "Tersimpan di Google Drive";
-        } else {
-          if (!isImg && file.size > 3 * 1024 * 1024) {
-            alert(`File "${file.name}" > 3MB. Hubungkan Google Drive di menu Setup Cloud & Drive agar bisa menyimpan file besar!`);
-            continue;
-          }
-          item.url = isImg ? await compressImageToBase64(file) : await fileToDataUrl(file);
-          item.downloadUrl = item.url;
-        }
-
-        await dbPut(item);
-        await pushItemToCloud(item);
-      }
-      await refreshData(false);
-      showToast(useDrive ? `✅ Berhasil disimpan ke Google Drive!` : `✅ Tersimpan di Hangar Lokal!`);
-    }
-
-    // --- CRUD ---
+    // --- CRUD REAL-TIME KE GOOGLE DRIVE & SHEETS ---
     async function saveFolder(e) {
       e.preventDefault();
       const name = document.getElementById("folderName").value.trim();
       if (!name) return;
-      const item = { id: generateId(), type: "folder", parentId: currentFolderId, name, createdAt: Date.now() };
-      await dbPut(item); await pushItemToCloud(item);
-      e.target.reset(); closeModal("folderModal"); await refreshData(false);
-      showToast(`📦 Folder "${name}" dibuat!`);
+      closeModal("folderModal");
+      e.target.reset();
+
+      if (isGoogleConnected()) {
+        try {
+          isBusy = true;
+          setSyncStatus("syncing", "Membuat Folder di Drive...");
+          const res = await callGoogleScript({ action: "createFolder", parentId: currentFolderId, name });
+          await dbPut(res.item);
+          allItems.push(res.item);
+          setSyncStatus("cloud", "Live: Drive & Sheets");
+          showToast(`📦 Folder "${name}" langsung dibuat di Google Drive!`);
+        } catch (err) {
+          alert("Gagal buat folder di Drive: " + err.message);
+        } finally { isBusy = false; }
+      } else {
+        const item = { id: generateId(), type: "folder", parentId: currentFolderId, name, createdAt: Date.now() };
+        await dbPut(item); allItems.push(item);
+        showToast(`📦 Folder "${name}" disimpan lokal.`);
+      }
+      renderStats(); renderItems();
+    }
+
+    async function processUploadFiles(files, customName = "") {
+      const online = isGoogleConnected();
+      isBusy = true;
+      try {
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          const displayName = customName ? (files.length === 1 ? customName : `${customName} (${i + 1})`) : file.name;
+
+          if (online) {
+            if (file.size > 22 * 1024 * 1024) {
+              alert(`File "${file.name}" melebihi batas 22MB Apps Script.`);
+              continue;
+            }
+            setSyncStatus("syncing", `Mengupload ${i + 1}/${files.length}...`);
+            showToast(`☁ Mengupload "${file.name}" ke Google Drive...`);
+            const base64 = await fileToRawBase64(file);
+            const res = await callGoogleScript({
+              action: "uploadFile",
+              parentId: currentFolderId,
+              fileName: customName ? `${displayName}${file.name.includes('.') ? '.' + file.name.split('.').pop() : ''}` : file.name,
+              displayName,
+              mimeType: file.type || "application/octet-stream",
+              base64
+            });
+            await dbPut(res.item);
+            allItems.push(res.item);
+          } else {
+            const isImg = file.type.startsWith("image/");
+            const dataUrl = await fileToDataUrl(file);
+            const item = {
+              id: generateId(), type: isImg ? "photo" : "file", parentId: currentFolderId,
+              name: displayName, url: dataUrl, downloadUrl: dataUrl, fileSize: file.size, createdAt: Date.now() + i
+            };
+            await dbPut(item);
+            allItems.push(item);
+          }
+        }
+        if (online) setSyncStatus("cloud", "Live: Drive & Sheets");
+        renderStats(); renderItems();
+        showToast(online ? "✅ File masuk ke folder Google Drive!" : "✅ Tersimpan lokal.");
+      } catch (err) {
+        alert("Gagal upload: " + err.message);
+      } finally {
+        isBusy = false;
+      }
     }
 
     async function savePhoto(e) {
       e.preventDefault();
       const name = document.getElementById("photoName").value.trim();
       const files = Array.from(document.getElementById("photoFile").files);
-      const urlInput = document.getElementById("photoUrl").value.trim();
-      const desc = document.getElementById("photoDesc").value.trim();
       closeModal("photoModal");
-      try {
-        if (files.length > 0) {
-          await processUploadFiles(files, name, desc);
-        } else if (urlInput && isSafeUrl(urlInput, false)) {
-          const item = { id: generateId(), type: "photo", parentId: currentFolderId, name, url: urlInput, downloadUrl: urlInput, description: desc, createdAt: Date.now() };
-          await dbPut(item); await pushItemToCloud(item); await refreshData(false);
-          showToast("🖼️ Foto URL tersimpan!");
-        } else {
-          alert("Pilih foto atau masukkan URL valid.");
-        }
-      } catch (err) { alert("Gagal upload: " + err.message); }
+      if (files.length > 0) await processUploadFiles(files, name);
       e.target.reset();
     }
 
@@ -926,12 +813,8 @@ create policy "Allow Hangar Access" on public.hangar_items for all to anon, auth
       e.preventDefault();
       const name = document.getElementById("fileNameInput").value.trim();
       const files = Array.from(document.getElementById("docFileInput").files);
-      const desc = document.getElementById("fileDesc").value.trim();
-      if (files.length === 0) return;
       closeModal("fileModal");
-      try {
-        await processUploadFiles(files, name, desc);
-      } catch (err) { alert("Gagal upload file: " + err.message); }
+      if (files.length > 0) await processUploadFiles(files, name);
       e.target.reset();
     }
 
@@ -939,18 +822,64 @@ create policy "Allow Hangar Access" on public.hangar_items for all to anon, auth
       e.preventDefault();
       const name = document.getElementById("linkName").value.trim();
       const url = document.getElementById("linkUrl").value.trim();
-      const desc = document.getElementById("linkDesc").value.trim();
+      const description = document.getElementById("linkDesc").value.trim();
       if (!isSafeUrl(url, false)) return alert("URL harus diawali http:// atau https://");
-      const item = { id: generateId(), type: "link", parentId: currentFolderId, name, url, description: desc, createdAt: Date.now() };
-      await dbPut(item); await pushItemToCloud(item);
-      e.target.reset(); closeModal("linkModal"); await refreshData(false);
-      showToast("🔗 Link tersimpan!");
+      closeModal("linkModal");
+      e.target.reset();
+
+      const tempId = "lnk_" + Date.now();
+      if (isGoogleConnected()) {
+        try {
+          isBusy = true;
+          setSyncStatus("syncing", "Menyimpan ke Sheet...");
+          const res = await callGoogleScript({
+            action: "saveLink", id: tempId, parentId: currentFolderId, name, url, description, createdAt: Date.now()
+          });
+          await dbPut(res.item);
+          allItems.push(res.item);
+          setSyncStatus("cloud", "Live: Drive & Sheets");
+          showToast("🔗 Link otomatis masuk ke tabel Google Sheet!");
+        } catch (err) {
+          alert("Gagal simpan link ke Sheet: " + err.message);
+        } finally { isBusy = false; }
+      } else {
+        const item = { id: tempId, type: "link", parentId: currentFolderId, name, url, description, createdAt: Date.now() };
+        await dbPut(item); allItems.push(item);
+        showToast("🔗 Link disimpan lokal.");
+      }
+      renderStats(); renderItems();
+    }
+
+    async function renameItem(id, event) {
+      if (event) event.stopPropagation();
+      const target = allItems.find(i => i.id === id);
+      if (!target) return;
+      const newName = prompt("Ganti nama:", target.name);
+      if (!newName || newName.trim() === "" || newName.trim() === target.name) return;
+      const clean = newName.trim();
+
+      if (isGoogleConnected()) {
+        try {
+          isBusy = true;
+          setSyncStatus("syncing", "Mengubah nama...");
+          await callGoogleScript({ action: "renameItem", id: target.id, type: target.type, newName: clean });
+          setSyncStatus("cloud", "Live: Drive & Sheets");
+        } catch (err) {
+          alert("Gagal ubah nama: " + err.message);
+          isBusy = false;
+          return;
+        } finally { isBusy = false; }
+      }
+      target.name = clean;
+      await dbPut(target);
+      renderBreadcrumb(); renderItems();
+      showToast("✏️ Nama berhasil diperbarui!");
     }
 
     async function deleteItem(id, event) {
       if (event) event.stopPropagation();
       const target = allItems.find(i => i.id === id);
-      if (!target || !confirm(`Hapus "${target.name}"?`)) return;
+      if (!target || !confirm(`Hapus "${target.name}"? (Juga akan dihapus dari Drive / Sheet)`)) return;
 
       const toDelete = [target];
       if (target.type === "folder") {
@@ -958,13 +887,25 @@ create policy "Allow Hangar Access" on public.hangar_items for all to anon, auth
         collect(id);
       }
 
-      for (const item of toDelete) {
-        await dbDelete(item.id);
-        if (item.driveFileId) await deleteFromGoogleDrive(item.driveFileId);
+      if (isGoogleConnected()) {
+        try {
+          isBusy = true;
+          setSyncStatus("syncing", "Menghapus...");
+          const childLinkIds = toDelete.filter(x => x.type === "link" && x.id !== target.id).map(x => x.id);
+          await callGoogleScript({ action: "deleteItem", id: target.id, type: target.type, childLinkIds });
+          setSyncStatus("cloud", "Live: Drive & Sheets");
+        } catch (err) {
+          alert("Gagal menghapus di Google: " + err.message);
+          isBusy = false;
+          return;
+        } finally { isBusy = false; }
       }
-      await deleteIdsFromCloud(toDelete.map(x => x.id));
-      await refreshData(false);
-      showToast("🗑 Item dihapus.");
+
+      const delSet = new Set(toDelete.map(x => x.id));
+      for (const delId of delSet) await dbDelete(delId);
+      allItems = allItems.filter(i => !delSet.has(i.id));
+      renderStats(); renderItems();
+      showToast("🗑 Berhasil dihapus!");
     }
 
     // --- MOVE & DRAG DROP ---
@@ -982,9 +923,24 @@ create policy "Allow Hangar Access" on public.hangar_items for all to anon, auth
       const item = allItems.find(i => i.id === itemId);
       if (!item || item.parentId === targetFolderId) return;
       if (item.type === "folder" && isDescendant(targetFolderId, item.id)) return showToast("⚠️ Tidak bisa pindah ke dalam diri sendiri!");
+
+      if (isGoogleConnected()) {
+        try {
+          isBusy = true;
+          setSyncStatus("syncing", "Memindahkan di Drive/Sheet...");
+          await callGoogleScript({ action: "moveItem", id: item.id, type: item.type, targetParentId: targetFolderId });
+          setSyncStatus("cloud", "Live: Drive & Sheets");
+        } catch (err) {
+          alert("Gagal memindahkan: " + err.message);
+          isBusy = false;
+          return;
+        } finally { isBusy = false; }
+      }
+
       item.parentId = targetFolderId;
-      await dbPut(item); await pushItemToCloud(item); await refreshData(false);
-      showToast(`🚀 "${item.name}" dipindahkan!`);
+      await dbPut(item);
+      renderStats(); renderItems();
+      showToast(`🚀 "${item.name}" dipindahkan di Google Drive/Sheet!`);
     }
 
     function openMoveModal(itemId, e) {
@@ -1034,7 +990,7 @@ create policy "Allow Hangar Access" on public.hangar_items for all to anon, auth
       const files = Array.from(e.dataTransfer.files || []);
       if (files.length === 0) return;
       e.preventDefault();
-      try { await processUploadFiles(files); } catch (err) { alert("Gagal upload: " + err.message); }
+      await processUploadFiles(files);
     });
 
     // --- RENDER ---
@@ -1043,14 +999,12 @@ create policy "Allow Hangar Access" on public.hangar_items for all to anon, auth
       if (!p) return;
       document.getElementById("previewTitle").textContent = p.name;
       document.getElementById("previewImage").src = p.url;
-      document.getElementById("previewDesc").textContent = p.description || "";
-      const dl = document.getElementById("downloadPhotoBtn");
-      dl.href = p.downloadUrl || p.url;
-      dl.download = p.name || "photo";
+      document.getElementById("downloadPhotoBtn").href = p.downloadUrl || p.url;
+      document.getElementById("downloadPhotoBtn").download = p.name || "photo";
       const drvBtn = document.getElementById("openDriveBtn");
-      if (p.driveFileId) {
+      if (p.driveUrl) {
         drvBtn.style.display = "inline-flex";
-        drvBtn.href = `https://drive.google.com/file/d/${p.driveFileId}/view`;
+        drvBtn.href = p.driveUrl;
       } else {
         drvBtn.style.display = "none";
       }
@@ -1095,7 +1049,7 @@ create policy "Allow Hangar Access" on public.hangar_items for all to anon, auth
       filtered.sort((a, b) => (a.type === "folder" && b.type !== "folder" ? -1 : a.type !== "folder" && b.type === "folder" ? 1 : b.createdAt - a.createdAt));
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state"><div style="width:72px;height:72px;margin:0 auto 10px;">${getChibiSvg(unit)}</div><h3 class="hud-font">HANGAR KOSONG!</h3><p style="font-size:0.88rem;margin-top:4px;">Tarik Foto / File apa saja ke layar ini untuk menyimpannya!</p></div>`;
+        grid.innerHTML = `<div class="empty-state"><div style="width:72px;height:72px;margin:0 auto 10px;">${getChibiSvg(unit)}</div><h3 class="hud-font">HANGAR KOSONG!</h3><p style="font-size:0.88rem;margin-top:4px;">Tarik Foto / File apa saja ke layar ini atau klik tombol di atas!</p></div>`;
         return;
       }
 
@@ -1110,7 +1064,10 @@ create policy "Allow Hangar Access" on public.hangar_items for all to anon, auth
               </div>
               <div class="card-actions" style="padding:8px 0 0;background:transparent;">
                 <button class="btn btn-sm" onclick="openMoveModal('${item.id}',event)">Pindah</button>
-                <button class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}',event)">Hapus</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn btn-sm" onclick="renameItem('${item.id}',event)" title="Rename">✎</button>
+                  <button class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}',event)">🗑</button>
+                </div>
               </div>
             </div>`;
         }
@@ -1120,32 +1077,36 @@ create policy "Allow Hangar Access" on public.hangar_items for all to anon, auth
           return `
             <div class="card" draggable="true" ondragstart="handleCardDragStart(event,'${item.id}')" ondragend="handleCardDragEnd(event)">
               <span class="badge-mecha">OPTIC-DATA</span>
-              ${item.driveFileId ? `<span class="badge-drive">DRIVE</span>` : ""}
+              ${item.driveUrl ? `<span class="badge-drive">DRIVE</span>` : ""}
               <div class="photo-thumb-wrap" onclick="openPreview('${item.id}')"><img src="${escapeHtml(src)}" alt="${escapeHtml(item.name)}" loading="lazy" /></div>
-              <div class="card-body"><div class="card-title">${escapeHtml(item.name)}</div>${item.description ? `<div class="card-desc">${escapeHtml(item.description)}</div>` : ""}</div>
+              <div class="card-body"><div class="card-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div></div>
               <div class="card-actions">
                 <button class="btn btn-sm" onclick="openMoveModal('${item.id}',event)">Pindah</button>
-                <div style="display:flex;gap:4px;"><button class="btn btn-sm btn-primary" onclick="openPreview('${item.id}')">Lihat</button><button class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}',event)">🗑</button></div>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn btn-sm btn-primary" onclick="openPreview('${item.id}')">Lihat</button>
+                  <button class="btn btn-sm" onclick="renameItem('${item.id}',event)" title="Rename">✎</button>
+                  <button class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}',event)">🗑</button>
+                </div>
               </div>
             </div>`;
         }
 
         if (item.type === "file") {
-          const safeHref = isSafeUrl(item.url, true) ? item.url : "#";
+          const safeHref = isSafeUrl(item.driveUrl || item.url, true) ? (item.driveUrl || item.url) : "#";
           const safeDl = isSafeUrl(item.downloadUrl || item.url, true) ? (item.downloadUrl || item.url) : "#";
           return `
             <div class="card" draggable="true" ondragstart="handleCardDragStart(event,'${item.id}')" ondragend="handleCardDragEnd(event)">
               <span class="badge-mecha" style="background:var(--teal);">DATA-FILE</span>
-              ${item.driveFileId ? `<span class="badge-drive">DRIVE</span>` : ""}
+              ${item.driveUrl ? `<span class="badge-drive">DRIVE</span>` : ""}
               <div class="file-hero">
-                <span style="font-size:2.4rem;">📄</span>
-                <span style="font-size:0.72rem;font-weight:700;color:var(--teal);">${escapeHtml(formatBytes(item.fileSize) || "DOKUMEN")}</span>
+                <span style="font-size:2.3rem;">📄</span>
+                <span style="font-size:0.72rem;font-weight:700;color:var(--teal);">${escapeHtml(formatBytes(item.fileSize) || "FILE")}</span>
               </div>
-              <div class="card-body"><div class="card-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>${item.description ? `<div class="card-desc">${escapeHtml(item.description)}</div>` : ""}</div>
+              <div class="card-body"><div class="card-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div></div>
               <div class="card-actions">
                 <button class="btn btn-sm" onclick="openMoveModal('${item.id}',event)">Pindah</button>
                 <div style="display:flex;gap:4px;">
-                  ${item.driveFileId ? `<a class="btn btn-sm btn-teal" href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer">Buka</a>` : ""}
+                  <a class="btn btn-sm btn-teal" href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer">Buka</a>
                   <a class="btn btn-sm btn-primary" href="${escapeHtml(safeDl)}" target="_blank" download="${escapeHtml(item.name)}">⬇</a>
                   <button class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}',event)">🗑</button>
                 </div>
@@ -1157,14 +1118,18 @@ create policy "Allow Hangar Access" on public.hangar_items for all to anon, auth
         return `
           <div class="card" draggable="true" ondragstart="handleCardDragStart(event,'${item.id}')" ondragend="handleCardDragEnd(event)">
             <div class="card-body" style="padding-top:34px;">
-              <span class="badge-mecha" style="background:var(--primary);">HYPER-LINK</span>
-              <div class="card-title">${escapeHtml(item.name)}</div>
+              <span class="badge-mecha" style="background:var(--primary);">SHEET-LINK</span>
+              <div class="card-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>
               <a class="link-url" href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.url)}</a>
               ${item.description ? `<div class="card-desc">${escapeHtml(item.description)}</div>` : ""}
             </div>
             <div class="card-actions">
               <button class="btn btn-sm" onclick="openMoveModal('${item.id}',event)">Pindah</button>
-              <div style="display:flex;gap:4px;"><a class="btn btn-sm btn-primary" href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer">Buka ↗</a><button class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}',event)">🗑</button></div>
+              <div style="display:flex;gap:4px;">
+                <a class="btn btn-sm btn-primary" href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer">Buka ↗</a>
+                <button class="btn btn-sm" onclick="renameItem('${item.id}',event)" title="Rename">✎</button>
+                <button class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}',event)">🗑</button>
+              </div>
             </div>
           </div>`;
       }).join("");
@@ -1181,25 +1146,40 @@ create policy "Allow Hangar Access" on public.hangar_items for all to anon, auth
       const f = e.target.files[0]; if (!f) return;
       try {
         const arr = JSON.parse(await f.text());
-        for (const item of arr) { if (item.id && item.type) { await dbPut(item); await pushItemToCloud(item); } }
-        await refreshData(false); showToast("⬆ Backup direstore!");
+        for (const item of arr) { if (item.id && item.type) await dbPut(item); }
+        allItems = await dbGetAll();
+        renderStats(); renderBreadcrumb(); renderItems();
+        showToast("⬆ Backup lokal direstore!");
       } catch (err) { alert("Error: " + err.message); }
       e.target.value = "";
     }
 
-    function copySql() { navigator.clipboard.writeText(document.getElementById("sqlCode").textContent); showToast("📋 SQL disalin!"); }
-    async function refreshData(sync = false) {
-      if (sync && supabaseClient) return syncNow(false);
-      allItems = await dbGetAll(); renderStats(); renderBreadcrumb(); renderItems();
-    }
+    // --- AUTO REAL-TIME POLLING SETIAP 12 DETIK ---
+    setInterval(() => {
+      if (document.visibilityState === "visible" && isGoogleConnected() && !isBusy) {
+        syncWithGoogle(false);
+      }
+    }, 12000);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && isGoogleConnected() && !isBusy) {
+        syncWithGoogle(false);
+      }
+    });
 
     (async function boot() {
       const unit = localStorage.getItem("sd_hangar_unit") || "rx78";
       const map = { rx78: 0, zaku: 1, strike: 2 };
       setUnitTheme(unit, document.querySelectorAll(".unit-btn")[map[unit] || 0]);
+
       await initDB();
-      const hasCloud = initCloudClient();
-      await refreshData(hasCloud);
+      allItems = await dbGetAll();
+      renderStats(); renderBreadcrumb(); renderItems();
+
+      loadConfigUI();
+      if (isGoogleConnected()) {
+        await syncWithGoogle(false);
+      }
     })();
   </script>
 </body>
