@@ -66,6 +66,115 @@
       overflow-x: hidden;
     }
 
+    /* === ANIMASI KARAKTER CHIBI GUNDAM === */
+    @keyframes floatBot {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes shadowPulse {
+      0%, 100% { transform: scaleX(1); opacity: 0.22; }
+      50% { transform: scaleX(0.84); opacity: 0.12; }
+    }
+    @keyframes chibiBlink {
+      0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+      46%, 94% { transform: scaleY(0.12); }
+    }
+    @keyframes chibiWave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-18deg); }
+      50% { transform: rotate(6deg); }
+      75% { transform: rotate(-14deg); }
+    }
+    @keyframes monoEyeScan {
+      0%, 100% { transform: translateX(0px); }
+      25% { transform: translateX(-14px); }
+      75% { transform: translateX(14px); }
+    }
+    @keyframes sparkleTwinkle {
+      0%, 100% { transform: scale(0.75) rotate(0deg); opacity: 0.45; }
+      50% { transform: scale(1.15) rotate(20deg); opacity: 1; }
+    }
+    @keyframes chibiPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.1) rotate(-4deg); }
+      70% { transform: scale(0.96) rotate(3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* Pose Berjalan */
+    @keyframes walkPace {
+      0%, 100% { transform: translateX(-8px); }
+      50% { transform: translateX(10px); }
+    }
+    @keyframes walkBob {
+      0%, 50%, 100% { transform: translateY(0px); }
+      25%, 75% { transform: translateY(-5px); }
+    }
+    @keyframes legSwingL {
+      0%, 100% { transform: rotate(-22deg); }
+      50% { transform: rotate(22deg); }
+    }
+    @keyframes legSwingR {
+      0%, 100% { transform: rotate(22deg); }
+      50% { transform: rotate(-22deg); }
+    }
+    @keyframes armSwingL {
+      0%, 100% { transform: rotate(20deg); }
+      50% { transform: rotate(-18deg); }
+    }
+    @keyframes armSwingR {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(20deg); }
+    }
+    @keyframes dustPuff {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 0.8; }
+      100% { transform: translate(-18px, -8px) scale(1.3); opacity: 0; }
+    }
+
+    /* Pose Bersila */
+    @keyframes sitSway {
+      0%, 100% { transform: rotate(-1.5deg) translateY(0px); }
+      50% { transform: rotate(1.5deg) translateY(-2px); }
+    }
+
+    /* Pose Tidur */
+    @keyframes sleepBreathe {
+      0%, 100% { transform: scaleY(1) translateY(0px); }
+      50% { transform: scaleY(1.03) translateY(-1.5px); }
+    }
+    @keyframes zzzFloat1 {
+      0% { transform: translate(0, 6px) scale(0.6); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translate(12px, -22px) scale(1.15); opacity: 0; }
+    }
+    @keyframes zzzFloat2 {
+      0%, 25% { transform: translate(0, 6px) scale(0.5); opacity: 0; }
+      55% { opacity: 0.95; }
+      100% { transform: translate(16px, -26px) scale(1.1); opacity: 0; }
+    }
+
+    .chibi-float { animation: floatBot 2.8s ease-in-out infinite; }
+    .chibi-shadow { transform-origin: 75px 140px; animation: shadowPulse 2.8s ease-in-out infinite; }
+    .chibi-eyes { transform-origin: 75px 48px; animation: chibiBlink 4.6s infinite; }
+    .chibi-wave-arm { transform-origin: 106px 80px; animation: chibiWave 2.2s ease-in-out infinite; }
+    .chibi-monoeye { animation: monoEyeScan 3.4s ease-in-out infinite; }
+    .chibi-sparkle { transform-box: fill-box; transform-origin: center; animation: sparkleTwinkle 2.1s ease-in-out infinite; }
+    .chibi-pop { animation: chibiPop 0.45s ease; }
+
+    .walk-pace { animation: walkPace 3.6s ease-in-out infinite; }
+    .walk-bob { animation: walkBob 0.7s ease-in-out infinite; }
+    .walk-leg-l { transform-origin: 60px 108px; animation: legSwingL 0.7s ease-in-out infinite; }
+    .walk-leg-r { transform-origin: 90px 108px; animation: legSwingR 0.7s ease-in-out infinite; }
+    .walk-arm-l { transform-origin: 41px 77px; animation: armSwingL 0.7s ease-in-out infinite; }
+    .walk-arm-r { transform-origin: 109px 77px; animation: armSwingR 0.7s ease-in-out infinite; }
+    .walk-dust-1 { animation: dustPuff 0.7s ease-out infinite; }
+    .walk-dust-2 { animation: dustPuff 0.7s ease-out 0.35s infinite; }
+
+    .sit-sway { transform-origin: 75px 132px; animation: sitSway 3.2s ease-in-out infinite; }
+    .sleep-breathe { transform-origin: 75px 132px; animation: sleepBreathe 3.4s ease-in-out infinite; }
+    .zzz-1 { animation: zzzFloat1 2.6s ease-out infinite; }
+    .zzz-2 { animation: zzzFloat2 2.6s ease-out infinite; }
+
     /* Sidebar */
     .sidebar {
       width: 276px;
@@ -86,10 +195,11 @@
       display: flex; align-items: center; gap: 12px; padding: 12px;
       background: linear-gradient(135deg, var(--primary-soft), #fff);
       border: 2px solid var(--primary); border-radius: 14px; margin-bottom: 16px;
+      cursor: pointer; transition: transform 0.15s;
     }
+    .brand-box:hover { transform: translateY(-1px); }
 
-    .chibi-mascot { width: 50px; height: 50px; flex-shrink: 0; animation: floatBot 3s ease-in-out infinite; }
-    @keyframes floatBot { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .chibi-mascot { width: 54px; height: 54px; flex-shrink: 0; }
 
     .brand-title { font-size: 1.12rem; font-weight: 700; line-height: 1.1; }
     .brand-sub { font-size: 0.72rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
@@ -164,6 +274,211 @@
 
     /* Main */
     .main { margin-left: 276px; flex: 1; padding: 20px 28px 90px; max-width: 1440px; width: 100%; }
+
+    /* === SAMBUTAN CHIBI + BALON DIALOG KOMIK (TANPA KOTAK DIALOG) === */
+    .welcome-comic-stage {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 18px;
+      padding: 4px 4px 6px;
+      position: relative;
+    }
+    .welcome-comic-stage.hidden { display: none; }
+
+    .chibi-character-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .welcome-chibi-stage {
+      width: 138px;
+      height: 138px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+    }
+    .welcome-chibi-stage:hover { transform: scale(1.05); }
+    .welcome-chibi-stage svg { width: 134px; height: 134px; overflow: visible; }
+
+    .chibi-pose-bar {
+      display: flex;
+      gap: 4px;
+      margin-top: 2px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .pose-pill {
+      border: 2px solid #0f172a;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #0f172a;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .pose-pill:hover { transform: translateY(-1px); background: var(--primary-soft); }
+    .pose-pill.active { background: var(--gold); color: #0f172a; }
+
+    /* Balon Ucapan Gaya Komik */
+    .comic-bubble {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      background: #ffffff;
+      border: 3px solid #0f172a;
+      border-radius: 30px;
+      padding: 16px 42px 15px 22px;
+      box-shadow: 5px 5px 0px #0f172a;
+    }
+    .comic-bubble::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 46px;
+      width: 0;
+      height: 0;
+      border-top: 11px solid transparent;
+      border-bottom: 14px solid transparent;
+      border-right: 23px solid #0f172a;
+    }
+    .comic-bubble::after {
+      content: "";
+      position: absolute;
+      left: -16px;
+      top: 49px;
+      width: 0;
+      height: 0;
+      border-top: 8px solid transparent;
+      border-bottom: 11px solid transparent;
+      border-right: 18px solid #ffffff;
+    }
+
+    .comic-close-btn {
+      position: absolute;
+      top: 11px;
+      right: 12px;
+      background: var(--bg-panel);
+      border: 2px solid #0f172a;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      color: #0f172a;
+    }
+    .comic-close-btn:hover { background: var(--danger-soft); color: var(--danger); }
+
+    .comic-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .pilot-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      border: 1.5px solid #0f172a;
+    }
+    .welcome-summary-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: #fef9c3;
+      border: 1.5px solid #0f172a;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .comic-greeting-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+    .comic-speech-text {
+      font-size: 0.93rem;
+      color: #1e293b;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+    .welcome-ask-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .welcome-ask-input {
+      flex: 1;
+      min-width: 190px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 2px solid #0f172a;
+      background: var(--bg-panel);
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .welcome-ask-input:focus { background: #fff; box-shadow: 0 0 0 3px var(--primary-soft); }
+    .welcome-quick-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .comic-chip-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 2px solid #0f172a;
+      background: var(--bg-panel);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #0f172a;
+      transition: all 0.12s;
+    }
+    .comic-chip-btn:hover { background: var(--primary-soft); transform: translateY(-1px); }
+    .comic-chip-btn.primary { background: var(--primary); color: #fff; }
+
+    .chibi-recall-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 40;
+      background: #fff;
+      border: 2.5px solid #0f172a;
+      border-radius: 999px;
+      padding: 6px 14px 6px 8px;
+      box-shadow: 4px 4px 0 #0f172a;
+      cursor: pointer;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .chibi-recall-pill.show { display: inline-flex; }
+    .chibi-recall-pill:hover { transform: translateY(-2px); background: var(--primary-soft); }
 
     .hud-header {
       display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
@@ -305,6 +620,20 @@
       .sidebar { transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); }
       .main { margin-left: 0; padding: 14px 14px 92px; }
+      .welcome-comic-stage { flex-direction: column; gap: 18px; }
+      .comic-bubble { width: 100%; padding: 16px 18px; text-align: center; }
+      .comic-bubble::before {
+        left: 50%; top: -22px; transform: translateX(-50%);
+        border-left: 12px solid transparent; border-right: 12px solid transparent;
+        border-bottom: 22px solid #0f172a; border-top: none;
+      }
+      .comic-bubble::after {
+        left: 50%; top: -15px; transform: translateX(-50%);
+        border-left: 9px solid transparent; border-right: 9px solid transparent;
+        border-bottom: 17px solid #ffffff; border-top: none;
+      }
+      .comic-meta-row, .welcome-quick-btns { justify-content: center; }
+      .chibi-recall-pill { bottom: 68px; right: 12px; }
       .mobile-menu-btn { display: inline-flex; }
       .action-buttons { width: 100%; }
       .action-buttons .btn { flex: 1; padding: 8px 6px; font-size: 0.76rem; }
@@ -323,7 +652,7 @@
   <!-- Overlay Drag & Drop Foto / File -->
   <div class="file-drop-overlay" id="fileDropOverlay">
     <div class="drop-target-box">
-      <div id="overlayMascot" style="width:84px; height:84px; margin:0 auto 14px;"></div>
+      <div id="overlayMascot" style="width:96px; height:96px; margin:0 auto 14px;"></div>
       <h2 class="hud-font" style="font-size:1.45rem; margin-bottom:8px;">DROP KE GOOGLE DRIVE!</h2>
       <p style="font-size:0.92rem; opacity:0.9;">File akan otomatis masuk ke folder aktif di Google Drive Anda.</p>
     </div>
@@ -332,7 +661,7 @@
   <!-- Sidebar -->
   <aside class="sidebar" id="sidebar">
     <div>
-      <div class="brand-box">
+      <div class="brand-box" onclick="showWelcomeCard()" title="Klik untuk panggil Chibi Gundam">
         <div class="chibi-mascot" id="sidebarMascot"></div>
         <div>
           <div class="brand-title">SD HANGAR</div>
@@ -351,7 +680,7 @@
 
         <div class="nav-submenu-header">
           <button type="button" class="nav-toggle-btn" id="toggleSubmenuBtn" onclick="toggleSubmenuGroup()" title="Hide / Unhide Menu Kategori">
-            <span id="toggleSubmenuLabel">▾ Menu Kategori</span>
+            <span id="toggleSubmenuLabel">▾ Sembunyikan Menu</span>
             <span class="nav-toggle-badge" id="toggleSubmenuBadge">Hide</span>
           </button>
           <button type="button" class="nav-manage-btn" id="manageSubmenuBtn" onclick="toggleMenuManager()" title="Atur Hide/Unhide per Menu">⚙</button>
@@ -397,13 +726,48 @@
 
   <!-- Main -->
   <main class="main">
+    <!-- Chibi Gundam + Balon Dialog Komik (Tanpa Kotak Dialog) -->
+    <section class="welcome-comic-stage" id="welcomeComicStage">
+      <div class="chibi-character-wrap">
+        <div class="welcome-chibi-stage" id="welcomeMascot" onclick="pokeChibiMascot()" title="Klik Chibi untuk ganti gaya!"></div>
+        <div class="chibi-pose-bar">
+          <button type="button" class="pose-pill" data-pose="wave" onclick="setChibiPose('wave')">👋 Sapa</button>
+          <button type="button" class="pose-pill active" data-pose="walk" onclick="setChibiPose('walk')">🚶 Jalan</button>
+          <button type="button" class="pose-pill" data-pose="sit" onclick="setChibiPose('sit')">🧘 Bersila</button>
+          <button type="button" class="pose-pill" data-pose="sleep" onclick="setChibiPose('sleep')">😴 Tidur</button>
+        </div>
+      </div>
+
+      <div class="comic-bubble">
+        <button type="button" class="comic-close-btn" onclick="hideWelcomeCard()" title="Sembunyikan">&times;</button>
+        <div class="comic-meta-row">
+          <span class="pilot-tag">⚡ SD CHIBI • MR. DEKUR</span>
+          <span class="welcome-summary-pill" id="welcomeVaultSummary">Memeriksa hangar...</span>
+        </div>
+        <h2 class="comic-greeting-title hud-font">Halo Mr. Dekur, Selamat Datang! 👋</h2>
+        <p class="comic-speech-text" id="welcomeSpeechText">
+          Semua file, foto, dan link kamu sudah tersimpan rapi di Hangar. <strong>Hari ini Mr. Dekur butuh data apa?</strong>
+        </p>
+        <div class="welcome-ask-row">
+          <input type="text" class="welcome-ask-input" id="welcomeAskInput" placeholder="Ketik nama file, foto, atau link yang dicari..." oninput="syncWelcomeSearch(this.value)" />
+          <div class="welcome-quick-btns">
+            <button type="button" class="comic-chip-btn primary" onclick="quickAskFilter('all')">🤖 Semua</button>
+            <button type="button" class="comic-chip-btn" onclick="quickAskFilter('folder')">📦 Folder</button>
+            <button type="button" class="comic-chip-btn" onclick="quickAskFilter('photo')">🖼️ Foto</button>
+            <button type="button" class="comic-chip-btn" onclick="quickAskFilter('file')">📄 File</button>
+            <button type="button" class="comic-chip-btn" onclick="quickAskFilter('link')">🔗 Link</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class="hud-header">
       <button class="btn mobile-menu-btn" onclick="toggleSidebar()">☰ Hangar</button>
       <div class="search-box">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
         </svg>
-        <input type="text" id="searchInput" placeholder="Scan folder, foto, file, atau link..." oninput="renderItems()" />
+        <input type="text" id="searchInput" placeholder="Scan folder, foto, file, atau link..." oninput="syncMainSearch(this.value)" />
       </div>
       <div class="action-buttons">
         <button class="btn" onclick="openModal('folderModal')">+ 📦 Folder</button>
@@ -431,6 +795,12 @@
     <div class="breadcrumb" id="breadcrumb"></div>
     <div class="items-grid" id="itemsGrid"></div>
   </main>
+
+  <!-- Tombol panggil Chibi jika disembunyikan -->
+  <button type="button" class="chibi-recall-pill" id="chibiRecallPill" onclick="showWelcomeCard()">
+    <span id="recallMiniMascot" style="width:28px;height:28px;display:inline-flex;"></span>
+    <span>Panggil Chibi</span>
+  </button>
 
   <!-- Mobile Bottom Nav -->
   <nav class="mobile-bottom-nav">
@@ -564,13 +934,317 @@
       driveToken: ""
     };
 
-    function getChibiSvg(unit) {
+    // --- GENERATOR SVG CHIBI GUNDAM (POSE: WAVE, WALK, SIT/BERSILA, SLEEP/TIDUR) ---
+    function getChibiHeadSvg(unit, eyeMood = "normal") {
       if (unit === "zaku") {
-        return `<svg viewBox="0 0 100 100" fill="none"><path d="M50 8L55 24H45L50 8Z" fill="#ef4444" stroke="#0f172a" stroke-width="3"/><rect x="20" y="24" width="60" height="44" rx="18" fill="#dc2626" stroke="#0f172a" stroke-width="4"/><rect x="28" y="42" width="44" height="14" rx="7" fill="#0f172a"/><circle cx="50" cy="49" r="5" fill="#f43f5e"/><rect x="34" y="60" width="32" height="12" rx="4" fill="#991b1b" stroke="#0f172a" stroke-width="3"/><rect x="26" y="72" width="48" height="22" rx="8" fill="#ef4444" stroke="#0f172a" stroke-width="4"/><circle cx="50" cy="83" r="4" fill="#facc15"/></svg>`;
+        let eyeSvg = `
+          <g class="chibi-monoeye">
+            <circle cx="75" cy="47.5" r="7.5" fill="#f43f5e"/>
+            <circle cx="75" cy="47.5" r="3" fill="#ffe4e6"/>
+          </g>`;
+        if (eyeMood === "happy") {
+          eyeSvg = `<path d="M64 49 Q75 40 86 49" stroke="#f43f5e" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+        } else if (eyeMood === "sleep") {
+          eyeSvg = `<path d="M65 48 Q75 53 85 48" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+        }
+        return `
+          <path d="M75 3 L82 24 H68 Z" fill="#f97316" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="35" y="23" width="80" height="50" rx="22" fill="#dc2626" stroke="#0f172a" stroke-width="3.8"/>
+          <rect x="42" y="39" width="66" height="17" rx="8.5" fill="#0f172a"/>
+          ${eyeSvg}
+          <rect x="62" y="56" width="26" height="17" rx="6" fill="#b91c1c" stroke="#0f172a" stroke-width="3"/>
+          <rect x="36" y="57" width="26" height="9" rx="4.5" fill="#991b1b" stroke="#0f172a" stroke-width="2.5"/>
+          <rect x="88" y="57" width="26" height="9" rx="4.5" fill="#991b1b" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="70" y1="61" x2="70" y2="70" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="75" y1="61" x2="75" y2="70" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="80" y1="61" x2="80" y2="70" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>`;
       }
-      const mainColor = unit === "strike" ? "#0284c7" : "#1d4ed8";
-      const accentColor = unit === "strike" ? "#7c3aed" : "#ef4444";
-      return `<svg viewBox="0 0 100 100" fill="none"><path d="M50 28L16 12L26 32L50 36L74 32L84 12L50 28Z" fill="#eab308" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/><rect x="44" y="20" width="12" height="14" rx="2" fill="${accentColor}" stroke="#0f172a" stroke-width="3"/><rect x="20" y="30" width="60" height="40" rx="14" fill="#ffffff" stroke="#0f172a" stroke-width="4"/><rect x="27" y="42" width="46" height="15" rx="6" fill="#0f172a"/><rect x="33" y="46" width="12" height="7" rx="3" fill="#22d3ee"/><rect x="55" y="46" width="12" height="7" rx="3" fill="#22d3ee"/><path d="M43 63H57L54 70H46L43 63Z" fill="${accentColor}" stroke="#0f172a" stroke-width="2.5"/><rect x="26" y="72" width="48" height="22" rx="8" fill="${mainColor}" stroke="#0f172a" stroke-width="4"/><rect x="33" y="77" width="10" height="6" rx="1" fill="#eab308"/><rect x="57" y="77" width="10" height="6" rx="1" fill="#eab308"/></svg>`;
+
+      const accent = unit === "strike" ? "#7c3aed" : "#ef4444";
+      let eyesSvg = `
+        <g class="chibi-eyes">
+          <rect x="51" y="42" width="16" height="11" rx="4" fill="#22d3ee"/>
+          <circle cx="55" cy="45.5" r="2.2" fill="#ffffff"/>
+          <rect x="83" y="42" width="16" height="11" rx="4" fill="#22d3ee"/>
+          <circle cx="87" cy="45.5" r="2.2" fill="#ffffff"/>
+        </g>`;
+      if (eyeMood === "happy") {
+        eyesSvg = `
+          <path d="M51 50 Q59 41 67 50" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M83 50 Q91 41 99 50" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+      } else if (eyeMood === "sleep") {
+        eyesSvg = `
+          <path d="M51 47 Q59 53 67 47" stroke="#94a3b8" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <path d="M83 47 Q91 53 99 47" stroke="#94a3b8" stroke-width="3.2" stroke-linecap="round" fill="none"/>`;
+      }
+
+      return `
+        <rect x="66" y="14" width="18" height="15" rx="4" fill="${accent}" stroke="#0f172a" stroke-width="3"/>
+        <rect x="71" y="17" width="8" height="5" rx="2" fill="#22d3ee"/>
+        <rect x="29" y="38" width="8" height="20" rx="3" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.6"/>
+        <rect x="113" y="38" width="8" height="20" rx="3" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.6"/>
+        <rect x="35" y="24" width="80" height="49" rx="18" fill="#ffffff" stroke="#0f172a" stroke-width="3.8"/>
+        <rect x="44" y="39" width="62" height="18" rx="7" fill="#0f172a"/>
+        ${eyesSvg}
+        <path d="M63 62 H87" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+        <path d="M66 66 H84" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+        <rect x="68" y="64" width="14" height="9" rx="3" fill="${accent}" stroke="#0f172a" stroke-width="2.5"/>
+        <path d="M75 29 L26 9 L38 31 L75 35 L112 31 L124 9 Z" fill="#facc15" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="68" y="23" width="14" height="12" rx="3" fill="${accent}" stroke="#0f172a" stroke-width="2.6"/>`;
+    }
+
+    function getChibiSvg(unit, pose = "wave") {
+      const p = unit === "zaku"
+        ? { isZaku: true, body: "#ef4444", bodyDark: "#b91c1c", limb: "#dc2626", shoe: "#7f1d1d", accent: "#f97316", shield: "#dc2626" }
+        : unit === "strike"
+        ? { isZaku: false, body: "#0284c7", bodyDark: "#0369a1", limb: "#ffffff", shoe: "#7c3aed", accent: "#7c3aed", shield: "#7c3aed" }
+        : { isZaku: false, body: "#1d4ed8", bodyDark: "#1e40af", limb: "#ffffff", shoe: "#ef4444", accent: "#ef4444", shield: "#ef4444" };
+
+      const wingBack = unit === "strike"
+        ? `<path d="M51 76 L15 48 L27 88 L51 92 Z" fill="#0369a1" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+           <path d="M99 76 L135 48 L123 88 L99 92 Z" fill="#0369a1" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>`
+        : !p.isZaku
+        ? `<rect x="48" y="55" width="6" height="22" rx="2" transform="rotate(-14 48 55)" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
+           <rect x="96" y="55" width="6" height="22" rx="2" transform="rotate(14 99 55)" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>`
+        : "";
+
+      const chestDetail = p.isZaku
+        ? `<rect x="59" y="76" width="32" height="18" rx="4" fill="${p.bodyDark}" stroke="#0f172a" stroke-width="2.5"/>
+           <circle cx="75" cy="85" r="5" fill="#facc15" stroke="#0f172a" stroke-width="2"/>`
+        : `<rect x="60" y="67" width="30" height="8" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+           <rect x="53" y="78" width="12" height="7" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+           <rect x="85" y="78" width="12" height="7" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+           <rect x="67" y="85" width="16" height="16" rx="3" fill="${p.accent}" stroke="#0f172a" stroke-width="2.5"/>`;
+
+      // 1. POSE BERSILA (SIT)
+      if (pose === "sit") {
+        return `
+        <svg viewBox="0 0 150 150" fill="none">
+          <ellipse cx="75" cy="138" rx="45" ry="7" fill="rgba(15,23,42,0.18)"/>
+          <g class="sit-sway">
+            <path d="M22 36 L25 30 L28 36 L34 39 L28 42 L25 48 L22 42 L16 39 Z" fill="#facc15" class="chibi-sparkle"/>
+            <text x="116" y="36" font-size="16" font-weight="800" fill="${p.accent}" class="chibi-sparkle">♪</text>
+            ${wingBack}
+            <!-- Kaki Bersila -->
+            <rect x="33" y="114" width="36" height="16" rx="8" transform="rotate(10 33 114)" fill="${p.limb}" stroke="#0f172a" stroke-width="3.2"/>
+            <rect x="81" y="120" width="36" height="16" rx="8" transform="rotate(-10 81 120)" fill="${p.limb}" stroke="#0f172a" stroke-width="3.2"/>
+            <rect x="69" y="119" width="18" height="11" rx="5" fill="${p.shoe}" stroke="#0f172a" stroke-width="2.8"/>
+            <rect x="57" y="122" width="18" height="11" rx="5" fill="${p.shoe}" stroke="#0f172a" stroke-width="2.8"/>
+            <!-- Pinggang & Badan -->
+            <rect x="47" y="106" width="56" height="13" rx="5" fill="${p.limb}" stroke="#0f172a" stroke-width="3"/>
+            <rect x="68" y="106" width="14" height="13" rx="3" fill="${p.accent}" stroke="#0f172a" stroke-width="2.5"/>
+            <g transform="translate(0, 9)">
+              <rect x="47" y="71" width="56" height="30" rx="8" fill="${p.body}" stroke="#0f172a" stroke-width="3.5"/>
+              ${chestDetail}
+              <!-- Tangan ditaruh di lutut -->
+              <rect x="31" y="73" width="16" height="15" rx="5" fill="${p.limb}" stroke="#0f172a" stroke-width="3"/>
+              <path d="M36 88 L29 107 L41 110 L47 92 Z" fill="${p.limb}" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="35" cy="109" r="6" fill="#334155" stroke="#0f172a" stroke-width="2.8"/>
+              <rect x="103" y="73" width="16" height="15" rx="5" fill="${p.limb}" stroke="#0f172a" stroke-width="3"/>
+              <path d="M114 88 L121 107 L109 110 L103 92 Z" fill="${p.limb}" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="115" cy="109" r="6" fill="#334155" stroke="#0f172a" stroke-width="2.8"/>
+              ${getChibiHeadSvg(unit, "happy")}
+            </g>
+          </g>
+        </svg>`;
+      }
+
+      // 2. POSE TIDUR (SLEEP)
+      if (pose === "sleep") {
+        return `
+        <svg viewBox="0 0 150 150" fill="none">
+          <ellipse cx="75" cy="138" rx="46" ry="7" fill="rgba(15,23,42,0.18)"/>
+          <!-- Efek Zzz Tidur -->
+          <text x="108" y="42" font-family="Chakra Petch, sans-serif" font-size="18" font-weight="800" fill="#1d4ed8" class="zzz-1">Z</text>
+          <text x="122" y="28" font-family="Chakra Petch, sans-serif" font-size="14" font-weight="800" fill="#0284c7" class="zzz-2">z</text>
+          <g class="sleep-breathe">
+            <!-- Kaki santai tidur -->
+            <rect x="35" y="116" width="35" height="15" rx="7" transform="rotate(8 35 116)" fill="${p.limb}" stroke="#0f172a" stroke-width="3"/>
+            <rect x="80" y="121" width="35" height="15" rx="7" transform="rotate(-8 80 121)" fill="${p.limb}" stroke="#0f172a" stroke-width="3"/>
+            <rect x="64" y="121" width="18" height="10" rx="5" fill="${p.shoe}" stroke="#0f172a" stroke-width="2.6"/>
+            <!-- Badan agak membungkuk nyaman -->
+            <g transform="translate(0, 12)">
+              <rect x="47" y="75" width="56" height="31" rx="9" fill="${p.body}" stroke="#0f172a" stroke-width="3.5"/>
+              ${chestDetail}
+              <!-- Bantal / Tangan terlipat di depan untuk sandaran -->
+              <rect x="42" y="96" width="66" height="16" rx="8" fill="${p.limb}" stroke="#0f172a" stroke-width="3"/>
+              <line x1="75" y1="96" x2="75" y2="112" stroke="#0f172a" stroke-width="2.5"/>
+              <!-- Kepala miring tertidur -->
+              <g transform="rotate(-8 75 68) translate(0, 6)">
+                ${getChibiHeadSvg(unit, "sleep")}
+              </g>
+            </g>
+          </g>
+        </svg>`;
+      }
+
+      // 3. POSE BERJALAN (WALK)
+      if (pose === "walk") {
+        return `
+        <svg viewBox="0 0 150 150" fill="none">
+          <g class="walk-pace">
+            <ellipse cx="75" cy="140" rx="34" ry="5.5" fill="rgba(15,23,42,0.18)"/>
+            <circle cx="34" cy="133" r="5" fill="#cbd5e1" class="walk-dust-1"/>
+            <circle cx="24" cy="129" r="3.5" fill="#e2e8f0" class="walk-dust-2"/>
+            <!-- Kaki Melangkah -->
+            <g class="walk-leg-l">
+              <rect x="50" y="110" width="18" height="20" rx="5" fill="${p.limb}" stroke="#0f172a" stroke-width="3.2"/>
+              <rect x="48" y="123" width="23" height="9" rx="4" fill="${p.shoe}" stroke="#0f172a" stroke-width="3"/>
+            </g>
+            <g class="walk-leg-r">
+              <rect x="82" y="110" width="18" height="20" rx="5" fill="${p.limb}" stroke="#0f172a" stroke-width="3.2"/>
+              <rect x="80" y="123" width="23" height="9" rx="4" fill="${p.shoe}" stroke="#0f172a" stroke-width="3"/>
+            </g>
+            <g class="walk-bob">
+              ${wingBack}
+              <rect x="45" y="100" width="60" height="14" rx="4" fill="${p.limb}" stroke="#0f172a" stroke-width="3.2"/>
+              <rect x="68" y="100" width="14" height="15" rx="3" fill="${p.accent}" stroke="#0f172a" stroke-width="2.5"/>
+              <rect x="47" y="71" width="56" height="31" rx="8" fill="${p.body}" stroke="#0f172a" stroke-width="3.5"/>
+              ${chestDetail}
+              <!-- Tangan Mengayun -->
+              <g class="walk-arm-l">
+                <rect x="30" y="72" width="17" height="15" rx="5" fill="${p.limb}" stroke="#0f172a" stroke-width="3"/>
+                <rect x="31" y="86" width="14" height="16" rx="4" fill="${p.limb}" stroke="#0f172a" stroke-width="3"/>
+                <circle cx="38" cy="103" r="5.5" fill="#334155" stroke="#0f172a" stroke-width="2.6"/>
+              </g>
+              <g class="walk-arm-r">
+                <rect x="103" y="72" width="17" height="15" rx="5" fill="${p.limb}" stroke="#0f172a" stroke-width="3"/>
+                <rect x="105" y="86" width="14" height="16" rx="4" fill="${p.limb}" stroke="#0f172a" stroke-width="3"/>
+                <circle cx="112" cy="103" r="5.5" fill="#334155" stroke="#0f172a" stroke-width="2.6"/>
+              </g>
+              ${getChibiHeadSvg(unit, "normal")}
+            </g>
+          </g>
+        </svg>`;
+      }
+
+      // 4. POSE MENYAPA (WAVE - DEFAULT)
+      return `
+      <svg viewBox="0 0 150 150" fill="none">
+        <ellipse cx="75" cy="140" rx="34" ry="6" fill="#0f172a" class="chibi-shadow"/>
+        <g class="chibi-float">
+          <path d="M20 28 L23 21 L26 28 L33 31 L26 34 L23 41 L20 34 L13 31 Z" fill="#facc15" class="chibi-sparkle"/>
+          <path d="M126 24 L128 19 L130 24 L135 26 L130 28 L128 33 L126 28 L121 26 Z" fill="#22d3ee" class="chibi-sparkle"/>
+          ${wingBack}
+          <rect x="49" y="113" width="20" height="19" rx="5" fill="${p.limb}" stroke="#0f172a" stroke-width="3.2"/>
+          <rect x="47" y="124" width="24" height="9" rx="4" fill="${p.shoe}" stroke="#0f172a" stroke-width="3"/>
+          <rect x="81" y="113" width="20" height="19" rx="5" fill="${p.limb}" stroke="#0f172a" stroke-width="3.2"/>
+          <rect x="79" y="124" width="24" height="9" rx="4" fill="${p.shoe}" stroke="#0f172a" stroke-width="3"/>
+          <rect x="45" y="101" width="60" height="15" rx="4" fill="${p.limb}" stroke="#0f172a" stroke-width="3.2"/>
+          <rect x="68" y="101" width="14" height="16" rx="3" fill="${p.accent}" stroke="#0f172a" stroke-width="2.6"/>
+          <rect x="47" y="71" width="56" height="32" rx="8" fill="${p.body}" stroke="#0f172a" stroke-width="3.5"/>
+          ${chestDetail}
+          <!-- Lengan Kiri + Perisai Mini / Bahu Berduri -->
+          ${p.isZaku
+            ? `<path d="M27 71 L18 65 L24 78 L16 80 L25 87 L43 87 L43 71 Z" fill="${p.limb}" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+               <rect x="29" y="87" width="14" height="16" rx="5" fill="${p.bodyDark}" stroke="#0f172a" stroke-width="3"/>`
+            : `<rect x="29" y="71" width="18" height="16" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+               <rect x="30" y="86" width="14" height="16" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+               <rect x="17" y="77" width="17" height="32" rx="6" fill="${p.shield}" stroke="#ffffff" stroke-width="2.5"/>
+               <rect x="17" y="77" width="17" height="32" rx="6" stroke="#0f172a" stroke-width="2.8"/>
+               <path d="M25.5 84 V102 M21 91 H30" stroke="#facc15" stroke-width="2.8" stroke-linecap="round"/>`
+          }
+          <!-- Lengan Kanan Melambai -->
+          <g class="chibi-wave-arm">
+            <rect x="103" y="71" width="18" height="16" rx="5" fill="${p.limb}" stroke="#0f172a" stroke-width="3"/>
+            <path d="M109 81 L125 63 L132 70 L116 89 Z" fill="${p.limb}" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="129" cy="64" r="6.5" fill="#334155" stroke="#0f172a" stroke-width="3"/>
+          </g>
+          ${getChibiHeadSvg(unit, "normal")}
+        </g>
+      </svg>`;
+    }
+
+    // --- STATE & INTERAKSI POSE + BALON KOMIK ---
+    let currentChibiPose = "walk";
+    let autoWaveTimer = null;
+
+    function renderChibiStages() {
+      const unit = document.documentElement.getAttribute("data-unit") || "rx78";
+      document.getElementById("welcomeMascot").innerHTML = getChibiSvg(unit, currentChibiPose);
+      const waveSvg = getChibiSvg(unit, "wave");
+      document.getElementById("sidebarMascot").innerHTML = waveSvg;
+      document.getElementById("overlayMascot").innerHTML = waveSvg;
+      document.getElementById("recallMiniMascot").innerHTML = waveSvg;
+    }
+
+    function updateWelcomeSummary() {
+      const f = allItems.filter(i => i.type === "folder").length;
+      const p = allItems.filter(i => i.type === "photo").length;
+      const d = allItems.filter(i => i.type === "file").length;
+      const l = allItems.filter(i => i.type === "link").length;
+      const total = allItems.length;
+
+      const summaryEl = document.getElementById("welcomeVaultSummary");
+      if (summaryEl) {
+        summaryEl.textContent = `📦 ${f} • 🖼️ ${p} • 📄 ${d} • 🔗 ${l}`;
+      }
+
+      const speechEl = document.getElementById("welcomeSpeechText");
+      if (!speechEl) return;
+
+      const countTxt = total > 0 ? `(<strong>${total} data</strong> siap dibuka)` : "";
+      const poseLines = {
+        walk: `Aku lagi patroli di Hangar nih! File, foto, dan link kamu sudah tersimpan ${countTxt}. <strong>Mr. Dekur butuh data apa?</strong>`,
+        wave: `File, foto, dan link kamu sudah tersimpan aman ${countTxt}. <strong>Butuh data apa?</strong>`,
+        sit: `Santai dulu sambil jaga Hangar... Semua file, foto, dan link kamu aman tersimpan ${countTxt}. <strong>Mr. Dekur butuh data apa?</strong>`,
+        sleep: `Zzz... Mode hemat daya... Tapi file, foto, dan link kamu tetap aman ${countTxt}. <strong>Butuh data apa?</strong>`
+      };
+      speechEl.innerHTML = poseLines[currentChibiPose] || poseLines.wave;
+    }
+
+    function setChibiPose(pose, isManual = true) {
+      if (isManual && autoWaveTimer) {
+        clearTimeout(autoWaveTimer);
+        autoWaveTimer = null;
+      }
+      currentChibiPose = pose;
+      document.querySelectorAll(".pose-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-pose") === pose);
+      });
+      renderChibiStages();
+      updateWelcomeSummary();
+    }
+
+    function pokeChibiMascot() {
+      const stage = document.getElementById("welcomeMascot");
+      stage.classList.remove("chibi-pop");
+      void stage.offsetWidth;
+      stage.classList.add("chibi-pop");
+
+      const order = ["wave", "walk", "sit", "sleep"];
+      const nextPose = order[(order.indexOf(currentChibiPose) + 1) % order.length];
+      setChibiPose(nextPose, true);
+    }
+
+    function hideWelcomeCard() {
+      document.getElementById("welcomeComicStage").classList.add("hidden");
+      document.getElementById("chibiRecallPill").classList.add("show");
+    }
+
+    function showWelcomeCard() {
+      setChibiPose("wave", true);
+      document.getElementById("welcomeComicStage").classList.remove("hidden");
+      document.getElementById("chibiRecallPill").classList.remove("show");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function syncWelcomeSearch(val) {
+      const mainInput = document.getElementById("searchInput");
+      if (mainInput.value !== val) mainInput.value = val;
+      renderItems();
+    }
+
+    function syncMainSearch(val) {
+      const welcomeInput = document.getElementById("welcomeAskInput");
+      if (welcomeInput && welcomeInput.value !== val) welcomeInput.value = val;
+      renderItems();
+    }
+
+    function quickAskFilter(filter) {
+      const targetBtn = document.querySelector(`.nav-btn[data-filter="${filter}"]`);
+      setFilter(filter, targetBtn, true);
+      showToast(`🤖 Menampilkan: ${filter === "all" ? "Semua Unit" : filter.toUpperCase()}`);
     }
 
     // --- INDEXEDDB & PENGATURAN SIDEBAR / FOLDER DASHBOARD ---
@@ -859,10 +1533,11 @@
       if (btn) btn.classList.add("active");
       const labels = { rx78: "RX-78-2 VAULT", zaku: "MS-06S CHAR", strike: "ZGMF-X20A CYBER" };
       document.getElementById("unitLabel").textContent = labels[unit] || "SD VAULT";
-      document.getElementById("sidebarMascot").innerHTML = getChibiSvg(unit);
-      document.getElementById("overlayMascot").innerHTML = getChibiSvg(unit);
+
+      renderChibiStages();
       renderItems();
     }
+
     const toggleSidebar = () => document.getElementById("sidebar").classList.toggle("open");
     const openModal = (id) => document.getElementById(id).classList.add("open");
     const closeModal = (id) => document.getElementById(id).classList.remove("open");
@@ -1226,6 +1901,7 @@
       document.getElementById("statPhotos").textContent = allItems.filter(i => i.type === "photo").length;
       document.getElementById("statFiles").textContent = allItems.filter(i => i.type === "file").length;
       document.getElementById("statLinks").textContent = allItems.filter(i => i.type === "link").length;
+      updateWelcomeSummary();
     }
 
     function renderItems() {
@@ -1244,7 +1920,7 @@
       filtered.sort((a, b) => (a.type === "folder" && b.type !== "folder" ? -1 : a.type !== "folder" && b.type === "folder" ? 1 : b.createdAt - a.createdAt));
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state"><div style="width:72px;height:72px;margin:0 auto 10px;">${getChibiSvg(unit)}</div><h3 class="hud-font">HANGAR KOSONG!</h3><p style="font-size:0.88rem;margin-top:4px;">Tarik Foto / File apa saja ke layar ini atau klik tombol di atas!</p></div>`;
+        grid.innerHTML = `<div class="empty-state"><div style="width:94px;height:94px;margin:0 auto 10px;">${getChibiSvg(unit, "sit")}</div><h3 class="hud-font">HANGAR KOSONG!</h3><p style="font-size:0.88rem;margin-top:4px;">Tarik Foto / File apa saja ke layar ini atau klik tombol di atas!</p></div>`;
         return;
       }
 
@@ -1373,12 +2049,17 @@
       const map = { rx78: 0, zaku: 1, strike: 2 };
       setUnitTheme(unit, document.querySelectorAll(".unit-btn")[map[unit] || 0]);
 
-      // Tampilan awal selalu dimulai dari "Semua Unit" di Hangar Base
+      // Tampilan awal selalu "Semua Unit" & Chibi berjalan menyambut lalu melambai
       currentFolderId = "root";
       currentFilter = "all";
       applySidebarMenuPrefs(false);
       document.querySelectorAll(".nav-btn, .mob-nav-btn").forEach(b => b.classList.remove("active"));
       document.querySelectorAll('[data-filter="all"]').forEach(b => b.classList.add("active"));
+
+      setChibiPose("walk", false);
+      autoWaveTimer = setTimeout(() => {
+        setChibiPose("wave", false);
+      }, 3200);
 
       await initDB();
       const cached = await dbGetAll();
@@ -1397,3 +2078,4 @@
   </script>
 </body>
 </html>
+```
