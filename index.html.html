@@ -102,7 +102,7 @@
     }
     .unit-btn.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
 
-    .nav-group { display: flex; flex-direction: column; gap: 5px; }
+    .nav-group { display: flex; flex-direction: column; gap: 6px; }
     .nav-btn {
       display: flex; align-items: center; gap: 10px; padding: 10px 14px;
       border-radius: 10px; border: 1.5px solid transparent; background: transparent;
@@ -110,6 +110,45 @@
     }
     .nav-btn:hover { background: var(--bg-panel); color: var(--text-main); }
     .nav-btn.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25); }
+
+    /* Submenu Hide / Unhide */
+    .nav-submenu-header {
+      display: flex; align-items: center; gap: 6px; margin-top: 2px;
+    }
+    .nav-toggle-btn {
+      flex: 1; display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 10px; border-radius: 8px; border: 1.5px dashed var(--border);
+      background: var(--bg-panel); color: var(--text-muted); font-size: 0.75rem;
+      font-weight: 700; cursor: pointer; transition: all 0.15s;
+    }
+    .nav-toggle-btn:hover {
+      border-color: var(--primary); color: var(--primary); background: var(--primary-soft);
+    }
+    .nav-toggle-badge {
+      font-size: 0.68rem; padding: 2px 6px; border-radius: 6px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+    }
+    .nav-manage-btn {
+      padding: 6px 9px; border-radius: 8px; border: 1.5px solid var(--border);
+      background: var(--bg-panel); color: var(--text-muted); font-size: 0.8rem; cursor: pointer;
+    }
+    .nav-manage-btn:hover, .nav-manage-btn.active {
+      border-color: var(--primary); color: var(--primary); background: var(--primary-soft);
+    }
+    .nav-submenu-list {
+      display: flex; flex-direction: column; gap: 4px;
+      padding-left: 8px; margin-left: 8px; border-left: 2px solid var(--border);
+    }
+    .nav-submenu-list.hidden { display: none; }
+    .nav-submenu-manager {
+      display: none; flex-direction: column; gap: 7px; padding: 10px;
+      border-radius: 10px; background: var(--bg-panel); border: 1.5px solid var(--border);
+      font-size: 0.8rem; font-weight: 600;
+    }
+    .nav-submenu-manager.open { display: flex; }
+    .nav-submenu-manager label {
+      display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--text-main);
+    }
 
     .sidebar-footer { border-top: 2px dashed var(--border); padding-top: 14px; margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
     .sync-badge {
@@ -309,10 +348,28 @@
 
       <nav class="nav-group">
         <button class="nav-btn active" data-filter="all" onclick="setFilter('all', this)">🤖 Semua Unit</button>
-        <button class="nav-btn" data-filter="folder" onclick="setFilter('folder', this)">📦 Folder Drive</button>
-        <button class="nav-btn" data-filter="photo" onclick="setFilter('photo', this)">🖼️ Galeri Foto</button>
-        <button class="nav-btn" data-filter="file" onclick="setFilter('file', this)">📄 Dokumen & File</button>
-        <button class="nav-btn" data-filter="link" onclick="setFilter('link', this)">🔗 Link (Sheets)</button>
+
+        <div class="nav-submenu-header">
+          <button type="button" class="nav-toggle-btn" id="toggleSubmenuBtn" onclick="toggleSubmenuGroup()" title="Hide / Unhide Menu Kategori">
+            <span id="toggleSubmenuLabel">▾ Menu Kategori</span>
+            <span class="nav-toggle-badge" id="toggleSubmenuBadge">Hide</span>
+          </button>
+          <button type="button" class="nav-manage-btn" id="manageSubmenuBtn" onclick="toggleMenuManager()" title="Atur Hide/Unhide per Menu">⚙</button>
+        </div>
+
+        <div class="nav-submenu-manager" id="submenuManager">
+          <label><input type="checkbox" id="chkMenu_folder" checked onchange="toggleSingleMenu('folder', this.checked)"> 📦 Folder Drive</label>
+          <label><input type="checkbox" id="chkMenu_photo" checked onchange="toggleSingleMenu('photo', this.checked)"> 🖼️ Galeri Foto</label>
+          <label><input type="checkbox" id="chkMenu_file" checked onchange="toggleSingleMenu('file', this.checked)"> 📄 Dokumen & File</label>
+          <label><input type="checkbox" id="chkMenu_link" checked onchange="toggleSingleMenu('link', this.checked)"> 🔗 Link (Sheets)</label>
+        </div>
+
+        <div class="nav-submenu-list" id="submenuList">
+          <button class="nav-btn" data-filter="folder" onclick="setFilter('folder', this)">📦 Folder Drive</button>
+          <button class="nav-btn" data-filter="photo" onclick="setFilter('photo', this)">🖼️ Galeri Foto</button>
+          <button class="nav-btn" data-filter="file" onclick="setFilter('file', this)">📄 Dokumen & File</button>
+          <button class="nav-btn" data-filter="link" onclick="setFilter('link', this)">🔗 Link (Sheets)</button>
+        </div>
       </nav>
     </div>
 
@@ -516,34 +573,90 @@
       return `<svg viewBox="0 0 100 100" fill="none"><path d="M50 28L16 12L26 32L50 36L74 32L84 12L50 28Z" fill="#eab308" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/><rect x="44" y="20" width="12" height="14" rx="2" fill="${accentColor}" stroke="#0f172a" stroke-width="3"/><rect x="20" y="30" width="60" height="40" rx="14" fill="#ffffff" stroke="#0f172a" stroke-width="4"/><rect x="27" y="42" width="46" height="15" rx="6" fill="#0f172a"/><rect x="33" y="46" width="12" height="7" rx="3" fill="#22d3ee"/><rect x="55" y="46" width="12" height="7" rx="3" fill="#22d3ee"/><path d="M43 63H57L54 70H46L43 63Z" fill="${accentColor}" stroke="#0f172a" stroke-width="2.5"/><rect x="26" y="72" width="48" height="22" rx="8" fill="${mainColor}" stroke="#0f172a" stroke-width="4"/><rect x="33" y="77" width="10" height="6" rx="1" fill="#eab308"/><rect x="57" y="77" width="10" height="6" rx="1" fill="#eab308"/></svg>`;
     }
 
-    // --- INDEXEDDB CACHE & PENYIMPANAN SUSUNAN FOLDER DASHBOARD ---
+    // --- INDEXEDDB & PENGATURAN SIDEBAR / FOLDER DASHBOARD ---
     const DB_NAME = "SDHangarGoogleRealtimeDB";
     const DB_VERSION = 1;
     const STORE_NAME = "items";
     const DASHBOARD_PARENTS_KEY = "sd_hangar_dashboard_parents";
+    const SUBMENU_HIDDEN_KEY = "sd_hangar_submenu_hidden";
+    const HIDDEN_MENUS_KEY = "sd_hangar_hidden_menus";
+
     let db, allItems = [], currentFolderId = "root", currentFilter = "all", draggedItemId = null, movingItemId = null;
     let isBusy = false;
 
     function getDashboardParents() {
-      try {
-        return JSON.parse(localStorage.getItem(DASHBOARD_PARENTS_KEY) || "{}");
-      } catch {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(DASHBOARD_PARENTS_KEY) || "{}"); } catch { return {}; }
     }
-
     function setDashboardParent(itemId, parentId) {
       const map = getDashboardParents();
       map[itemId] = parentId;
       localStorage.setItem(DASHBOARD_PARENTS_KEY, JSON.stringify(map));
     }
-
     function removeDashboardParent(itemId) {
       const map = getDashboardParents();
       if (itemId in map) {
         delete map[itemId];
         localStorage.setItem(DASHBOARD_PARENTS_KEY, JSON.stringify(map));
       }
+    }
+
+    // --- HIDE / UNHIDE MENU SIDEBAR ---
+    function getHiddenMenus() {
+      try { return JSON.parse(localStorage.getItem(HIDDEN_MENUS_KEY) || "[]"); } catch { return []; }
+    }
+
+    function applySidebarMenuPrefs(shouldRender = true) {
+      const groupHidden = localStorage.getItem(SUBMENU_HIDDEN_KEY) === "true";
+      const hiddenMenus = new Set(getHiddenMenus());
+
+      const listEl = document.getElementById("submenuList");
+      const labelEl = document.getElementById("toggleSubmenuLabel");
+      const badgeEl = document.getElementById("toggleSubmenuBadge");
+
+      if (listEl) listEl.classList.toggle("hidden", groupHidden);
+      if (labelEl) labelEl.textContent = groupHidden ? "▸ Tampilkan Menu" : "▾ Sembunyikan Menu";
+      if (badgeEl) badgeEl.textContent = groupHidden ? "Unhide" : "Hide";
+
+      ["folder", "photo", "file", "link"].forEach(key => {
+        const isHidden = hiddenMenus.has(key);
+        document.querySelectorAll(`.nav-submenu-list .nav-btn[data-filter="${key}"], .mobile-bottom-nav .mob-nav-btn[data-filter="${key}"]`).forEach(btn => {
+          btn.style.display = isHidden ? "none" : "";
+        });
+        const chk = document.getElementById(`chkMenu_${key}`);
+        if (chk) chk.checked = !isHidden;
+      });
+
+      if ((groupHidden && currentFilter !== "all") || hiddenMenus.has(currentFilter)) {
+        currentFilter = "all";
+        document.querySelectorAll(".nav-btn, .mob-nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll('[data-filter="all"]').forEach(b => b.classList.add("active"));
+        if (shouldRender) renderItems();
+      }
+    }
+
+    function toggleSubmenuGroup() {
+      const current = localStorage.getItem(SUBMENU_HIDDEN_KEY) === "true";
+      localStorage.setItem(SUBMENU_HIDDEN_KEY, String(!current));
+      applySidebarMenuPrefs(true);
+    }
+
+    function toggleMenuManager() {
+      const mgr = document.getElementById("submenuManager");
+      const btn = document.getElementById("manageSubmenuBtn");
+      const isOpen = mgr.classList.toggle("open");
+      if (btn) btn.classList.toggle("active", isOpen);
+    }
+
+    function toggleSingleMenu(key, isVisible) {
+      const hidden = new Set(getHiddenMenus());
+      if (isVisible) hidden.delete(key);
+      else hidden.add(key);
+      localStorage.setItem(HIDDEN_MENUS_KEY, JSON.stringify(Array.from(hidden)));
+
+      if (isVisible && localStorage.getItem(SUBMENU_HIDDEN_KEY) === "true") {
+        localStorage.setItem(SUBMENU_HIDDEN_KEY, "false");
+      }
+      applySidebarMenuPrefs(true);
     }
 
     function initDB() {
@@ -646,7 +759,7 @@
       return json;
     }
 
-    // --- REAL-TIME SYNC (TETAP MENJAGA SUSUNAN FOLDER DASHBOARD) ---
+    // --- REAL-TIME SYNC ---
     async function syncWithGoogle(showFeedback = false) {
       if (!isGoogleConnected() || isBusy) return;
       isBusy = true;
@@ -759,13 +872,14 @@
       document.querySelectorAll(".nav-btn, .mob-nav-btn").forEach(b => b.classList.remove("active"));
       document.querySelectorAll(`.nav-btn[data-filter="${filter}"], .mob-nav-btn[data-filter="${filter}"]`).forEach(b => b.classList.add("active"));
       if (btnEl) btnEl.classList.add("active");
-      if (!isMobile && window.innerWidth <= 860) toggleSidebar();
+      if (!isMobile && window.innerWidth <= 860 && document.getElementById("sidebar").classList.contains("open")) {
+        toggleSidebar();
+      }
       renderItems();
     }
 
     function navigateToFolder(id) {
       currentFolderId = id;
-      // Jika sebelumnya filter di "folder", kembalikan ke "all" agar Foto & Link di dalam folder langsung muncul
       if (id !== "root" && currentFilter === "folder") {
         currentFilter = "all";
         document.querySelectorAll(".nav-btn, .mob-nav-btn").forEach(b => b.classList.remove("active"));
@@ -973,7 +1087,7 @@
       showToast("🗑 Berhasil dihapus!");
     }
 
-    // --- MOVE & DRAG DROP (DASHBOARD PRIORITAS, DRIVE OPSIONAL) ---
+    // --- MOVE & DRAG DROP ---
     function isDescendant(childId, parentId) {
       let curr = childId;
       while (curr && curr !== "root") {
@@ -991,7 +1105,6 @@
         return showToast("⚠️ Tidak bisa pindah ke dalam diri sendiri!");
       }
 
-      // Langsung simpan ke Dashboard (IndexedDB + override localStorage) agar tampil & tidak tertimpa auto-sync
       item.parentId = targetFolderId;
       setDashboardParent(item.id, targetFolderId);
       await dbPut(item);
@@ -1259,6 +1372,13 @@
       const unit = localStorage.getItem("sd_hangar_unit") || "rx78";
       const map = { rx78: 0, zaku: 1, strike: 2 };
       setUnitTheme(unit, document.querySelectorAll(".unit-btn")[map[unit] || 0]);
+
+      // Tampilan awal selalu dimulai dari "Semua Unit" di Hangar Base
+      currentFolderId = "root";
+      currentFilter = "all";
+      applySidebarMenuPrefs(false);
+      document.querySelectorAll(".nav-btn, .mob-nav-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll('[data-filter="all"]').forEach(b => b.classList.add("active"));
 
       await initDB();
       const cached = await dbGetAll();
