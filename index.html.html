@@ -268,9 +268,9 @@
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
     /* Main */
-    .main { margin-left: 276px; flex: 1; padding: 20px 28px 90px; max-width: 1440px; width: 100%; }
+    .main { margin-left: 276px; flex: 1; padding: 20px 28px 120px; max-width: 1440px; width: 100%; }
 
-    /* === SAMBUTAN CHIBI + BALON DIALOG KOMIK (HANYA PENCARIAN DI SINI) === */
+    /* === SAMBUTAN CHIBI + BALON DIALOG KOMIK === */
     .welcome-comic-stage {
       display: flex;
       align-items: center;
@@ -457,9 +457,16 @@
     .btn-accent:hover { filter: brightness(0.92); color: #fff; }
     .btn-teal { background: var(--teal); color: #fff; border-color: var(--teal); }
     .btn-teal:hover { filter: brightness(0.92); color: #fff; }
+    .btn-select-active {
+      background: var(--gold); color: #0f172a; border-color: #0f172a;
+      box-shadow: 2px 2px 0 #0f172a;
+    }
+    .btn-select-active:hover { background: #fde047; color: #0f172a; border-color: #0f172a; }
     .btn-sm { padding: 6px 9px; font-size: 0.76rem; border-radius: 8px; }
     .btn-danger { color: var(--danger); border-color: transparent; background: var(--danger-soft); }
     .btn-danger:hover { background: #fecaca; border-color: var(--danger); color: var(--danger); }
+    .btn-danger-solid { color: #fff; border-color: var(--danger); background: var(--danger); }
+    .btn-danger-solid:hover { filter: brightness(0.9); color: #fff; background: var(--danger); }
 
     .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .stat-card {
@@ -500,12 +507,118 @@
     .card.dragging { opacity: 0.45; transform: scale(0.96); }
     .card.drag-over { border: 2.5px dashed var(--accent); background: var(--primary-soft); transform: scale(1.03); box-shadow: var(--shadow-hud); }
 
+    /* === MULTI-CHOICE SELECTION STYLES === */
+    body.selection-mode .card { cursor: pointer; }
+    .card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft), 0 10px 22px rgba(29, 78, 216, 0.16);
+      background: linear-gradient(180deg, var(--primary-soft) 0%, #ffffff 100%);
+    }
+    .card-select-wrap {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--border);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .card-select-wrap:hover {
+      border-color: var(--primary);
+      transform: scale(1.08);
+      background: #ffffff;
+    }
+    .card.selected .card-select-wrap {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .card-select-input {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      background: transparent;
+      border: none;
+      outline: none;
+    }
+    .card-select-input::after {
+      content: "";
+      width: 11px;
+      height: 6px;
+      border-left: 2.6px solid #ffffff;
+      border-bottom: 2.6px solid #ffffff;
+      transform: rotate(-45deg) scale(0);
+      margin-top: -2px;
+      transition: transform 0.12s ease;
+    }
+    .card-select-input:checked::after {
+      transform: rotate(-45deg) scale(1);
+    }
+
+    /* Floating Bulk Action Bar */
+    .bulk-action-bar {
+      position: fixed;
+      bottom: 18px;
+      left: calc(276px + (100% - 276px) / 2);
+      transform: translateX(-50%) translateY(130px);
+      background: #0f172a;
+      color: #ffffff;
+      border: 2.5px solid var(--visor);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      z-index: 45;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.38);
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      opacity: 0;
+      pointer-events: none;
+      max-width: calc(100vw - 310px);
+    }
+    .bulk-action-bar.active {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .bulk-count-pill {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .bulk-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
     .badge-mecha {
       position: absolute; top: 8px; left: 8px; background: rgba(15, 23, 42, 0.82); color: #fff;
       font-size: 0.64rem; font-weight: 700; padding: 3px 7px; border-radius: 6px; z-index: 2;
     }
     .badge-drive {
-      position: absolute; top: 8px; right: 8px; background: #16a34a; color: #fff;
+      position: absolute; top: 8px; right: 40px; background: #16a34a; color: #fff;
       font-size: 0.62rem; font-weight: 700; padding: 3px 7px; border-radius: 6px; z-index: 2;
     }
     .badge-folder-origin {
@@ -525,7 +638,8 @@
     }
 
     .card-folder { padding: 16px; cursor: pointer; gap: 12px; background: linear-gradient(180deg, #fff 0%, var(--bg-panel) 100%); }
-    .folder-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .card-folder.selected { background: linear-gradient(180deg, var(--primary-soft) 0%, #fff 100%); }
+    .folder-left { display: flex; align-items: center; gap: 12px; min-width: 0; padding-right: 32px; }
     .folder-crate-icon {
       width: 42px; height: 42px; border-radius: 10px; background: var(--primary-soft);
       border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--primary);
@@ -577,13 +691,13 @@
     .preview-img-large { max-width: 100%; max-height: 68vh; border-radius: 10px; margin-bottom: 12px; border: 2px solid var(--border); }
 
     .mobile-menu-btn, .mobile-bottom-nav { display: none; }
-    .toast { position: fixed; bottom: 75px; right: 20px; background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 10px; border-left: 4px solid var(--visor); font-size: 0.86rem; font-weight: 600; z-index: 95; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: none; }
+    .toast { position: fixed; bottom: 84px; right: 20px; background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 10px; border-left: 4px solid var(--visor); font-size: 0.86rem; font-weight: 600; z-index: 95; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: none; }
     .toast.show { display: block; }
 
     @media (max-width: 860px) {
       .sidebar { transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); }
-      .main { margin-left: 0; padding: 14px 14px 92px; }
+      .main { margin-left: 0; padding: 14px 14px 145px; }
       .welcome-comic-stage { flex-direction: column; gap: 18px; }
       .comic-bubble { width: 100%; padding: 16px 18px; text-align: center; border-radius: 28px; }
       .comic-bubble::before {
@@ -608,6 +722,15 @@
       }
       .mob-nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; font-size: 0.68rem; font-weight: 600; color: var(--text-muted); gap: 2px; padding: 4px 8px; cursor: pointer; }
       .mob-nav-btn.active { color: var(--primary); }
+      .bulk-action-bar {
+        left: 50%;
+        bottom: 66px;
+        width: calc(100vw - 20px);
+        max-width: calc(100vw - 20px);
+        padding: 9px 10px;
+        gap: 7px;
+      }
+      .bulk-action-bar .btn-sm { padding: 6px 8px; font-size: 0.74rem; }
     }
   </style>
 </head>
@@ -693,7 +816,7 @@
 
   <!-- Main -->
   <main class="main">
-    <!-- Karakter Chibi Gundam + Balon Dialog Komik (Hanya Menu Pencarian di Sini) -->
+    <!-- Karakter Chibi Gundam + Balon Dialog Komik -->
     <section class="welcome-comic-stage">
       <div class="chibi-character-wrap">
         <div class="welcome-chibi-stage" id="welcomeMascot" onclick="pokeChibiMascot()" title="Klik Chibi untuk ganti pose!"></div>
@@ -727,6 +850,7 @@
       <button type="button" class="btn mobile-menu-btn" onclick="toggleSidebar()">☰ Hangar</button>
       <span class="hud-header-title">⚡ TAMBAH DATA HANGAR</span>
       <div class="action-buttons">
+        <button type="button" class="btn" id="multiSelectToggleBtn" onclick="toggleSelectionMode()">☑ Pilih Banyak</button>
         <button type="button" class="btn" onclick="openModal('folderModal')">+ 📦 Folder</button>
         <button type="button" class="btn btn-accent" onclick="openModal('photoModal')">+ 🖼️ Foto</button>
         <button type="button" class="btn btn-teal" onclick="openModal('fileModal')">+ 📄 File</button>
@@ -742,7 +866,7 @@
     </div>
 
     <div class="drop-hint-bar">
-      <span>⚡ <strong>Live Sync Google Drive & Sheets:</strong> Susunan folder di dashboard tersimpan otomatis tanpa harus memindahkan file di Google Drive!</span>
+      <span>⚡ <strong>Live Sync & Multi-Choice:</strong> Centang kotak di pojok kartu (atau klik <em>Pilih Banyak</em>) untuk memindahkan / menghapus banyak item sekaligus!</span>
       <div style="display:flex; gap:6px;">
         <button type="button" class="btn btn-sm" onclick="syncWithGoogle(true)">🔄 Sync</button>
         <button type="button" class="btn btn-sm btn-primary" onclick="openModal('cloudModal')">⚙ Pengaturan</button>
@@ -752,6 +876,17 @@
     <div class="breadcrumb" id="breadcrumb"></div>
     <div class="items-grid" id="itemsGrid"></div>
   </main>
+
+  <!-- Floating Bulk Action Bar -->
+  <div class="bulk-action-bar" id="bulkActionBar">
+    <span class="bulk-count-pill" id="bulkCountPill">0 dipilih</span>
+    <div class="bulk-btn-group">
+      <button type="button" class="btn btn-sm" id="bulkSelectAllBtn" onclick="selectAllVisible()">☑ Pilih Semua</button>
+      <button type="button" class="btn btn-sm btn-primary" id="bulkMoveBtn" onclick="openBulkMoveModal()">🚀 Pindah</button>
+      <button type="button" class="btn btn-sm btn-danger-solid" id="bulkDeleteBtn" onclick="deleteSelectedItems()">🗑 Hapus</button>
+      <button type="button" class="btn btn-sm" onclick="clearSelection()" title="Batalkan pilihan">✕ Batal</button>
+    </div>
+  </div>
 
   <!-- Mobile Bottom Nav -->
   <nav class="mobile-bottom-nav">
@@ -824,10 +959,10 @@
     </div>
   </div>
 
-  <!-- Modal Pindah Folder -->
+  <!-- Modal Pindah Folder (Mendukung Single & Multi Item) -->
   <div class="modal-backdrop" id="moveModal">
     <div class="modal">
-      <div class="modal-header"><h3>🚀 Pindahkan ke Folder Dashboard</h3><button type="button" class="close-btn" onclick="closeModal('moveModal')">&times;</button></div>
+      <div class="modal-header"><h3 id="moveModalTitle">🚀 Pindahkan ke Folder Dashboard</h3><button type="button" class="close-btn" onclick="closeModal('moveModal')">&times;</button></div>
       <div class="form-group"><label>Folder Tujuan:</label><select id="moveTargetSelect"></select></div>
       <div class="form-group" style="display:flex; align-items:center; gap:8px; margin-top:10px;">
         <input type="checkbox" id="moveSyncDriveCheck" style="width:auto;" />
@@ -1128,7 +1263,6 @@
 
     function scheduleRandomChibiPose() {
       if (randomPoseTimer) clearTimeout(randomPoseTimer);
-      // Durasi random antara 4,5 detik sampai 10 detik
       const randomMs = 4500 + Math.floor(Math.random() * 5500);
       randomPoseTimer = setTimeout(() => {
         const candidates = CHIBI_POSES.filter(p => p !== currentChibiPose);
@@ -1180,7 +1314,11 @@
     const SUBMENU_HIDDEN_KEY = "sd_hangar_submenu_hidden";
     const HIDDEN_MENUS_KEY = "sd_hangar_hidden_menus";
 
-    let db, allItems = [], currentFolderId = "root", currentFilter = "all", draggedItemId = null, movingItemId = null;
+    let db, allItems = [], currentFolderId = "root", currentFilter = "all", draggedItemId = null;
+    let movingItemIds = [];
+    let selectedIds = new Set();
+    let isSelectionMode = false;
+    let currentFilteredIds = [];
     let isBusy = false;
 
     function getDashboardParents() {
@@ -1197,6 +1335,104 @@
         delete map[itemId];
         localStorage.setItem(DASHBOARD_PARENTS_KEY, JSON.stringify(map));
       }
+    }
+
+    // --- MULTI-CHOICE SELECTION LOGIC ---
+    function toggleSelectionMode(forceState) {
+      isSelectionMode = typeof forceState === "boolean" ? forceState : !isSelectionMode;
+      if (!isSelectionMode && selectedIds.size === 0) {
+        // exit cleanly
+      }
+      document.body.classList.toggle("selection-mode", isSelectionMode);
+      const btn = document.getElementById("multiSelectToggleBtn");
+      if (btn) {
+        btn.classList.toggle("btn-select-active", isSelectionMode);
+        btn.textContent = isSelectionMode ? "✓ Mode Pilih Aktif" : "☑ Pilih Banyak";
+      }
+      updateBulkActionBar();
+    }
+
+    function toggleSelectItem(id, event) {
+      if (event) event.stopPropagation();
+      if (selectedIds.has(id)) {
+        selectedIds.delete(id);
+      } else {
+        selectedIds.add(id);
+      }
+      syncCardSelectionDOM(id);
+      updateBulkActionBar();
+    }
+
+    function syncCardSelectionDOM(id) {
+      const isSelected = selectedIds.has(id);
+      const card = document.querySelector(`.card[data-id="${CSS.escape(id)}"]`);
+      if (card) {
+        card.classList.toggle("selected", isSelected);
+        const chk = card.querySelector(".card-select-input");
+        if (chk) chk.checked = isSelected;
+      }
+    }
+
+    function handleCardClick(id, type, event) {
+      if (isSelectionMode) {
+        toggleSelectItem(id, event);
+        return;
+      }
+      if (type === "folder") {
+        navigateToFolder(id);
+      } else if (type === "photo") {
+        openPreview(id);
+      }
+    }
+
+    function selectAllVisible() {
+      if (currentFilteredIds.length === 0) return;
+      const allVisibleSelected = currentFilteredIds.every(id => selectedIds.has(id));
+      if (allVisibleSelected) {
+        currentFilteredIds.forEach(id => selectedIds.delete(id));
+      } else {
+        currentFilteredIds.forEach(id => selectedIds.add(id));
+      }
+      currentFilteredIds.forEach(syncCardSelectionDOM);
+      updateBulkActionBar();
+    }
+
+    function clearSelection() {
+      const prev = Array.from(selectedIds);
+      selectedIds.clear();
+      prev.forEach(syncCardSelectionDOM);
+      toggleSelectionMode(false);
+      updateBulkActionBar();
+    }
+
+    function pruneSelection() {
+      const validIds = new Set(allItems.map(i => i.id));
+      for (const id of Array.from(selectedIds)) {
+        if (!validIds.has(id)) selectedIds.delete(id);
+      }
+      updateBulkActionBar();
+    }
+
+    function updateBulkActionBar() {
+      const bar = document.getElementById("bulkActionBar");
+      const countPill = document.getElementById("bulkCountPill");
+      const selectAllBtn = document.getElementById("bulkSelectAllBtn");
+      const moveBtn = document.getElementById("bulkMoveBtn");
+      const delBtn = document.getElementById("bulkDeleteBtn");
+
+      const count = selectedIds.size;
+      const shouldShow = count > 0 || isSelectionMode;
+
+      if (bar) bar.classList.toggle("active", shouldShow);
+      if (countPill) countPill.textContent = `${count} dipilih`;
+
+      const allVisibleSelected = currentFilteredIds.length > 0 && currentFilteredIds.every(id => selectedIds.has(id));
+      if (selectAllBtn) {
+        selectAllBtn.textContent = allVisibleSelected ? "☐ Batal Semua" : `☑ Pilih Semua (${currentFilteredIds.length})`;
+        selectAllBtn.disabled = currentFilteredIds.length === 0;
+      }
+      if (moveBtn) moveBtn.disabled = count === 0;
+      if (delBtn) delBtn.disabled = count === 0;
     }
 
     // --- HIDE / UNHIDE MENU SIDEBAR ---
@@ -1395,6 +1631,7 @@
           currentFolderId = "root";
         }
 
+        pruneSelection();
         setSyncStatus("cloud", "Live: Drive & Sheets");
         renderStats();
         renderBreadcrumb();
@@ -1693,13 +1930,110 @@
       for (const delId of delSet) {
         await dbDelete(delId);
         removeDashboardParent(delId);
+        selectedIds.delete(delId);
       }
       allItems = allItems.filter(i => !delSet.has(i.id));
+      updateBulkActionBar();
       renderStats(); renderItems();
       showToast("🗑 Berhasil dihapus!");
     }
 
-    // --- MOVE & DRAG DROP ---
+    // --- BULK DELETE (MULTI-CHOICE HAPUS SERENTAK) ---
+    async function deleteSelectedItems() {
+      const selectedArr = Array.from(selectedIds)
+        .map(id => allItems.find(i => i.id === id))
+        .filter(Boolean);
+      if (selectedArr.length === 0) return;
+
+      const msg = selectedArr.length === 1
+        ? `Hapus "${selectedArr[0].name}"? (Juga akan dihapus dari Drive / Sheet)`
+        : `Hapus ${selectedArr.length} item terpilih sekaligus? (Folder akan menghapus isinya juga, termasuk di Drive / Sheet)`;
+      if (!confirm(msg)) return;
+
+      // Cari item top-level agar anak yang berada dalam folder terpilih tidak dihapus 2 kali di Drive
+      const selectedSet = new Set(selectedArr.map(i => i.id));
+      const topLevelTargets = selectedArr.filter(item => {
+        let curr = item.parentId || "root";
+        while (curr && curr !== "root") {
+          if (selectedSet.has(curr)) return false;
+          const p = allItems.find(i => i.id === curr);
+          curr = p ? (p.parentId || "root") : null;
+        }
+        return true;
+      });
+
+      const collectTree = (rootItem) => {
+        const list = [rootItem];
+        if (rootItem.type === "folder") {
+          const walk = (pid) => {
+            allItems.filter(i => (i.parentId || "root") === pid).forEach(c => {
+              list.push(c);
+              if (c.type === "folder") walk(c.id);
+            });
+          };
+          walk(rootItem.id);
+        }
+        return list;
+      };
+
+      const online = isGoogleConnected();
+      const deletedIds = new Set();
+      let failedCount = 0;
+
+      if (online) isBusy = true;
+      try {
+        for (let idx = 0; idx < topLevelTargets.length; idx++) {
+          const target = topLevelTargets[idx];
+          const tree = collectTree(target);
+
+          if (online) {
+            try {
+              setSyncStatus("syncing", `Menghapus ${idx + 1}/${topLevelTargets.length}...`);
+              const childLinkIds = tree.filter(x => x.type === "link" && x.id !== target.id).map(x => x.id);
+              await callGoogleScript({ action: "deleteItem", id: target.id, type: target.type, childLinkIds });
+              tree.forEach(x => deletedIds.add(x.id));
+            } catch (err) {
+              console.error("Gagal hapus item:", target.name, err);
+              failedCount++;
+            }
+          } else {
+            tree.forEach(x => deletedIds.add(x.id));
+          }
+        }
+      } finally {
+        if (online) {
+          isBusy = false;
+          setSyncStatus("cloud", "Live: Drive & Sheets");
+        }
+      }
+
+      for (const delId of deletedIds) {
+        await dbDelete(delId);
+        removeDashboardParent(delId);
+        selectedIds.delete(delId);
+      }
+
+      allItems = allItems.filter(i => !deletedIds.has(i.id));
+      if (currentFolderId !== "root" && !allItems.some(i => i.id === currentFolderId && i.type === "folder")) {
+        currentFolderId = "root";
+      }
+      if (selectedIds.size === 0 && isSelectionMode) {
+        toggleSelectionMode(false);
+      } else {
+        updateBulkActionBar();
+      }
+      renderStats();
+      renderBreadcrumb();
+      renderItems();
+
+      if (failedCount > 0) {
+        showToast(`⚠️ ${deletedIds.size} item dihapus, ${failedCount} gagal.`);
+      } else {
+        showToast(`🗑 ${selectedArr.length} item berhasil dihapus serentak!`);
+      }
+    }
+
+    // --- MOVE & DRAG DROP (SINGLE & MULTI-CHOICE) ---
     function isDescendant(childId, parentId) {
       let curr = childId;
       while (curr && curr !== "root") {
@@ -1711,48 +2045,101 @@
     }
 
     async function moveItemToFolder(itemId, targetFolderId, syncToGoogle = false) {
-      const item = allItems.find(i => i.id === itemId);
-      if (!item || (item.parentId || "root") === targetFolderId) return;
-      if (item.type === "folder" && isDescendant(targetFolderId, item.id)) {
-        return showToast("⚠️ Tidak bisa pindah ke dalam diri sendiri!");
+      return moveItemsToFolder([itemId], targetFolderId, syncToGoogle);
+    }
+
+    async function moveItemsToFolder(itemIds, targetFolderId, syncToGoogle = false) {
+      const toMove = [];
+      for (const itemId of itemIds) {
+        const item = allItems.find(i => i.id === itemId);
+        if (!item || (item.parentId || "root") === targetFolderId) continue;
+        if (item.type === "folder" && isDescendant(targetFolderId, item.id)) continue;
+        toMove.push(item);
       }
 
-      item.parentId = targetFolderId;
-      setDashboardParent(item.id, targetFolderId);
-      await dbPut(item);
+      if (toMove.length === 0) {
+        showToast("⚠️ Tidak ada item valid untuk dipindahkan ke folder tersebut.");
+        return;
+      }
+
+      for (const item of toMove) {
+        item.parentId = targetFolderId;
+        setDashboardParent(item.id, targetFolderId);
+        await dbPut(item);
+        selectedIds.delete(item.id);
+      }
+
+      if (selectedIds.size === 0 && isSelectionMode) {
+        toggleSelectionMode(false);
+      } else {
+        updateBulkActionBar();
+      }
+
       renderStats();
       renderItems();
 
       if (syncToGoogle && isGoogleConnected()) {
+        let syncFailed = 0;
+        isBusy = true;
         try {
-          isBusy = true;
-          setSyncStatus("syncing", "Memindahkan di Drive/Sheet...");
-          await callGoogleScript({ action: "moveItem", id: item.id, type: item.type, targetParentId: targetFolderId });
+          for (let idx = 0; idx < toMove.length; idx++) {
+            const item = toMove[idx];
+            try {
+              setSyncStatus("syncing", `Memindahkan ${idx + 1}/${toMove.length}...`);
+              await callGoogleScript({ action: "moveItem", id: item.id, type: item.type, targetParentId: targetFolderId });
+            } catch (err) {
+              console.warn("Move di Google Drive/Sheet gagal untuk:", item.name, err);
+              syncFailed++;
+            }
+          }
           setSyncStatus("cloud", "Live: Drive & Sheets");
-          showToast(`🚀 "${item.name}" dipindahkan di Dashboard & Drive/Sheet!`);
-        } catch (err) {
-          console.warn("Move di Google Drive/Sheet gagal, tetapi tetap tampil di Dashboard:", err);
-          setSyncStatus("cloud", "Live: Drive & Sheets");
-          showToast(`🚀 "${item.name}" muncul di folder Dashboard (Drive tidak diubah).`);
         } finally {
           isBusy = false;
         }
+
+        if (syncFailed === 0) {
+          showToast(toMove.length === 1
+            ? `🚀 "${toMove[0].name}" dipindahkan di Dashboard & Drive/Sheet!`
+            : `🚀 ${toMove.length} item dipindahkan di Dashboard & Drive/Sheet!`);
+        } else {
+          showToast(`🚀 ${toMove.length} item dipindah di Dashboard (${syncFailed} gagal sinkron ke Drive/Sheet).`);
+        }
       } else {
-        showToast(`🚀 "${item.name}" dipindahkan ke folder Dashboard!`);
+        showToast(toMove.length === 1
+          ? `🚀 "${toMove[0].name}" dipindahkan ke folder Dashboard!`
+          : `🚀 ${toMove.length} item dipindahkan ke folder Dashboard!`);
       }
     }
 
-    function openMoveModal(itemId, e) {
-      if (e) e.stopPropagation();
-      movingItemId = itemId;
-      const item = allItems.find(i => i.id === itemId);
-      const itemParent = item.parentId || "root";
+    function openMoveModalForIds(itemIds) {
+      const validItems = itemIds.map(id => allItems.find(i => i.id === id)).filter(Boolean);
+      if (validItems.length === 0) return;
+      movingItemIds = validItems.map(i => i.id);
+
+      const titleEl = document.getElementById("moveModalTitle");
+      if (titleEl) {
+        titleEl.textContent = validItems.length === 1
+          ? `🚀 Pindahkan "${validItems[0].name}"`
+          : `🚀 Pindahkan ${validItems.length} Item Terpilih`;
+      }
+
       const sel = document.getElementById("moveTargetSelect");
       const btn = document.getElementById("confirmMoveBtn");
-      let opt = itemParent !== "root" ? `<option value="root">🏠 Hangar Base (Home)</option>` : "";
-      allItems.filter(i => i.type === "folder" && !isDescendant(i.id, itemId)).forEach(f => {
-        if (f.id !== itemParent) opt += `<option value="${f.id}">📦 ${escapeHtml(f.name)}</option>`;
+
+      const canMoveToRoot = validItems.some(it => (it.parentId || "root") !== "root");
+      let opt = canMoveToRoot ? `<option value="root">🏠 Hangar Base (Home)</option>` : "";
+
+      allItems.filter(f => f.type === "folder").forEach(f => {
+        // Jangan izinkan pindah ke dalam salah satu folder yang sedang ikut dipindahkan atau turunannya
+        const blockedBySelf = validItems.some(it => it.type === "folder" && isDescendant(f.id, it.id));
+        if (blockedBySelf) return;
+        // Skip folder jika seluruh item yang dipilih sudah berada di folder tersebut
+        const allAlreadyInside = validItems.every(it => (it.parentId || "root") === f.id);
+        if (allAlreadyInside) return;
+
+        opt += `<option value="${f.id}">📦 ${escapeHtml(f.name)}</option>`;
       });
+
       if (!opt) {
         opt = `<option value="" disabled selected>Tidak ada folder tujuan lain</option>`;
         if (btn) btn.disabled = true;
@@ -1760,9 +2147,20 @@
         if (btn) btn.disabled = false;
       }
       sel.innerHTML = opt;
+
       const chk = document.getElementById("moveSyncDriveCheck");
       if (chk) chk.checked = false;
       openModal("moveModal");
+    }
+
+    function openMoveModal(itemId, e) {
+      if (e) e.stopPropagation();
+      openMoveModalForIds([itemId]);
+    }
+
+    function openBulkMoveModal() {
+      if (selectedIds.size === 0) return;
+      openMoveModalForIds(Array.from(selectedIds));
     }
 
     async function confirmMoveItem() {
@@ -1770,9 +2168,10 @@
       if (!targetId) return;
       const syncToGoogle = document.getElementById("moveSyncDriveCheck")?.checked || false;
       closeModal("moveModal");
-      if (movingItemId) {
-        await moveItemToFolder(movingItemId, targetId, syncToGoogle);
-        movingItemId = null;
+      if (movingItemIds.length > 0) {
+        const idsToMove = [...movingItemIds];
+        movingItemIds = [];
+        await moveItemsToFolder(idsToMove, targetId, syncToGoogle);
       }
     }
 
@@ -1879,34 +2278,43 @@
       const filtered = allItems.filter(item => {
         const itemParent = item.parentId || "root";
         const matchQ = !q || item.name.toLowerCase().includes(q) || (item.description && item.description.toLowerCase().includes(q));
-        // Jika sedang mencari ATAU memilih menu kategori sidebar (Folder/Foto/File/Link), tampilkan seluruh data kategori tsb lintas folder
         const matchF = (q || currentFilter !== "all") ? true : itemParent === currentFolderId;
         const matchT = currentFilter === "all" ? true : item.type === currentFilter;
         return matchQ && matchF && matchT;
       });
 
       filtered.sort((a, b) => (a.type === "folder" && b.type !== "folder" ? -1 : a.type !== "folder" && b.type === "folder" ? 1 : b.createdAt - a.createdAt));
+      currentFilteredIds = filtered.map(i => i.id);
 
       if (filtered.length === 0) {
         grid.innerHTML = `<div class="empty-state"><div style="width:94px;height:94px;margin:0 auto 10px;">${getChibiSvg(unit, "sit")}</div><h3 class="hud-font">HANGAR KOSONG!</h3><p style="font-size:0.88rem;margin-top:4px;">Tarik Foto / File apa saja ke layar ini atau klik tombol di atas!</p></div>`;
+        updateBulkActionBar();
         return;
       }
 
       const showFolderOrigin = Boolean(q || currentFilter !== "all");
 
       grid.innerHTML = filtered.map(item => {
+        const isSelected = selectedIds.has(item.id);
+        const selClass = isSelected ? "selected" : "";
+        const selectCheckbox = `
+          <label class="card-select-wrap" onclick="event.stopPropagation()" title="Pilih item">
+            <input type="checkbox" class="card-select-input" ${isSelected ? "checked" : ""} onchange="toggleSelectItem('${item.id}', event)" />
+          </label>`;
+
         const originName = showFolderOrigin ? getFolderNameById(item.parentId) : "";
         const originBadge = originName ? `<span class="badge-folder-origin" title="Di folder: ${escapeHtml(originName)}">📁 ${escapeHtml(originName)}</span>` : "";
 
         if (item.type === "folder") {
           const count = allItems.filter(c => (c.parentId || "root") === item.id).length;
           return `
-            <div class="card card-folder" draggable="true" ondragstart="handleCardDragStart(event,'${item.id}')" ondragend="handleCardDragEnd(event)" ondragover="handleDropTargetDragOver(event)" ondragleave="handleDropTargetDragLeave(event)" ondrop="handleDropTargetDrop(event,'${item.id}')" onclick="navigateToFolder('${item.id}')">
+            <div class="card card-folder ${selClass}" data-id="${item.id}" draggable="true" ondragstart="handleCardDragStart(event,'${item.id}')" ondragend="handleCardDragEnd(event)" ondragover="handleDropTargetDragOver(event)" ondragleave="handleDropTargetDragLeave(event)" ondrop="handleDropTargetDrop(event,'${item.id}')" onclick="handleCardClick('${item.id}','folder',event)">
+              ${selectCheckbox}
               <div class="folder-left">
                 <div class="folder-crate-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg></div>
                 <div style="min-width:0"><div class="card-title">${escapeHtml(item.name)}</div><div class="card-sub">${count} item</div>${originBadge}</div>
               </div>
-              <div class="card-actions" style="padding:8px 0 0;background:transparent;">
+              <div class="card-actions" style="padding:8px 0 0;background:transparent;" onclick="event.stopPropagation()">
                 <button type="button" class="btn btn-sm" onclick="openMoveModal('${item.id}',event)">Pindah</button>
                 <div style="display:flex;gap:4px;">
                   <button type="button" class="btn btn-sm" onclick="renameItem('${item.id}',event)" title="Rename">✎</button>
@@ -1919,12 +2327,13 @@
         if (item.type === "photo") {
           const src = isSafeUrl(item.url, true) ? item.url : "";
           return `
-            <div class="card" draggable="true" ondragstart="handleCardDragStart(event,'${item.id}')" ondragend="handleCardDragEnd(event)">
+            <div class="card ${selClass}" data-id="${item.id}" draggable="true" ondragstart="handleCardDragStart(event,'${item.id}')" ondragend="handleCardDragEnd(event)" onclick="if(isSelectionMode) toggleSelectItem('${item.id}', event)">
+              ${selectCheckbox}
               <span class="badge-mecha">OPTIC-DATA</span>
               ${item.driveUrl ? `<span class="badge-drive">DRIVE</span>` : ""}
-              <div class="photo-thumb-wrap" onclick="openPreview('${item.id}')"><img src="${escapeHtml(src)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="handleImgError(this)" /></div>
+              <div class="photo-thumb-wrap" onclick="event.stopPropagation(); handleCardClick('${item.id}','photo',event)"><img src="${escapeHtml(src)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="handleImgError(this)" /></div>
               <div class="card-body"><div class="card-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>${originBadge}</div>
-              <div class="card-actions">
+              <div class="card-actions" onclick="event.stopPropagation()">
                 <button type="button" class="btn btn-sm" onclick="openMoveModal('${item.id}',event)">Pindah</button>
                 <div style="display:flex;gap:4px;">
                   <button type="button" class="btn btn-sm btn-primary" onclick="openPreview('${item.id}')">Lihat</button>
@@ -1939,7 +2348,8 @@
           const safeHref = isSafeUrl(item.driveUrl || item.url, true) ? (item.driveUrl || item.url) : "#";
           const safeDl = isSafeUrl(item.downloadUrl || item.url, true) ? (item.downloadUrl || item.url) : "#";
           return `
-            <div class="card" draggable="true" ondragstart="handleCardDragStart(event,'${item.id}')" ondragend="handleCardDragEnd(event)">
+            <div class="card ${selClass}" data-id="${item.id}" draggable="true" ondragstart="handleCardDragStart(event,'${item.id}')" ondragend="handleCardDragEnd(event)" onclick="if(isSelectionMode) toggleSelectItem('${item.id}', event)">
+              ${selectCheckbox}
               <span class="badge-mecha" style="background:var(--teal);">DATA-FILE</span>
               ${item.driveUrl ? `<span class="badge-drive">DRIVE</span>` : ""}
               <div class="file-hero">
@@ -1947,7 +2357,7 @@
                 <span style="font-size:0.72rem;font-weight:700;color:var(--teal);">${escapeHtml(formatBytes(item.fileSize) || "FILE")}</span>
               </div>
               <div class="card-body"><div class="card-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>${originBadge}</div>
-              <div class="card-actions">
+              <div class="card-actions" onclick="event.stopPropagation()">
                 <button type="button" class="btn btn-sm" onclick="openMoveModal('${item.id}',event)">Pindah</button>
                 <div style="display:flex;gap:4px;">
                   <a class="btn btn-sm btn-teal" href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer">Buka</a>
@@ -1960,15 +2370,16 @@
 
         const safeLink = isSafeUrl(item.url, false) ? item.url : "#";
         return `
-          <div class="card" draggable="true" ondragstart="handleCardDragStart(event,'${item.id}')" ondragend="handleCardDragEnd(event)">
-            <div class="card-body" style="padding-top:34px;">
+          <div class="card ${selClass}" data-id="${item.id}" draggable="true" ondragstart="handleCardDragStart(event,'${item.id}')" ondragend="handleCardDragEnd(event)" onclick="if(isSelectionMode) toggleSelectItem('${item.id}', event)">
+            ${selectCheckbox}
+            <div class="card-body" style="padding-top:38px;">
               <span class="badge-mecha" style="background:var(--primary);">SHEET-LINK</span>
               <div class="card-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>
-              <a class="link-url" href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.url)}</a>
+              <a class="link-url" href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" onclick="if(isSelectionMode){event.preventDefault();}">${escapeHtml(item.url)}</a>
               ${item.description ? `<div class="card-desc">${escapeHtml(item.description)}</div>` : ""}
               ${originBadge}
             </div>
-            <div class="card-actions">
+            <div class="card-actions" onclick="event.stopPropagation()">
               <button type="button" class="btn btn-sm" onclick="openMoveModal('${item.id}',event)">Pindah</button>
               <div style="display:flex;gap:4px;">
                 <a class="btn btn-sm btn-primary" href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer">Buka ↗</a>
@@ -1978,6 +2389,8 @@
             </div>
           </div>`;
       }).join("");
+
+      updateBulkActionBar();
     }
 
     function exportData() {
@@ -2023,14 +2436,12 @@
       const map = { rx78: 0, zaku: 1, strike: 2 };
       setUnitTheme(unit, document.querySelectorAll(".unit-btn")[map[unit] || 0]);
 
-      // Tampilan awal selalu "Semua Unit" di Hangar Base
       currentFolderId = "root";
       currentFilter = "all";
       applySidebarMenuPrefs(false);
       document.querySelectorAll(".nav-btn, .mob-nav-btn").forEach(b => b.classList.remove("active"));
       document.querySelectorAll('[data-filter="all"]').forEach(b => b.classList.add("active"));
 
-      // Mulai dengan pose acak & langsung aktifkan timer pose random otomatis
       const startPose = CHIBI_POSES[Math.floor(Math.random() * CHIBI_POSES.length)];
       setChibiPose(startPose);
 
@@ -2051,4 +2462,3 @@
   </script>
 </body>
 </html>
-```
