@@ -270,13 +270,13 @@
     /* Main */
     .main { margin-left: 276px; flex: 1; padding: 20px 28px 120px; max-width: 1440px; width: 100%; }
 
-    /* === SAMBUTAN CHIBI + BALON DIALOG KOMIK === */
+    /* === SAMBUTAN CHIBI + BALON DIALOG KOMIK + STICKY NOTE HARIAN === */
     .welcome-comic-stage {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       margin-bottom: 18px;
-      padding: 4px 4px 6px;
+      padding: 6px 4px 8px;
       position: relative;
     }
 
@@ -328,11 +328,11 @@
     .comic-bubble {
       position: relative;
       flex: 1;
-      min-width: 0;
+      min-width: 260px;
       background: #ffffff;
       border: 3px solid #0f172a;
-      border-radius: 38px;
-      padding: 18px 24px;
+      border-radius: 34px;
+      padding: 18px 22px;
       box-shadow: 5px 5px 0px #0f172a;
     }
     .comic-bubble::before {
@@ -367,7 +367,7 @@
       margin-bottom: 4px;
     }
     .comic-greeting-title {
-      font-size: 1.24rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: #0f172a;
     }
@@ -381,7 +381,7 @@
       border-radius: 999px;
     }
     .comic-speech-text {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: #1e293b;
       line-height: 1.48;
       margin-bottom: 12px;
@@ -403,7 +403,7 @@
       border-radius: 999px;
       border: 2.5px solid #0f172a;
       background: var(--bg-panel);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       outline: none;
       transition: all 0.15s;
@@ -427,6 +427,229 @@
       line-height: 1;
     }
     .comic-search-clear.show { display: inline-flex; align-items: center; justify-content: center; }
+
+    /* === STICKY NOTE LINK HARIAN (DI SAMPING BUBLE DIALOG) === */
+    .sticky-note-card {
+      position: relative;
+      width: 315px;
+      flex-shrink: 0;
+      background: #fef08a;
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 27px,
+        rgba(180, 83, 9, 0.11) 28px
+      );
+      border: 3px solid #0f172a;
+      border-radius: 16px 16px 20px 16px;
+      padding: 14px 14px 10px;
+      box-shadow: 5px 5px 0px #0f172a;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sticky-note-card::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 72px;
+      height: 16px;
+      background: rgba(56, 189, 248, 0.65);
+      border: 2px solid #0f172a;
+      border-radius: 3px;
+    }
+    .sticky-note-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 6px;
+      border-bottom: 2px dashed rgba(15, 23, 42, 0.25);
+    }
+    .sticky-note-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .sticky-note-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .sticky-progress-pill {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #0f172a;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .sticky-add-toggle {
+      border: 2px solid #0f172a;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #0f172a;
+      transition: transform 0.1s, background 0.15s;
+      white-space: nowrap;
+    }
+    .sticky-add-toggle:hover {
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+    .sticky-add-form {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #0f172a;
+      border-radius: 10px;
+      padding: 8px;
+    }
+    .sticky-add-form.open { display: flex; }
+    .sticky-add-form input {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 7px;
+      border: 1.5px solid #0f172a;
+      background: #ffffff;
+      font-size: 0.78rem;
+      outline: none;
+    }
+    .sticky-add-form input:focus {
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+    .sticky-form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .sticky-btn-mini {
+      border: 1.5px solid #0f172a;
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .sticky-btn-mini.save {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .sticky-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 138px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .sticky-list::-webkit-scrollbar { width: 5px; }
+    .sticky-list::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.28); border-radius: 99px; }
+
+    .sticky-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid rgba(15, 23, 42, 0.24);
+      border-radius: 8px;
+      padding: 5px 7px;
+      transition: background 0.15s, opacity 0.15s;
+    }
+    .sticky-item:hover { background: #ffffff; border-color: #0f172a; }
+    .sticky-item.done {
+      opacity: 0.65;
+      background: rgba(255, 255, 255, 0.45);
+    }
+    .sticky-check {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sticky-link {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #0f172a;
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .sticky-link:hover { color: var(--primary); text-decoration: underline; }
+    .sticky-item.done .sticky-link {
+      text-decoration: line-through;
+      color: #475569;
+    }
+    .sticky-del-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: none;
+      background: rgba(220, 38, 38, 0.12);
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sticky-del-btn:hover { background: var(--danger); color: #ffffff; }
+    .sticky-empty {
+      font-size: 0.78rem;
+      color: #713f12;
+      text-align: center;
+      padding: 12px 6px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1.5px dashed rgba(15, 23, 42, 0.28);
+      border-radius: 8px;
+    }
+    .sticky-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 4px;
+      border-top: 1.5px dashed rgba(15, 23, 42, 0.22);
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: #713f12;
+    }
+    .sticky-reset-btn {
+      border: 1px solid rgba(15, 23, 42, 0.4);
+      background: rgba(255, 255, 255, 0.75);
+      color: #0f172a;
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .sticky-reset-btn:hover { background: #ffffff; }
 
     .hud-header {
       display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
@@ -694,12 +917,17 @@
     .toast { position: fixed; bottom: 84px; right: 20px; background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 10px; border-left: 4px solid var(--visor); font-size: 0.86rem; font-weight: 600; z-index: 95; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: none; }
     .toast.show { display: block; }
 
+    @media (max-width: 1180px) {
+      .welcome-comic-stage { flex-wrap: wrap; }
+      .sticky-note-card { width: 100%; flex: 1 1 100%; }
+    }
+
     @media (max-width: 860px) {
       .sidebar { transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); }
       .main { margin-left: 0; padding: 14px 14px 145px; }
       .welcome-comic-stage { flex-direction: column; gap: 18px; }
-      .comic-bubble { width: 100%; padding: 16px 18px; text-align: center; border-radius: 28px; }
+      .comic-bubble { width: 100%; min-width: 0; padding: 16px 18px; text-align: center; border-radius: 28px; }
       .comic-bubble::before {
         left: 50%; top: -22px; transform: translateX(-50%);
         border-left: 12px solid transparent; border-right: 12px solid transparent;
@@ -711,6 +939,7 @@
         border-bottom: 17px solid #ffffff; border-top: none;
       }
       .comic-header-line { justify-content: center; }
+      .sticky-note-card { width: 100%; }
       .hud-header-title { display: none; }
       .mobile-menu-btn { display: inline-flex; }
       .action-buttons { width: 100%; }
@@ -816,7 +1045,7 @@
 
   <!-- Main -->
   <main class="main">
-    <!-- Karakter Chibi Gundam + Balon Dialog Komik -->
+    <!-- Karakter Chibi Gundam + Balon Dialog Komik + Sticky Note Harian -->
     <section class="welcome-comic-stage">
       <div class="chibi-character-wrap">
         <div class="welcome-chibi-stage" id="welcomeMascot" onclick="pokeChibiMascot()" title="Klik Chibi untuk ganti pose!"></div>
@@ -844,6 +1073,33 @@
           <button type="button" id="searchClearBtn" class="comic-search-clear" onclick="clearSearch()" title="Hapus pencarian">&times;</button>
         </div>
       </div>
+
+      <!-- Sticky Note Link Harian -->
+      <aside class="sticky-note-card" aria-label="Sticky Note Link Harian">
+        <div class="sticky-note-header">
+          <div class="sticky-note-title-wrap">
+            <span class="sticky-note-title">📌 Link Harian</span>
+            <span class="sticky-progress-pill" id="stickyProgressPill">0/0</span>
+          </div>
+          <button type="button" class="sticky-add-toggle" id="stickyToggleFormBtn" onclick="toggleStickyForm()">+ Tambah</button>
+        </div>
+
+        <form class="sticky-add-form" id="stickyAddForm" onsubmit="addStickyLink(event)">
+          <input type="text" id="stickyLinkTitle" placeholder="Judul tugas (cth: Absen / Cek Email)" />
+          <input type="text" id="stickyLinkUrl" required placeholder="URL Link (cth: https://...)" />
+          <div class="sticky-form-actions">
+            <button type="button" class="sticky-btn-mini" onclick="toggleStickyForm(false)">Batal</button>
+            <button type="submit" class="sticky-btn-mini save">Simpan</button>
+          </div>
+        </form>
+
+        <div class="sticky-list" id="stickyList"></div>
+
+        <div class="sticky-footer">
+          <span id="stickyDateLabel">🔄 Refresh harian</span>
+          <button type="button" class="sticky-reset-btn" onclick="resetStickyToday()" title="Reset semua centang untuk hari ini">↻ Reset</button>
+        </div>
+      </aside>
     </section>
 
     <div class="hud-header">
@@ -1306,6 +1562,159 @@
       input.focus();
     }
 
+    // --- STICKY NOTE HARIAN (AUTO REFRESH SETIAP HARI) ---
+    const STICKY_NOTES_KEY = "sd_hangar_daily_sticky_notes";
+
+    function getLocalDateKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatDisplayDateId(dateKey) {
+      const [y, m, d] = dateKey.split("-").map(Number);
+      const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      return `${d} ${months[(m - 1) || 0]} ${y}`;
+    }
+
+    function loadStickyData(notifyOnRollover = false) {
+      const today = getLocalDateKey();
+      let data = { lastDate: today, items: [] };
+      try {
+        const raw = localStorage.getItem(STICKY_NOTES_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.items)) {
+            data = parsed;
+          }
+        }
+      } catch {}
+
+      if (data.lastDate !== today) {
+        const hadChecked = data.items.some(it => it.done);
+        data.items = data.items.map(it => ({ ...it, done: false }));
+        data.lastDate = today;
+        saveStickyData(data);
+        if (notifyOnRollover && hadChecked) {
+          showToast("🌅 Sticky Note harian telah di-refresh untuk hari baru!");
+        }
+      }
+      return data;
+    }
+
+    function saveStickyData(data) {
+      localStorage.setItem(STICKY_NOTES_KEY, JSON.stringify(data));
+    }
+
+    function toggleStickyForm(forceOpen) {
+      const form = document.getElementById("stickyAddForm");
+      const btn = document.getElementById("stickyToggleFormBtn");
+      const isOpen = typeof forceOpen === "boolean" ? forceOpen : !form.classList.contains("open");
+      form.classList.toggle("open", isOpen);
+      if (btn) btn.textContent = isOpen ? "✕ Tutup" : "+ Tambah";
+      if (isOpen) {
+        document.getElementById("stickyLinkTitle").focus();
+      }
+    }
+
+    function normalizeStickyUrl(raw) {
+      let url = (raw || "").trim();
+      if (!url) return "";
+      if (!/^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(url)) {
+        url = "https://" + url;
+      }
+      return isSafeUrl(url, false) ? url : "";
+    }
+
+    function addStickyLink(e) {
+      e.preventDefault();
+      const rawUrl = document.getElementById("stickyLinkUrl").value;
+      const safeUrl = normalizeStickyUrl(rawUrl);
+      if (!safeUrl) {
+        alert("URL tidak valid! Pastikan diawali http:// atau https://");
+        return;
+      }
+
+      let title = document.getElementById("stickyLinkTitle").value.trim();
+      if (!title) {
+        try { title = new URL(safeUrl).hostname.replace(/^www\./, ""); } catch { title = safeUrl; }
+      }
+
+      const data = loadStickyData(false);
+      data.items.push({
+        id: "sn_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        title,
+        url: safeUrl,
+        done: false
+      });
+      saveStickyData(data);
+
+      document.getElementById("stickyAddForm").reset();
+      toggleStickyForm(false);
+      renderStickyNotes();
+      showToast(`📌 Link harian "${title}" ditambahkan!`);
+    }
+
+    function toggleStickyItemDone(id) {
+      const data = loadStickyData(false);
+      const target = data.items.find(it => it.id === id);
+      if (!target) return;
+      target.done = !target.done;
+      saveStickyData(data);
+      renderStickyNotes();
+    }
+
+    function deleteStickyItem(id) {
+      const data = loadStickyData(false);
+      data.items = data.items.filter(it => it.id !== id);
+      saveStickyData(data);
+      renderStickyNotes();
+      showToast("🗑 Link harian dihapus.");
+    }
+
+    function resetStickyToday() {
+      const data = loadStickyData(false);
+      if (data.items.length === 0) return;
+      data.items = data.items.map(it => ({ ...it, done: false }));
+      data.lastDate = getLocalDateKey();
+      saveStickyData(data);
+      renderStickyNotes();
+      showToast("↻ Status link harian di-refresh!");
+    }
+
+    function renderStickyNotes(notifyOnRollover = false) {
+      const data = loadStickyData(notifyOnRollover);
+      const listEl = document.getElementById("stickyList");
+      const progressEl = document.getElementById("stickyProgressPill");
+      const dateEl = document.getElementById("stickyDateLabel");
+      if (!listEl) return;
+
+      const total = data.items.length;
+      const doneCount = data.items.filter(it => it.done).length;
+      if (progressEl) progressEl.textContent = `${doneCount}/${total}`;
+      if (dateEl) dateEl.textContent = `🔄 Reset tiap hari • ${formatDisplayDateId(data.lastDate)}`;
+
+      if (total === 0) {
+        listEl.innerHTML = `<div class="sticky-empty">Belum ada link harian.<br>Klik <strong>+ Tambah</strong> untuk mengisi daftar tugas harian!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = data.items.map(item => {
+        const href = isSafeUrl(item.url, false) ? item.url : "#";
+        return `
+          <div class="sticky-item ${item.done ? "done" : ""}">
+            <input type="checkbox" class="sticky-check" ${item.done ? "checked" : ""} onchange="toggleStickyItemDone('${item.id}')" title="Tandai selesai hari ini" />
+            <a class="sticky-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(item.title)} — ${escapeHtml(item.url)}">
+              <span>${escapeHtml(item.title)}</span>
+              <span style="font-size:0.7rem; opacity:0.65;">↗</span>
+            </a>
+            <button type="button" class="sticky-del-btn" onclick="deleteStickyItem('${item.id}')" title="Hapus link">&times;</button>
+          </div>`;
+      }).join("");
+    }
+
     // --- INDEXEDDB & PENGATURAN SIDEBAR / FOLDER DASHBOARD ---
     const DB_NAME = "SDHangarGoogleRealtimeDB";
     const DB_VERSION = 1;
@@ -1340,9 +1749,6 @@
     // --- MULTI-CHOICE SELECTION LOGIC ---
     function toggleSelectionMode(forceState) {
       isSelectionMode = typeof forceState === "boolean" ? forceState : !isSelectionMode;
-      if (!isSelectionMode && selectedIds.size === 0) {
-        // exit cleanly
-      }
       document.body.classList.toggle("selection-mode", isSelectionMode);
       const btn = document.getElementById("multiSelectToggleBtn");
       if (btn) {
@@ -1950,7 +2356,6 @@
         : `Hapus ${selectedArr.length} item terpilih sekaligus? (Folder akan menghapus isinya juga, termasuk di Drive / Sheet)`;
       if (!confirm(msg)) return;
 
-      // Cari item top-level agar anak yang berada dalam folder terpilih tidak dihapus 2 kali di Drive
       const selectedSet = new Set(selectedArr.map(i => i.id));
       const topLevelTargets = selectedArr.filter(item => {
         let curr = item.parentId || "root";
@@ -2130,10 +2535,8 @@
       let opt = canMoveToRoot ? `<option value="root">🏠 Hangar Base (Home)</option>` : "";
 
       allItems.filter(f => f.type === "folder").forEach(f => {
-        // Jangan izinkan pindah ke dalam salah satu folder yang sedang ikut dipindahkan atau turunannya
         const blockedBySelf = validItems.some(it => it.type === "folder" && isDescendant(f.id, it.id));
         if (blockedBySelf) return;
-        // Skip folder jika seluruh item yang dipilih sudah berada di folder tersebut
         const allAlreadyInside = validItems.every(it => (it.parentId || "root") === f.id);
         if (allAlreadyInside) return;
 
@@ -2418,16 +2821,22 @@
       e.target.value = "";
     }
 
-    // --- AUTO REAL-TIME POLLING SETIAP 12 DETIK ---
+    // --- AUTO REAL-TIME POLLING SETIAP 12 DETIK + CEK REFRESH HARIAN STICKY NOTE ---
     setInterval(() => {
-      if (document.visibilityState === "visible" && isGoogleConnected() && !isBusy) {
-        syncWithGoogle(false);
+      if (document.visibilityState === "visible") {
+        renderStickyNotes(true);
+        if (isGoogleConnected() && !isBusy) {
+          syncWithGoogle(false);
+        }
       }
     }, 12000);
 
     document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && isGoogleConnected() && !isBusy) {
-        syncWithGoogle(false);
+      if (document.visibilityState === "visible") {
+        renderStickyNotes(true);
+        if (isGoogleConnected() && !isBusy) {
+          syncWithGoogle(false);
+        }
       }
     });
 
@@ -2444,6 +2853,8 @@
 
       const startPose = CHIBI_POSES[Math.floor(Math.random() * CHIBI_POSES.length)];
       setChibiPose(startPose);
+
+      renderStickyNotes(false);
 
       await initDB();
       const cached = await dbGetAll();
