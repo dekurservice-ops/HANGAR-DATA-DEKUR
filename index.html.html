@@ -428,7 +428,7 @@
     }
     .comic-search-clear.show { display: inline-flex; align-items: center; justify-content: center; }
 
-    /* === STICKY NOTE LAPORAN HARIAN (DI SAMPING BUBLE DIALOG) === */
+    /* === STICKY NOTE LAPORAN HARIAN === */
     .sticky-note-card {
       position: relative;
       width: 325px;
@@ -759,6 +759,9 @@
     .card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1); }
     .card.dragging { opacity: 0.45; transform: scale(0.96); }
     .card.drag-over { border: 2.5px dashed var(--accent); background: var(--primary-soft); transform: scale(1.03); box-shadow: var(--shadow-hud); }
+
+    /* Cegah child element folder memicu dragleave palsu saat drag-and-drop */
+    .card-folder .folder-left { pointer-events: none; }
 
     /* === MULTI-CHOICE SELECTION STYLES === */
     body.selection-mode .card { cursor: pointer; }
@@ -1211,7 +1214,7 @@
       <div class="modal-header"><h3>🖼️ Upload Foto ke Folder Drive</h3><button type="button" class="close-btn" onclick="closeModal('photoModal')">&times;</button></div>
       <form onsubmit="savePhoto(event)">
         <div class="form-group"><label>Nama Foto (opsional, default nama file)</label><input type="text" id="photoName" placeholder="Contoh: Desain Chibi" /></div>
-        <div class="form-group"><label>Pilih File Foto (bisa banyak)</label><input type="file" id="photoFile" accept="image/*" required multiple /></div>
+        <div class="form-group"><label>Pilih File Foto (bisa banyak, maks 10MB/file)</label><input type="file" id="photoFile" accept="image/*" required multiple /></div>
         <div class="modal-footer">
           <button type="button" class="btn" onclick="closeModal('photoModal')">Batal</button>
           <button type="submit" class="btn btn-accent">Upload Foto</button>
@@ -1226,7 +1229,7 @@
       <div class="modal-header"><h3>📄 Upload File ke Folder Drive</h3><button type="button" class="close-btn" onclick="closeModal('fileModal')">&times;</button></div>
       <form onsubmit="saveFile(event)">
         <div class="form-group"><label>Nama File (opsional, default nama file asli)</label><input type="text" id="fileNameInput" placeholder="Kosongkan untuk pakai nama asli" /></div>
-        <div class="form-group"><label>Pilih File (PDF, DOCX, XLSX, ZIP, dll — maks ~22MB)</label><input type="file" id="docFileInput" required multiple /></div>
+        <div class="form-group"><label>Pilih File (PDF, DOCX, XLSX, ZIP, dll — maks 10MB/file)</label><input type="file" id="docFileInput" required multiple /></div>
         <div class="modal-footer">
           <button type="button" class="btn" onclick="closeModal('fileModal')">Batal</button>
           <button type="submit" class="btn btn-teal">Upload File</button>
@@ -1515,17 +1518,21 @@
       </svg>`;
     }
 
-    // --- ENGINE POSE OTOMATIS RANDOM + WAKTU RANDOM ---
+    // --- ENGINE POSE CHIBI ---
     const CHIBI_POSES = ["wave", "walk", "sit", "sleep"];
     let currentChibiPose = "wave";
     let randomPoseTimer = null;
 
-    function renderChibiStages() {
+    function renderStaticChibiMascots() {
       const unit = document.documentElement.getAttribute("data-unit") || "rx78";
-      document.getElementById("welcomeMascot").innerHTML = getChibiSvg(unit, currentChibiPose);
       const waveSvg = getChibiSvg(unit, "wave");
       document.getElementById("sidebarMascot").innerHTML = waveSvg;
       document.getElementById("overlayMascot").innerHTML = waveSvg;
+    }
+
+    function renderWelcomeChibi() {
+      const unit = document.documentElement.getAttribute("data-unit") || "rx78";
+      document.getElementById("welcomeMascot").innerHTML = getChibiSvg(unit, currentChibiPose);
     }
 
     function updateWelcomeSummary() {
@@ -1555,11 +1562,15 @@
 
     function scheduleRandomChibiPose() {
       if (randomPoseTimer) clearTimeout(randomPoseTimer);
-      const randomMs = 4500 + Math.floor(Math.random() * 5500);
+      const randomMs = 5500 + Math.floor(Math.random() * 6500);
       randomPoseTimer = setTimeout(() => {
-        const candidates = CHIBI_POSES.filter(p => p !== currentChibiPose);
-        const nextPose = candidates[Math.floor(Math.random() * candidates.length)];
-        setChibiPose(nextPose);
+        if (document.visibilityState === "visible") {
+          const candidates = CHIBI_POSES.filter(p => p !== currentChibiPose);
+          const nextPose = candidates[Math.floor(Math.random() * candidates.length)];
+          setChibiPose(nextPose);
+        } else {
+          scheduleRandomChibiPose();
+        }
       }, randomMs);
     }
 
@@ -1568,7 +1579,7 @@
       document.querySelectorAll(".pose-pill").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-pose") === pose);
       });
-      renderChibiStages();
+      renderWelcomeChibi();
       updateWelcomeSummary();
       scheduleRandomChibiPose();
     }
@@ -1584,21 +1595,26 @@
       setChibiPose(nextPose);
     }
 
+    let searchDebounce = null;
     function onSearchInput() {
       const val = document.getElementById("searchInput").value;
       const clearBtn = document.getElementById("searchClearBtn");
       if (clearBtn) clearBtn.classList.toggle("show", val.trim().length > 0);
-      renderItems();
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(renderItems, 180);
     }
 
     function clearSearch() {
+      clearTimeout(searchDebounce);
       const input = document.getElementById("searchInput");
       input.value = "";
-      onSearchInput();
+      const clearBtn = document.getElementById("searchClearBtn");
+      if (clearBtn) clearBtn.classList.remove("show");
+      renderItems();
       input.focus();
     }
 
-    // --- STICKY NOTE LAPORAN HARIAN (TERHUBUNG KE GOOGLE SHEET + CACHE LOKAL) ---
+    // --- STICKY NOTE LAPORAN HARIAN ---
     const STICKY_NOTES_KEY = "sd_hangar_daily_sticky_notes";
 
     function getLocalDateKey() {
@@ -1619,8 +1635,10 @@
       if (!folderId || folderId === "root") return "Hangar Base";
       const names = [];
       let curr = folderId;
+      const visited = new Set();
       let guard = 0;
-      while (curr && curr !== "root" && guard < 10) {
+      while (curr && curr !== "root" && guard < 12 && !visited.has(curr)) {
+        visited.add(curr);
         const f = allItems.find(i => i.id === curr && i.type === "folder");
         if (!f) break;
         names.unshift(f.name);
@@ -1643,7 +1661,6 @@
         }
       } catch {}
 
-      // Saat berganti hari: link TIDAK dihapus, hanya status centang (done) yang direset
       if (data.lastDate !== today) {
         const hadChecked = data.items.some(it => it.done);
         data.items = data.items.map(it => ({ ...it, done: false }));
@@ -1657,7 +1674,9 @@
     }
 
     function saveStickyData(data) {
-      localStorage.setItem(STICKY_NOTES_KEY, JSON.stringify(data));
+      try {
+        localStorage.setItem(STICKY_NOTES_KEY, JSON.stringify(data));
+      } catch {}
     }
 
     function populateStickyLinkOptions() {
@@ -1743,8 +1762,8 @@
       };
 
       if (isGoogleConnected()) {
+        busyCount++;
         try {
-          isBusy = true;
           setSyncStatus("syncing", "Menyimpan Laporan Harian...");
           const res = await callGoogleScript({
             action: "addDailyNote",
@@ -1754,13 +1773,14 @@
             lastDate: res.dailyDate || getLocalDateKey(),
             items: res.dailyNotes || []
           });
+          lastSyncSignature = "";
           setSyncStatus("cloud", "Live: Drive & Sheets");
         } catch (err) {
           alert("Gagal menyimpan ke Google Sheet: " + err.message);
-          isBusy = false;
+          setSyncStatus("cloud", "Live: Drive & Sheets");
           return;
         } finally {
-          isBusy = false;
+          busyCount--;
         }
       } else {
         data.items.push(newNote);
@@ -1782,18 +1802,20 @@
       renderStickyNotes();
 
       if (isGoogleConnected()) {
+        busyCount++;
         try {
-          isBusy = true;
           const res = await callGoogleScript({ action: "toggleDailyNote", id, done: nextDone });
           saveStickyData({
             lastDate: res.dailyDate || getLocalDateKey(),
             items: res.dailyNotes || data.items
           });
+          lastSyncSignature = "";
+          setSyncStatus("cloud", "Live: Drive & Sheets");
           renderStickyNotes();
         } catch (err) {
           showToast("⚠️ Gagal update centang ke Sheet: " + err.message);
         } finally {
-          isBusy = false;
+          busyCount--;
         }
       }
     }
@@ -1801,21 +1823,22 @@
     async function deleteStickyItem(id) {
       const data = loadStickyData(false);
       if (isGoogleConnected()) {
+        busyCount++;
         try {
-          isBusy = true;
           setSyncStatus("syncing", "Menghapus Laporan Harian...");
           const res = await callGoogleScript({ action: "deleteDailyNote", id });
           saveStickyData({
             lastDate: res.dailyDate || getLocalDateKey(),
             items: res.dailyNotes || []
           });
+          lastSyncSignature = "";
           setSyncStatus("cloud", "Live: Drive & Sheets");
         } catch (err) {
           alert("Gagal hapus di Sheet: " + err.message);
-          isBusy = false;
+          setSyncStatus("cloud", "Live: Drive & Sheets");
           return;
         } finally {
-          isBusy = false;
+          busyCount--;
         }
       } else {
         data.items = data.items.filter(it => it.id !== id);
@@ -1830,21 +1853,22 @@
       const data = loadStickyData(false);
       if (data.items.length === 0) return;
       if (isGoogleConnected()) {
+        busyCount++;
         try {
-          isBusy = true;
           setSyncStatus("syncing", "Reset centang...");
           const res = await callGoogleScript({ action: "resetDailyNotes" });
           saveStickyData({
             lastDate: res.dailyDate || getLocalDateKey(),
             items: res.dailyNotes || []
           });
+          lastSyncSignature = "";
           setSyncStatus("cloud", "Live: Drive & Sheets");
         } catch (err) {
           alert("Gagal reset di Sheet: " + err.message);
-          isBusy = false;
+          setSyncStatus("cloud", "Live: Drive & Sheets");
           return;
         } finally {
-          isBusy = false;
+          busyCount--;
         }
       } else {
         data.items = data.items.map(it => ({ ...it, done: false }));
@@ -1880,7 +1904,7 @@
 
         return `
           <div class="sticky-item ${item.done ? "done" : ""}">
-            <input type="checkbox" class="sticky-check" ${item.done ? "checked" : ""} onchange="toggleStickyItemDone('${item.id}')" title="Tandai selesai hari ini" />
+            <input type="checkbox" class="sticky-check" ${item.done ? "checked" : ""} onchange="toggleStickyItemDone('${escapeJsAttr(item.id)}')" title="Tandai selesai hari ini" />
             <div class="sticky-item-text">
               <a class="sticky-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(displayTitle)} — ${escapeHtml(item.url)}">
                 <span>${escapeHtml(displayTitle)}</span>
@@ -1888,7 +1912,7 @@
               </a>
               ${folderTag ? `<span class="sticky-folder-tag">📁 ${escapeHtml(folderTag)}</span>` : ""}
             </div>
-            <button type="button" class="sticky-del-btn" onclick="deleteStickyItem('${item.id}')" title="Hapus dari Laporan Harian">&times;</button>
+            <button type="button" class="sticky-del-btn" onclick="deleteStickyItem('${escapeJsAttr(item.id)}')" title="Hapus dari Laporan Harian">&times;</button>
           </div>`;
       }).join("");
     }
@@ -1905,7 +1929,10 @@
     let selectedIds = new Set();
     let isSelectionMode = false;
     let currentFilteredIds = [];
-    let isBusy = false;
+    let busyCount = 0;
+    let scriptQueue = Promise.resolve();
+    let lastSyncSignature = "";
+    let lastSyncAt = 0;
 
     // --- MULTI-CHOICE SELECTION LOGIC ---
     function toggleSelectionMode(forceState) {
@@ -1916,6 +1943,9 @@
         btn.classList.toggle("btn-select-active", isSelectionMode);
         btn.textContent = isSelectionMode ? "✓ Mode Pilih Aktif" : "☑ Pilih Banyak";
       }
+      document.querySelectorAll(".items-grid .card").forEach(card => {
+        card.setAttribute("draggable", String(!isSelectionMode));
+      });
       updateBulkActionBar();
     }
 
@@ -2137,6 +2167,7 @@
         driveToken: document.getElementById("cfgDriveToken").value.trim()
       };
       localStorage.setItem("sd_hangar_google_only_cfg", JSON.stringify(cfg));
+      lastSyncSignature = "";
       loadConfigUI();
       closeModal("cloudModal");
       await syncWithGoogle(true);
@@ -2144,48 +2175,62 @@
 
     function disconnectCloud() {
       localStorage.removeItem("sd_hangar_google_only_cfg");
+      lastSyncSignature = "";
       loadConfigUI();
       closeModal("cloudModal");
       showToast("Koneksi Google Drive & Sheets diputuskan.");
     }
 
-    async function callGoogleScript(payload) {
+    async function callGoogleScript(payload, timeoutMs = 30000) {
       const cfg = getGoogleConfig();
       if (!cfg.driveUrl || !cfg.driveToken) {
         throw new Error("Google Apps Script belum dihubungkan.");
       }
-      const res = await fetch(cfg.driveUrl, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ token: cfg.driveToken, ...payload })
+
+      const task = scriptQueue.then(async () => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const res = await fetch(cfg.driveUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ token: cfg.driveToken, ...payload }),
+            signal: controller.signal
+          });
+          const raw = await res.text();
+          let json;
+          try {
+            json = JSON.parse(raw);
+          } catch {
+            throw new Error(`Respon Google bukan JSON (HTTP ${res.status}). Pastikan Web App sudah di-deploy ulang dengan akses "Anyone".`);
+          }
+          if (!json.ok) throw new Error(json.error || "Terjadi kesalahan di Google Script");
+          return json;
+        } catch (err) {
+          if (err.name === "AbortError") {
+            throw new Error("Koneksi ke Google Drive/Sheets timeout. Silakan coba lagi.");
+          }
+          throw err;
+        } finally {
+          clearTimeout(timer);
+        }
       });
-      const json = await res.json();
-      if (!json.ok) throw new Error(json.error || "Terjadi kesalahan di Google Script");
-      return json;
+
+      scriptQueue = task.catch(() => {});
+      return task;
     }
 
-    // --- REAL-TIME SYNC (SINGLE SOURCE OF TRUTH DARI GOOGLE DRIVE & SHEETS) ---
+    // --- REAL-TIME SYNC (HEMAT BANDWIDTH & DOM) ---
     async function syncWithGoogle(showFeedback = false) {
-      if (!isGoogleConnected() || isBusy) return;
-      isBusy = true;
+      if (!isGoogleConnected() || busyCount > 0) return;
+      busyCount++;
       setSyncStatus("syncing", "Menyinkronkan...");
       try {
-        const res = await callGoogleScript({ action: "sync" });
-        const rawItems = res.items || [];
-
-        allItems = rawItems.map(item => ({
+        const res = await callGoogleScript({ action: "sync" }, 45000);
+        const normalized = (res.items || []).map(item => ({
           ...item,
           parentId: item.parentId || "root"
         }));
-
-        await dbClearAndPutAll(allItems);
-
-        if (Array.isArray(res.dailyNotes)) {
-          saveStickyData({
-            lastDate: res.dailyDate || getLocalDateKey(),
-            items: res.dailyNotes
-          });
-        }
 
         if (res.rootFolderUrl) {
           const dBtn = document.getElementById("btnOpenDriveRoot");
@@ -2198,24 +2243,40 @@
           sBtn.style.display = "inline-flex";
         }
 
-        if (currentFolderId !== "root" && !allItems.some(i => i.id === currentFolderId && i.type === "folder")) {
-          currentFolderId = "root";
+        const sig = JSON.stringify({ items: normalized, dailyNotes: res.dailyNotes || [] });
+        if (sig !== lastSyncSignature || showFeedback) {
+          lastSyncSignature = sig;
+          allItems = normalized;
+          await dbClearAndPutAll(allItems);
+
+          if (Array.isArray(res.dailyNotes)) {
+            saveStickyData({
+              lastDate: res.dailyDate || getLocalDateKey(),
+              items: res.dailyNotes
+            });
+          }
+
+          if (currentFolderId !== "root" && !allItems.some(i => i.id === currentFolderId && i.type === "folder")) {
+            currentFolderId = "root";
+          }
+
+          pruneSelection();
+          renderStats();
+          renderBreadcrumb();
+          renderItems();
+          renderStickyNotes(false);
+          populateStickyLinkOptions();
         }
 
-        pruneSelection();
+        lastSyncAt = Date.now();
         setSyncStatus("cloud", "Live: Drive & Sheets");
-        renderStats();
-        renderBreadcrumb();
-        renderItems();
-        renderStickyNotes(false);
-        populateStickyLinkOptions();
         if (showFeedback) showToast("🔄 Tersinkronisasi real-time dengan Drive & Sheets!");
       } catch (err) {
         console.error(err);
         setSyncStatus("local", "Gagal Sync");
         if (showFeedback) showToast("⚠️ " + err.message);
       } finally {
-        isBusy = false;
+        busyCount--;
       }
     }
 
@@ -2224,6 +2285,10 @@
     function escapeHtml(s) {
       if (!s) return "";
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+    function escapeJsAttr(s) {
+      if (!s) return "";
+      return escapeHtml(String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'"));
     }
     function isSafeUrl(url, allowData = false) {
       if (!url) return false;
@@ -2276,7 +2341,8 @@
       if (btn) btn.classList.add("active");
       const labels = { rx78: "RX-78-2 VAULT", zaku: "MS-06S CHAR", strike: "ZGMF-X20A CYBER" };
       document.getElementById("unitLabel").textContent = labels[unit] || "SD VAULT";
-      renderChibiStages();
+      renderStaticChibiMascots();
+      renderWelcomeChibi();
       renderItems();
     }
 
@@ -2320,17 +2386,19 @@
       e.target.reset();
 
       if (isGoogleConnected()) {
+        busyCount++;
         try {
-          isBusy = true;
           setSyncStatus("syncing", "Membuat Folder di Drive...");
           const res = await callGoogleScript({ action: "createFolder", parentId: currentFolderId, name });
           await dbPut(res.item);
           allItems.push(res.item);
+          lastSyncSignature = "";
           setSyncStatus("cloud", "Live: Drive & Sheets");
           showToast(`📦 Folder "${name}" langsung dibuat di Google Drive!`);
         } catch (err) {
           alert("Gagal buat folder di Drive: " + err.message);
-        } finally { isBusy = false; }
+          setSyncStatus("cloud", "Live: Drive & Sheets");
+        } finally { busyCount--; }
       } else {
         const item = { id: generateId(), type: "folder", parentId: currentFolderId, name, createdAt: Date.now() };
         await dbPut(item); allItems.push(item);
@@ -2341,15 +2409,15 @@
 
     async function processUploadFiles(files, customName = "") {
       const online = isGoogleConnected();
-      isBusy = true;
+      busyCount++;
       try {
         for (let i = 0; i < files.length; i++) {
           const file = files[i];
           const displayName = customName ? (files.length === 1 ? customName : `${customName} (${i + 1})`) : file.name;
 
           if (online) {
-            if (file.size > 22 * 1024 * 1024) {
-              alert(`File "${file.name}" melebihi batas 22MB Apps Script.`);
+            if (file.size > 10 * 1024 * 1024) {
+              alert(`File "${file.name}" melebihi batas aman 10MB untuk upload via Google Apps Script.`);
               continue;
             }
             setSyncStatus("syncing", `Mengupload ${i + 1}/${files.length}...`);
@@ -2362,9 +2430,10 @@
               displayName,
               mimeType: file.type || "application/octet-stream",
               base64
-            });
+            }, 60000);
             await dbPut(res.item);
             allItems.push(res.item);
+            lastSyncSignature = "";
           } else {
             const isImg = file.type.startsWith("image/");
             const dataUrl = await fileToDataUrl(file);
@@ -2381,8 +2450,9 @@
         showToast(online ? "✅ File masuk ke folder Google Drive!" : "✅ Tersimpan lokal.");
       } catch (err) {
         alert("Gagal upload: " + err.message);
+        if (online) setSyncStatus("cloud", "Live: Drive & Sheets");
       } finally {
-        isBusy = false;
+        busyCount--;
       }
     }
 
@@ -2415,19 +2485,21 @@
 
       const tempId = "lnk_" + Date.now();
       if (isGoogleConnected()) {
+        busyCount++;
         try {
-          isBusy = true;
           setSyncStatus("syncing", "Menyimpan ke Sheet...");
           const res = await callGoogleScript({
             action: "saveLink", id: tempId, parentId: currentFolderId, name, url, description, createdAt: Date.now()
           });
           await dbPut(res.item);
           allItems.push(res.item);
+          lastSyncSignature = "";
           setSyncStatus("cloud", "Live: Drive & Sheets");
           showToast("🔗 Link otomatis masuk ke tabel Google Sheet!");
         } catch (err) {
           alert("Gagal simpan link ke Sheet: " + err.message);
-        } finally { isBusy = false; }
+          setSyncStatus("cloud", "Live: Drive & Sheets");
+        } finally { busyCount--; }
       } else {
         const item = { id: tempId, type: "link", parentId: currentFolderId, name, url, description, createdAt: Date.now() };
         await dbPut(item); allItems.push(item);
@@ -2445,16 +2517,17 @@
       const clean = newName.trim();
 
       if (isGoogleConnected()) {
+        busyCount++;
         try {
-          isBusy = true;
           setSyncStatus("syncing", "Mengubah nama...");
           await callGoogleScript({ action: "renameItem", id: target.id, type: target.type, newName: clean });
+          lastSyncSignature = "";
           setSyncStatus("cloud", "Live: Drive & Sheets");
         } catch (err) {
           alert("Gagal ubah nama: " + err.message);
-          isBusy = false;
+          setSyncStatus("cloud", "Live: Drive & Sheets");
           return;
-        } finally { isBusy = false; }
+        } finally { busyCount--; }
       }
       target.name = clean;
       await dbPut(target);
@@ -2468,23 +2541,30 @@
       if (!target || !confirm(`Hapus "${target.name}"? (Juga akan dihapus dari Drive / Sheet)`)) return;
 
       const toDelete = [target];
+      const visited = new Set([target.id]);
       if (target.type === "folder") {
-        const collect = (pid) => allItems.filter(i => (i.parentId || "root") === pid).forEach(c => { toDelete.push(c); if (c.type === "folder") collect(c.id); });
+        const collect = (pid) => allItems.filter(i => (i.parentId || "root") === pid).forEach(c => {
+          if (visited.has(c.id)) return;
+          visited.add(c.id);
+          toDelete.push(c);
+          if (c.type === "folder") collect(c.id);
+        });
         collect(id);
       }
 
       if (isGoogleConnected()) {
+        busyCount++;
         try {
-          isBusy = true;
           setSyncStatus("syncing", "Menghapus...");
           const childLinkIds = toDelete.filter(x => x.type === "link" && x.id !== target.id).map(x => x.id);
           await callGoogleScript({ action: "deleteItem", id: target.id, type: target.type, childLinkIds });
+          lastSyncSignature = "";
           setSyncStatus("cloud", "Live: Drive & Sheets");
         } catch (err) {
           alert("Gagal menghapus di Google: " + err.message);
-          isBusy = false;
+          setSyncStatus("cloud", "Live: Drive & Sheets");
           return;
-        } finally { isBusy = false; }
+        } finally { busyCount--; }
       }
 
       const delSet = new Set(toDelete.map(x => x.id));
@@ -2498,7 +2578,7 @@
       showToast("🗑 Berhasil dihapus!");
     }
 
-    // --- BULK DELETE (MULTI-CHOICE HAPUS SERENTAK) ---
+    // --- BULK DELETE (GUNAKAN deleteBatch + FALLBACK) ---
     async function deleteSelectedItems() {
       const selectedArr = Array.from(selectedIds)
         .map(id => allItems.find(i => i.id === id))
@@ -2513,8 +2593,10 @@
       const selectedSet = new Set(selectedArr.map(i => i.id));
       const topLevelTargets = selectedArr.filter(item => {
         let curr = item.parentId || "root";
-        while (curr && curr !== "root") {
+        const visited = new Set();
+        while (curr && curr !== "root" && !visited.has(curr)) {
           if (selectedSet.has(curr)) return false;
+          visited.add(curr);
           const p = allItems.find(i => i.id === curr);
           curr = p ? (p.parentId || "root") : null;
         }
@@ -2523,9 +2605,12 @@
 
       const collectTree = (rootItem) => {
         const list = [rootItem];
+        const visited = new Set([rootItem.id]);
         if (rootItem.type === "folder") {
           const walk = (pid) => {
             allItems.filter(i => (i.parentId || "root") === pid).forEach(c => {
+              if (visited.has(c.id)) return;
+              visited.add(c.id);
               list.push(c);
               if (c.type === "folder") walk(c.id);
             });
@@ -2535,35 +2620,54 @@
         return list;
       };
 
-      const online = isGoogleConnected();
+      const payloadItems = [];
+      const treeMap = new Map();
+      topLevelTargets.forEach(target => {
+        const tree = collectTree(target);
+        treeMap.set(target.id, tree);
+        payloadItems.push({
+          id: target.id,
+          type: target.type,
+          childLinkIds: tree.filter(x => x.type === "link" && x.id !== target.id).map(x => x.id)
+        });
+      });
+
       const deletedIds = new Set();
       let failedCount = 0;
 
-      if (online) isBusy = true;
-      try {
-        for (let idx = 0; idx < topLevelTargets.length; idx++) {
-          const target = topLevelTargets[idx];
-          const tree = collectTree(target);
-
-          if (online) {
-            try {
-              setSyncStatus("syncing", `Menghapus ${idx + 1}/${topLevelTargets.length}...`);
-              const childLinkIds = tree.filter(x => x.type === "link" && x.id !== target.id).map(x => x.id);
-              await callGoogleScript({ action: "deleteItem", id: target.id, type: target.type, childLinkIds });
-              tree.forEach(x => deletedIds.add(x.id));
-            } catch (err) {
-              console.error("Gagal hapus item:", target.name, err);
-              failedCount++;
+      if (isGoogleConnected()) {
+        busyCount++;
+        try {
+          setSyncStatus("syncing", `Menghapus ${topLevelTargets.length} item...`);
+          try {
+            const res = await callGoogleScript({ action: "deleteBatch", items: payloadItems }, 45000);
+            const okIds = new Set(res.deletedIds || topLevelTargets.map(t => t.id));
+            okIds.forEach(id => (treeMap.get(id) || []).forEach(x => deletedIds.add(x.id)));
+          } catch (batchErr) {
+            if (String(batchErr.message).includes("Aksi tidak dikenali")) {
+              for (let idx = 0; idx < payloadItems.length; idx++) {
+                const p = payloadItems[idx];
+                try {
+                  setSyncStatus("syncing", `Menghapus ${idx + 1}/${payloadItems.length}...`);
+                  await callGoogleScript({ action: "deleteItem", ...p });
+                  (treeMap.get(p.id) || []).forEach(x => deletedIds.add(x.id));
+                } catch { failedCount++; }
+              }
+            } else {
+              throw batchErr;
             }
-          } else {
-            tree.forEach(x => deletedIds.add(x.id));
           }
-        }
-      } finally {
-        if (online) {
-          isBusy = false;
+          lastSyncSignature = "";
           setSyncStatus("cloud", "Live: Drive & Sheets");
+        } catch (err) {
+          alert("Gagal menghapus di Google: " + err.message);
+          setSyncStatus("cloud", "Live: Drive & Sheets");
+          return;
+        } finally {
+          busyCount--;
         }
+      } else {
+        treeMap.forEach(tree => tree.forEach(x => deletedIds.add(x.id)));
       }
 
       for (const delId of deletedIds) {
@@ -2587,17 +2691,19 @@
       populateStickyLinkOptions();
 
       if (failedCount > 0) {
-        showToast(`⚠️ ${deletedIds.size} item dihapus, ${failedCount} gagal.`);
+        showToast(`⚠️ Sebagian dihapus, ${failedCount} gagal.`);
       } else {
-        showToast(`🗑 ${selectedArr.length} item berhasil dihapus serentak!`);
+        showToast(`🗑 ${deletedIds.size} item berhasil dihapus!`);
       }
     }
 
-    // --- MOVE & DRAG DROP (LANGSUNG SINKRON KE GOOGLE DRIVE & SHEET) ---
+    // --- MOVE & DRAG DROP (GUNAKAN moveBatch + FALLBACK) ---
     function isDescendant(childId, parentId) {
       let curr = childId;
-      while (curr && curr !== "root") {
+      const visited = new Set();
+      while (curr && curr !== "root" && !visited.has(curr)) {
         if (curr === parentId) return true;
+        visited.add(curr);
         const f = allItems.find(i => i.id === curr);
         curr = f ? (f.parentId || "root") : null;
       }
@@ -2624,43 +2730,59 @@
 
       if (syncToGoogle && isGoogleConnected()) {
         let syncFailed = 0;
-        isBusy = true;
+        let movedCount = 0;
+        busyCount++;
         try {
-          for (let idx = 0; idx < toMove.length; idx++) {
-            const item = toMove[idx];
-            try {
-              setSyncStatus("syncing", `Memindahkan ${idx + 1}/${toMove.length}...`);
-              await callGoogleScript({ action: "moveItem", id: item.id, type: item.type, targetParentId: targetFolderId });
-              item.parentId = targetFolderId;
-              await dbPut(item);
-              selectedIds.delete(item.id);
-            } catch (err) {
-              console.warn("Move di Google Drive/Sheet gagal untuk:", item.name, err);
-              syncFailed++;
+          setSyncStatus("syncing", `Memindahkan ${toMove.length} item...`);
+          try {
+            const res = await callGoogleScript({
+              action: "moveBatch",
+              targetParentId: targetFolderId,
+              items: toMove.map(i => ({ id: i.id, type: i.type }))
+            }, 45000);
+
+            const movedSet = new Set(res.movedIds || toMove.map(i => i.id));
+            syncFailed = (res.failedIds || []).length;
+            for (const item of toMove) {
+              if (movedSet.has(item.id)) {
+                item.parentId = targetFolderId;
+                await dbPut(item);
+                selectedIds.delete(item.id);
+                movedCount++;
+              }
+            }
+          } catch (batchErr) {
+            if (String(batchErr.message).includes("Aksi tidak dikenali")) {
+              for (let idx = 0; idx < toMove.length; idx++) {
+                const item = toMove[idx];
+                try {
+                  setSyncStatus("syncing", `Memindahkan ${idx + 1}/${toMove.length}...`);
+                  await callGoogleScript({ action: "moveItem", id: item.id, type: item.type, targetParentId: targetFolderId });
+                  item.parentId = targetFolderId;
+                  await dbPut(item);
+                  selectedIds.delete(item.id);
+                  movedCount++;
+                } catch { syncFailed++; }
+              }
+            } else {
+              throw batchErr;
             }
           }
+          lastSyncSignature = "";
+          setSyncStatus("cloud", "Live: Drive & Sheets");
+
+          if (syncFailed === 0) {
+            showToast(movedCount === 1
+              ? `🚀 "${toMove[0].name}" dipindahkan di Drive & Sheet!`
+              : `🚀 ${movedCount} item dipindahkan sekaligus!`);
+          } else {
+            showToast(`⚠️ ${movedCount} dipindahkan, ${syncFailed} gagal.`);
+          }
+        } catch (err) {
+          alert("Gagal memindahkan di Google: " + err.message);
           setSyncStatus("cloud", "Live: Drive & Sheets");
         } finally {
-          isBusy = false;
-        }
-
-        if (selectedIds.size === 0 && isSelectionMode) {
-          toggleSelectionMode(false);
-        } else {
-          updateBulkActionBar();
-        }
-
-        renderStats();
-        renderItems();
-        renderStickyNotes(false);
-        populateStickyLinkOptions();
-
-        if (syncFailed === 0) {
-          showToast(toMove.length === 1
-            ? `🚀 "${toMove[0].name}" dipindahkan di semua perangkat (Drive & Sheet)!`
-            : `🚀 ${toMove.length} item dipindahkan di Drive & Sheet!`);
-        } else {
-          showToast(`⚠️ ${syncFailed} item gagal dipindahkan ke Drive/Sheet.`);
+          busyCount--;
         }
       } else {
         for (const item of toMove) {
@@ -2668,22 +2790,21 @@
           await dbPut(item);
           selectedIds.delete(item.id);
         }
-
-        if (selectedIds.size === 0 && isSelectionMode) {
-          toggleSelectionMode(false);
-        } else {
-          updateBulkActionBar();
-        }
-
-        renderStats();
-        renderItems();
-        renderStickyNotes(false);
-        populateStickyLinkOptions();
-
         showToast(toMove.length === 1
           ? `🚀 "${toMove[0].name}" dipindahkan (hanya lokal)!`
           : `🚀 ${toMove.length} item dipindahkan (hanya lokal)!`);
       }
+
+      if (selectedIds.size === 0 && isSelectionMode) {
+        toggleSelectionMode(false);
+      } else {
+        updateBulkActionBar();
+      }
+
+      renderStats();
+      renderItems();
+      renderStickyNotes(false);
+      populateStickyLinkOptions();
     }
 
     function openMoveModalForIds(itemIds) {
@@ -2704,13 +2825,18 @@
       const canMoveToRoot = validItems.some(it => (it.parentId || "root") !== "root");
       let opt = canMoveToRoot ? `<option value="root">🏠 Hangar Base (Home)</option>` : "";
 
-      allItems.filter(f => f.type === "folder").forEach(f => {
+      const folders = allItems
+        .filter(f => f.type === "folder")
+        .map(f => ({ ...f, pathLabel: getFolderPathLabel(f.id) }))
+        .sort((a, b) => a.pathLabel.localeCompare(b.pathLabel));
+
+      folders.forEach(f => {
         const blockedBySelf = validItems.some(it => it.type === "folder" && isDescendant(f.id, it.id));
         if (blockedBySelf) return;
         const allAlreadyInside = validItems.every(it => (it.parentId || "root") === f.id);
         if (allAlreadyInside) return;
 
-        opt += `<option value="${f.id}">📦 ${escapeHtml(f.name)}</option>`;
+        opt += `<option value="${escapeHtml(f.id)}">📦 ${escapeHtml(f.pathLabel)}</option>`;
       });
 
       if (!opt) {
@@ -2748,24 +2874,53 @@
       }
     }
 
-    function handleCardDragStart(e, id) { draggedItemId = id; e.dataTransfer.setData("text/plain", id); e.currentTarget.classList.add("dragging"); }
-    function handleCardDragEnd(e) { draggedItemId = null; e.currentTarget.classList.remove("dragging"); document.querySelectorAll(".drag-over").forEach(el => el.classList.remove("drag-over")); }
-    function handleDropTargetDragOver(e) { if (!draggedItemId) return; e.preventDefault(); e.currentTarget.classList.add("drag-over"); }
-    function handleDropTargetDragLeave(e) { e.currentTarget.classList.remove("drag-over"); }
-    async function handleDropTargetDrop(e, targetId) {
-      e.preventDefault(); e.stopPropagation(); e.currentTarget.classList.remove("drag-over");
-      const id = draggedItemId || e.dataTransfer.getData("text/plain");
-      if (id) await moveItemToFolder(id, targetId, true);
+    function handleCardDragStart(e, id) {
+      if (isSelectionMode) { e.preventDefault(); return; }
+      draggedItemId = id;
+      e.dataTransfer.setData("text/plain", id);
+      e.currentTarget.classList.add("dragging");
+    }
+    function handleCardDragEnd(e) {
       draggedItemId = null;
+      e.currentTarget.classList.remove("dragging");
+      document.querySelectorAll(".drag-over").forEach(el => el.classList.remove("drag-over"));
+    }
+    function handleDropTargetDragOver(e) {
+      if (!draggedItemId) return;
+      e.preventDefault();
+      e.currentTarget.classList.add("drag-over");
+    }
+    function handleDropTargetDragLeave(e) {
+      if (!e.currentTarget.contains(e.relatedTarget)) {
+        e.currentTarget.classList.remove("drag-over");
+      }
+    }
+    async function handleDropTargetDrop(e, targetId) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.currentTarget.classList.remove("drag-over");
+      const id = draggedItemId || e.dataTransfer.getData("text/plain");
+      draggedItemId = null;
+      if (id) {
+        if (selectedIds.has(id) && selectedIds.size > 1) {
+          await moveItemsToFolder(Array.from(selectedIds), targetId, true);
+        } else {
+          await moveItemToFolder(id, targetId, true);
+        }
+      }
     }
 
     let fileDragCounter = 0;
+    function hasDroppedFiles(e) {
+      const types = e.dataTransfer && e.dataTransfer.types;
+      return types && Array.from(types).includes("Files");
+    }
     window.addEventListener("dragenter", (e) => {
-      if (!draggedItemId && e.dataTransfer.types?.includes("Files")) { fileDragCounter++; document.getElementById("fileDropOverlay").classList.add("active"); }
+      if (!draggedItemId && hasDroppedFiles(e)) { fileDragCounter++; document.getElementById("fileDropOverlay").classList.add("active"); }
     });
-    window.addEventListener("dragover", (e) => { if (!draggedItemId && e.dataTransfer.types?.includes("Files")) e.preventDefault(); });
+    window.addEventListener("dragover", (e) => { if (!draggedItemId && hasDroppedFiles(e)) e.preventDefault(); });
     window.addEventListener("dragleave", (e) => {
-      if (!draggedItemId && e.dataTransfer.types?.includes("Files")) {
+      if (!draggedItemId && hasDroppedFiles(e)) {
         fileDragCounter--;
         if (fileDragCounter <= 0) { fileDragCounter = 0; document.getElementById("fileDropOverlay").classList.remove("active"); }
       }
@@ -2817,36 +2972,47 @@
 
       const path = [];
       let curr = currentFolderId;
-      while (curr !== "root") {
+      const visited = new Set();
+      while (curr && curr !== "root" && !visited.has(curr)) {
+        visited.add(curr);
         const f = allItems.find(i => i.id === curr && i.type === "folder");
         if (!f) break; path.unshift(f); curr = f.parentId || "root";
       }
       let html = `<span class="breadcrumb-item ${currentFolderId === 'root' ? 'current' : ''}" onclick="navigateToFolder('root')" ondragover="handleDropTargetDragOver(event)" ondragleave="handleDropTargetDragLeave(event)" ondrop="handleDropTargetDrop(event, 'root')">🏠 Hangar Base</span>`;
       path.forEach((f, idx) => {
         const last = idx === path.length - 1;
-        html += ` <span>▸</span> <span class="breadcrumb-item ${last ? 'current' : ''}" onclick="navigateToFolder('${f.id}')" ondragover="handleDropTargetDragOver(event)" ondragleave="handleDropTargetDragLeave(event)" ondrop="handleDropTargetDrop(event, '${f.id}')">📦 ${escapeHtml(f.name)}</span>`;
+        html += ` <span>▸</span> <span class="breadcrumb-item ${last ? 'current' : ''}" onclick="navigateToFolder('${escapeJsAttr(f.id)}')" ondragover="handleDropTargetDragOver(event)" ondragleave="handleDropTargetDragLeave(event)" ondrop="handleDropTargetDrop(event, '${escapeJsAttr(f.id)}')">📦 ${escapeHtml(f.name)}</span>`;
       });
       container.innerHTML = html;
     }
 
     function renderStats() {
-      document.getElementById("statFolders").textContent = allItems.filter(i => i.type === "folder").length;
-      document.getElementById("statPhotos").textContent = allItems.filter(i => i.type === "photo").length;
-      document.getElementById("statFiles").textContent = allItems.filter(i => i.type === "file").length;
-      document.getElementById("statLinks").textContent = allItems.filter(i => i.type === "link").length;
+      let folders = 0, photos = 0, files = 0, links = 0;
+      for (const i of allItems) {
+        if (i.type === "folder") folders++;
+        else if (i.type === "photo") photos++;
+        else if (i.type === "file") files++;
+        else if (i.type === "link") links++;
+      }
+      document.getElementById("statFolders").textContent = folders;
+      document.getElementById("statPhotos").textContent = photos;
+      document.getElementById("statFiles").textContent = files;
+      document.getElementById("statLinks").textContent = links;
       updateWelcomeSummary();
-    }
-
-    function getFolderNameById(folderId) {
-      if (!folderId || folderId === "root") return "";
-      const f = allItems.find(i => i.id === folderId && i.type === "folder");
-      return f ? f.name : "";
     }
 
     function renderItems() {
       const grid = document.getElementById("itemsGrid");
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const unit = document.documentElement.getAttribute("data-unit") || "rx78";
+
+      const childCountMap = new Map();
+      const folderNameMap = new Map();
+      for (const it of allItems) {
+        const pid = it.parentId || "root";
+        childCountMap.set(pid, (childCountMap.get(pid) || 0) + 1);
+        if (it.type === "folder") folderNameMap.set(it.id, it.name);
+      }
 
       const filtered = allItems.filter(item => {
         const itemParent = item.parentId || "root";
@@ -2866,32 +3032,34 @@
       }
 
       const showFolderOrigin = Boolean(q || currentFilter !== "all");
+      const draggableAttr = String(!isSelectionMode);
 
       grid.innerHTML = filtered.map(item => {
+        const jsId = escapeJsAttr(item.id);
         const isSelected = selectedIds.has(item.id);
         const selClass = isSelected ? "selected" : "";
         const selectCheckbox = `
           <label class="card-select-wrap" onclick="event.stopPropagation()" title="Pilih item">
-            <input type="checkbox" class="card-select-input" ${isSelected ? "checked" : ""} onchange="toggleSelectItem('${item.id}', event)" />
+            <input type="checkbox" class="card-select-input" ${isSelected ? "checked" : ""} onchange="toggleSelectItem('${jsId}', event)" />
           </label>`;
 
-        const originName = showFolderOrigin ? getFolderNameById(item.parentId) : "";
+        const originName = (showFolderOrigin && item.parentId && item.parentId !== "root") ? (folderNameMap.get(item.parentId) || "") : "";
         const originBadge = originName ? `<span class="badge-folder-origin" title="Di folder: ${escapeHtml(originName)}">📁 ${escapeHtml(originName)}</span>` : "";
 
         if (item.type === "folder") {
-          const count = allItems.filter(c => (c.parentId || "root") === item.id).length;
+          const count = childCountMap.get(item.id) || 0;
           return `
-            <div class="card card-folder ${selClass}" data-id="${item.id}" draggable="true" ondragstart="handleCardDragStart(event,'${item.id}')" ondragend="handleCardDragEnd(event)" ondragover="handleDropTargetDragOver(event)" ondragleave="handleDropTargetDragLeave(event)" ondrop="handleDropTargetDrop(event,'${item.id}')" onclick="handleCardClick('${item.id}','folder',event)">
+            <div class="card card-folder ${selClass}" data-id="${escapeHtml(item.id)}" draggable="${draggableAttr}" ondragstart="handleCardDragStart(event,'${jsId}')" ondragend="handleCardDragEnd(event)" ondragover="handleDropTargetDragOver(event)" ondragleave="handleDropTargetDragLeave(event)" ondrop="handleDropTargetDrop(event,'${jsId}')" onclick="handleCardClick('${jsId}','folder',event)">
               ${selectCheckbox}
               <div class="folder-left">
                 <div class="folder-crate-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg></div>
                 <div style="min-width:0"><div class="card-title">${escapeHtml(item.name)}</div><div class="card-sub">${count} item</div>${originBadge}</div>
               </div>
               <div class="card-actions" style="padding:8px 0 0;background:transparent;" onclick="event.stopPropagation()">
-                <button type="button" class="btn btn-sm" onclick="openMoveModal('${item.id}',event)">Pindah</button>
+                <button type="button" class="btn btn-sm" onclick="openMoveModal('${jsId}',event)">Pindah</button>
                 <div style="display:flex;gap:4px;">
-                  <button type="button" class="btn btn-sm" onclick="renameItem('${item.id}',event)" title="Rename">✎</button>
-                  <button type="button" class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}',event)">🗑</button>
+                  <button type="button" class="btn btn-sm" onclick="renameItem('${jsId}',event)" title="Rename">✎</button>
+                  <button type="button" class="btn btn-sm btn-danger" onclick="deleteItem('${jsId}',event)">🗑</button>
                 </div>
               </div>
             </div>`;
@@ -2900,18 +3068,18 @@
         if (item.type === "photo") {
           const src = isSafeUrl(item.url, true) ? item.url : "";
           return `
-            <div class="card ${selClass}" data-id="${item.id}" draggable="true" ondragstart="handleCardDragStart(event,'${item.id}')" ondragend="handleCardDragEnd(event)" onclick="if(isSelectionMode) toggleSelectItem('${item.id}', event)">
+            <div class="card ${selClass}" data-id="${escapeHtml(item.id)}" draggable="${draggableAttr}" ondragstart="handleCardDragStart(event,'${jsId}')" ondragend="handleCardDragEnd(event)" onclick="if(isSelectionMode) toggleSelectItem('${jsId}', event)">
               ${selectCheckbox}
               <span class="badge-mecha">OPTIC-DATA</span>
               ${item.driveUrl ? `<span class="badge-drive">DRIVE</span>` : ""}
-              <div class="photo-thumb-wrap" onclick="event.stopPropagation(); handleCardClick('${item.id}','photo',event)"><img src="${escapeHtml(src)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="handleImgError(this)" /></div>
+              <div class="photo-thumb-wrap" onclick="event.stopPropagation(); handleCardClick('${jsId}','photo',event)"><img src="${escapeHtml(src)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="handleImgError(this)" /></div>
               <div class="card-body"><div class="card-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>${originBadge}</div>
               <div class="card-actions" onclick="event.stopPropagation()">
-                <button type="button" class="btn btn-sm" onclick="openMoveModal('${item.id}',event)">Pindah</button>
+                <button type="button" class="btn btn-sm" onclick="openMoveModal('${jsId}',event)">Pindah</button>
                 <div style="display:flex;gap:4px;">
-                  <button type="button" class="btn btn-sm btn-primary" onclick="openPreview('${item.id}')">Lihat</button>
-                  <button type="button" class="btn btn-sm" onclick="renameItem('${item.id}',event)" title="Rename">✎</button>
-                  <button type="button" class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}',event)">🗑</button>
+                  <button type="button" class="btn btn-sm btn-primary" onclick="openPreview('${jsId}')">Lihat</button>
+                  <button type="button" class="btn btn-sm" onclick="renameItem('${jsId}',event)" title="Rename">✎</button>
+                  <button type="button" class="btn btn-sm btn-danger" onclick="deleteItem('${jsId}',event)">🗑</button>
                 </div>
               </div>
             </div>`;
@@ -2921,7 +3089,7 @@
           const safeHref = isSafeUrl(item.driveUrl || item.url, true) ? (item.driveUrl || item.url) : "#";
           const safeDl = isSafeUrl(item.downloadUrl || item.url, true) ? (item.downloadUrl || item.url) : "#";
           return `
-            <div class="card ${selClass}" data-id="${item.id}" draggable="true" ondragstart="handleCardDragStart(event,'${item.id}')" ondragend="handleCardDragEnd(event)" onclick="if(isSelectionMode) toggleSelectItem('${item.id}', event)">
+            <div class="card ${selClass}" data-id="${escapeHtml(item.id)}" draggable="${draggableAttr}" ondragstart="handleCardDragStart(event,'${jsId}')" ondragend="handleCardDragEnd(event)" onclick="if(isSelectionMode) toggleSelectItem('${jsId}', event)">
               ${selectCheckbox}
               <span class="badge-mecha" style="background:var(--teal);">DATA-FILE</span>
               ${item.driveUrl ? `<span class="badge-drive">DRIVE</span>` : ""}
@@ -2931,11 +3099,11 @@
               </div>
               <div class="card-body"><div class="card-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>${originBadge}</div>
               <div class="card-actions" onclick="event.stopPropagation()">
-                <button type="button" class="btn btn-sm" onclick="openMoveModal('${item.id}',event)">Pindah</button>
+                <button type="button" class="btn btn-sm" onclick="openMoveModal('${jsId}',event)">Pindah</button>
                 <div style="display:flex;gap:4px;">
                   <a class="btn btn-sm btn-teal" href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer">Buka</a>
                   <a class="btn btn-sm btn-primary" href="${escapeHtml(safeDl)}" target="_blank" download="${escapeHtml(item.name)}">⬇</a>
-                  <button type="button" class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}',event)">🗑</button>
+                  <button type="button" class="btn btn-sm btn-danger" onclick="deleteItem('${jsId}',event)">🗑</button>
                 </div>
               </div>
             </div>`;
@@ -2943,7 +3111,7 @@
 
         const safeLink = isSafeUrl(item.url, false) ? item.url : "#";
         return `
-          <div class="card ${selClass}" data-id="${item.id}" draggable="true" ondragstart="handleCardDragStart(event,'${item.id}')" ondragend="handleCardDragEnd(event)" onclick="if(isSelectionMode) toggleSelectItem('${item.id}', event)">
+          <div class="card ${selClass}" data-id="${escapeHtml(item.id)}" draggable="${draggableAttr}" ondragstart="handleCardDragStart(event,'${jsId}')" ondragend="handleCardDragEnd(event)" onclick="if(isSelectionMode) toggleSelectItem('${jsId}', event)">
             ${selectCheckbox}
             <div class="card-body" style="padding-top:38px;">
               <span class="badge-mecha" style="background:var(--primary);">SHEET-LINK</span>
@@ -2953,11 +3121,11 @@
               ${originBadge}
             </div>
             <div class="card-actions" onclick="event.stopPropagation()">
-              <button type="button" class="btn btn-sm" onclick="openMoveModal('${item.id}',event)">Pindah</button>
+              <button type="button" class="btn btn-sm" onclick="openMoveModal('${jsId}',event)">Pindah</button>
               <div style="display:flex;gap:4px;">
                 <a class="btn btn-sm btn-primary" href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer">Buka ↗</a>
-                <button type="button" class="btn btn-sm" onclick="renameItem('${item.id}',event)" title="Rename">✎</button>
-                <button type="button" class="btn btn-sm btn-danger" onclick="deleteItem('${item.id}',event)">🗑</button>
+                <button type="button" class="btn btn-sm" onclick="renameItem('${jsId}',event)" title="Rename">✎</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="deleteItem('${jsId}',event)">🗑</button>
               </div>
             </div>
           </div>`;
@@ -2991,20 +3159,20 @@
       e.target.value = "";
     }
 
-    // --- AUTO REAL-TIME POLLING SETIAP 12 DETIK + CEK REFRESH HARIAN LAPORAN HARIAN ---
+    // --- AUTO REAL-TIME POLLING SETIAP 45 DETIK + COOLDOWN TAB ---
     setInterval(() => {
       if (document.visibilityState === "visible") {
         renderStickyNotes(true);
-        if (isGoogleConnected() && !isBusy) {
+        if (isGoogleConnected() && busyCount === 0) {
           syncWithGoogle(false);
         }
       }
-    }, 12000);
+    }, 45000);
 
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") {
         renderStickyNotes(true);
-        if (isGoogleConnected() && !isBusy) {
+        if (isGoogleConnected() && busyCount === 0 && (Date.now() - lastSyncAt > 15000)) {
           syncWithGoogle(false);
         }
       }
