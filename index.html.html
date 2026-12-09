@@ -1160,6 +1160,11 @@
       </div>
     </div>
 
+    <div id="localWarningBanner" style="display:none; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; background:#fef3c7; border:2px solid #f59e0b; color:#92400e; padding:10px 14px; border-radius:12px; margin-bottom:14px; font-size:0.84rem; font-weight:600;">
+      <span>⚠️ Perangkat ini masih dalam <strong>Mode Lokal</strong> (belum tersambung ke Google Drive & Sheets).</span>
+      <button type="button" class="btn btn-sm btn-primary" onclick="openModal('cloudModal')">⚙ Hubungkan Sekarang</button>
+    </div>
+
     <div class="breadcrumb" id="breadcrumb"></div>
     <div class="items-grid" id="itemsGrid"></div>
   </main>
@@ -1249,12 +1254,12 @@
   <!-- Modal Pindah Folder (Mendukung Single & Multi Item) -->
   <div class="modal-backdrop" id="moveModal">
     <div class="modal">
-      <div class="modal-header"><h3 id="moveModalTitle">🚀 Pindahkan ke Folder Dashboard</h3><button type="button" class="close-btn" onclick="closeModal('moveModal')">&times;</button></div>
+      <div class="modal-header"><h3 id="moveModalTitle">🚀 Pindahkan ke Folder</h3><button type="button" class="close-btn" onclick="closeModal('moveModal')">&times;</button></div>
       <div class="form-group"><label>Folder Tujuan:</label><select id="moveTargetSelect"></select></div>
       <div class="form-group" style="display:flex; align-items:center; gap:8px; margin-top:10px;">
-        <input type="checkbox" id="moveSyncDriveCheck" style="width:auto;" />
+        <input type="checkbox" id="moveSyncDriveCheck" style="width:auto;" checked />
         <label for="moveSyncDriveCheck" style="margin:0; font-weight:500; font-size:0.82rem; cursor:pointer;">
-          Ikut pindahkan di Google Drive / Sheet (opsional)
+          Sinkronkan ke Google Drive / Sheet (agar sama di semua perangkat)
         </label>
       </div>
       <div class="modal-footer">
@@ -1283,7 +1288,7 @@
       <div class="modal-header"><h3>⚙ Hubungkan Google Drive & Sheets</h3><button type="button" class="close-btn" onclick="closeModal('cloudModal')">&times;</button></div>
       <form onsubmit="saveCloudConfig(event)">
         <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:14px;">
-          Cukup masukkan <strong>Web App URL</strong> dan <strong>Token Rahasia</strong> dari Google Apps Script Anda. Semua folder, foto, file, dan tabel link Google Sheet akan langsung aktif & real-time di semua perangkat!
+          Masukkan <strong>Web App URL</strong> dan <strong>Token Rahasia</strong> yang sama di setiap perangkat agar seluruh folder, foto, file, link, dan laporan harian langsung sinkron real-time!
         </p>
         <div class="form-group">
           <label>Google Apps Script Web App URL</label>
@@ -1593,7 +1598,7 @@
       input.focus();
     }
 
-    // --- STICKY NOTE LAPORAN HARIAN (PILIH DARI LINK DI FOLDER, LINK TETAP SAAT RESET) ---
+    // --- STICKY NOTE LAPORAN HARIAN (TERHUBUNG KE GOOGLE SHEET + CACHE LOKAL) ---
     const STICKY_NOTES_KEY = "sd_hangar_daily_sticky_notes";
 
     function getLocalDateKey() {
@@ -1638,7 +1643,7 @@
         }
       } catch {}
 
-      // Saat berganti hari: link TIDAK dihapus/tidak tereset, hanya status centang (done) yang direset
+      // Saat berganti hari: link TIDAK dihapus, hanya status centang (done) yang direset
       if (data.lastDate !== today) {
         const hadChecked = data.items.some(it => it.done);
         data.items = data.items.map(it => ({ ...it, done: false }));
@@ -1708,7 +1713,7 @@
       }
     }
 
-    function addStickyLink(e) {
+    async function addStickyLink(e) {
       e.preventDefault();
       const sel = document.getElementById("stickySavedLinkSelect");
       const selectedId = sel ? sel.value : "";
@@ -1728,46 +1733,124 @@
       }
 
       const folderName = getFolderPathLabel(linkItem.parentId);
-      data.items.push({
+      const newNote = {
         id: "sn_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
         sourceId: linkItem.id,
         title: linkItem.name,
         url: linkItem.url,
         folderName,
         done: false
-      });
-      saveStickyData(data);
+      };
+
+      if (isGoogleConnected()) {
+        try {
+          isBusy = true;
+          setSyncStatus("syncing", "Menyimpan Laporan Harian...");
+          const res = await callGoogleScript({
+            action: "addDailyNote",
+            ...newNote
+          });
+          saveStickyData({
+            lastDate: res.dailyDate || getLocalDateKey(),
+            items: res.dailyNotes || []
+          });
+          setSyncStatus("cloud", "Live: Drive & Sheets");
+        } catch (err) {
+          alert("Gagal menyimpan ke Google Sheet: " + err.message);
+          isBusy = false;
+          return;
+        } finally {
+          isBusy = false;
+        }
+      } else {
+        data.items.push(newNote);
+        saveStickyData(data);
+      }
 
       toggleStickyForm(false);
       renderStickyNotes();
       showToast(`📌 "${linkItem.name}" ditambahkan ke Laporan Harian!`);
     }
 
-    function toggleStickyItemDone(id) {
+    async function toggleStickyItemDone(id) {
       const data = loadStickyData(false);
       const target = data.items.find(it => it.id === id);
       if (!target) return;
-      target.done = !target.done;
+      const nextDone = !target.done;
+      target.done = nextDone;
       saveStickyData(data);
       renderStickyNotes();
+
+      if (isGoogleConnected()) {
+        try {
+          isBusy = true;
+          const res = await callGoogleScript({ action: "toggleDailyNote", id, done: nextDone });
+          saveStickyData({
+            lastDate: res.dailyDate || getLocalDateKey(),
+            items: res.dailyNotes || data.items
+          });
+          renderStickyNotes();
+        } catch (err) {
+          showToast("⚠️ Gagal update centang ke Sheet: " + err.message);
+        } finally {
+          isBusy = false;
+        }
+      }
     }
 
-    function deleteStickyItem(id) {
+    async function deleteStickyItem(id) {
       const data = loadStickyData(false);
-      data.items = data.items.filter(it => it.id !== id);
-      saveStickyData(data);
+      if (isGoogleConnected()) {
+        try {
+          isBusy = true;
+          setSyncStatus("syncing", "Menghapus Laporan Harian...");
+          const res = await callGoogleScript({ action: "deleteDailyNote", id });
+          saveStickyData({
+            lastDate: res.dailyDate || getLocalDateKey(),
+            items: res.dailyNotes || []
+          });
+          setSyncStatus("cloud", "Live: Drive & Sheets");
+        } catch (err) {
+          alert("Gagal hapus di Sheet: " + err.message);
+          isBusy = false;
+          return;
+        } finally {
+          isBusy = false;
+        }
+      } else {
+        data.items = data.items.filter(it => it.id !== id);
+        saveStickyData(data);
+      }
       renderStickyNotes();
       populateStickyLinkOptions();
       showToast("🗑 Link dihapus dari Laporan Harian.");
     }
 
-    function resetStickyToday() {
+    async function resetStickyToday() {
       const data = loadStickyData(false);
       if (data.items.length === 0) return;
-      // Hanya reset centang (done: false), link tidak tereset/terhapus
-      data.items = data.items.map(it => ({ ...it, done: false }));
-      data.lastDate = getLocalDateKey();
-      saveStickyData(data);
+      if (isGoogleConnected()) {
+        try {
+          isBusy = true;
+          setSyncStatus("syncing", "Reset centang...");
+          const res = await callGoogleScript({ action: "resetDailyNotes" });
+          saveStickyData({
+            lastDate: res.dailyDate || getLocalDateKey(),
+            items: res.dailyNotes || []
+          });
+          setSyncStatus("cloud", "Live: Drive & Sheets");
+        } catch (err) {
+          alert("Gagal reset di Sheet: " + err.message);
+          isBusy = false;
+          return;
+        } finally {
+          isBusy = false;
+        }
+      } else {
+        data.items = data.items.map(it => ({ ...it, done: false }));
+        data.lastDate = getLocalDateKey();
+        saveStickyData(data);
+      }
       renderStickyNotes();
       showToast("↻ Status centang di-refresh! Semua link tetap tersimpan.");
     }
@@ -1810,11 +1893,10 @@
       }).join("");
     }
 
-    // --- INDEXEDDB & PENGATURAN SIDEBAR / FOLDER DASHBOARD ---
+    // --- INDEXEDDB & PENGATURAN SIDEBAR ---
     const DB_NAME = "SDHangarGoogleRealtimeDB";
     const DB_VERSION = 1;
     const STORE_NAME = "items";
-    const DASHBOARD_PARENTS_KEY = "sd_hangar_dashboard_parents";
     const SUBMENU_HIDDEN_KEY = "sd_hangar_submenu_hidden";
     const HIDDEN_MENUS_KEY = "sd_hangar_hidden_menus";
 
@@ -1824,22 +1906,6 @@
     let isSelectionMode = false;
     let currentFilteredIds = [];
     let isBusy = false;
-
-    function getDashboardParents() {
-      try { return JSON.parse(localStorage.getItem(DASHBOARD_PARENTS_KEY) || "{}"); } catch { return {}; }
-    }
-    function setDashboardParent(itemId, parentId) {
-      const map = getDashboardParents();
-      map[itemId] = parentId;
-      localStorage.setItem(DASHBOARD_PARENTS_KEY, JSON.stringify(map));
-    }
-    function removeDashboardParent(itemId) {
-      const map = getDashboardParents();
-      if (itemId in map) {
-        delete map[itemId];
-        localStorage.setItem(DASHBOARD_PARENTS_KEY, JSON.stringify(map));
-      }
-    }
 
     // --- MULTI-CHOICE SELECTION LOGIC ---
     function toggleSelectionMode(forceState) {
@@ -2052,10 +2118,13 @@
       const cfg = getGoogleConfig();
       document.getElementById("cfgDriveUrl").value = cfg.driveUrl || "";
       document.getElementById("cfgDriveToken").value = cfg.driveToken || "";
+      const banner = document.getElementById("localWarningBanner");
       if (isGoogleConnected()) {
         setSyncStatus("cloud", "Live: Drive & Sheets");
+        if (banner) banner.style.display = "none";
       } else {
         setSyncStatus("local", "Mode Lokal (Belum Sync)");
+        if (banner) banner.style.display = "flex";
         document.getElementById("btnOpenDriveRoot").style.display = "none";
         document.getElementById("btnOpenSheet").style.display = "none";
       }
@@ -2095,7 +2164,7 @@
       return json;
     }
 
-    // --- REAL-TIME SYNC ---
+    // --- REAL-TIME SYNC (SINGLE SOURCE OF TRUTH DARI GOOGLE DRIVE & SHEETS) ---
     async function syncWithGoogle(showFeedback = false) {
       if (!isGoogleConnected() || isBusy) return;
       isBusy = true;
@@ -2103,19 +2172,20 @@
       try {
         const res = await callGoogleScript({ action: "sync" });
         const rawItems = res.items || [];
-        const overrides = getDashboardParents();
-        const validIds = new Set(rawItems.map(i => i.id));
 
-        allItems = rawItems.map(item => {
-          const normalizedParent = item.parentId || "root";
-          const overrideParent = overrides[item.id];
-          if (overrideParent && (overrideParent === "root" || validIds.has(overrideParent))) {
-            return { ...item, parentId: overrideParent };
-          }
-          return { ...item, parentId: normalizedParent };
-        });
+        allItems = rawItems.map(item => ({
+          ...item,
+          parentId: item.parentId || "root"
+        }));
 
         await dbClearAndPutAll(allItems);
+
+        if (Array.isArray(res.dailyNotes)) {
+          saveStickyData({
+            lastDate: res.dailyDate || getLocalDateKey(),
+            items: res.dailyNotes
+          });
+        }
 
         if (res.rootFolderUrl) {
           const dBtn = document.getElementById("btnOpenDriveRoot");
@@ -2254,10 +2324,6 @@
           isBusy = true;
           setSyncStatus("syncing", "Membuat Folder di Drive...");
           const res = await callGoogleScript({ action: "createFolder", parentId: currentFolderId, name });
-          if (res.item.parentId !== currentFolderId) {
-            res.item.parentId = currentFolderId;
-            setDashboardParent(res.item.id, currentFolderId);
-          }
           await dbPut(res.item);
           allItems.push(res.item);
           setSyncStatus("cloud", "Live: Drive & Sheets");
@@ -2297,10 +2363,6 @@
               mimeType: file.type || "application/octet-stream",
               base64
             });
-            if (res.item.parentId !== currentFolderId) {
-              res.item.parentId = currentFolderId;
-              setDashboardParent(res.item.id, currentFolderId);
-            }
             await dbPut(res.item);
             allItems.push(res.item);
           } else {
@@ -2359,10 +2421,6 @@
           const res = await callGoogleScript({
             action: "saveLink", id: tempId, parentId: currentFolderId, name, url, description, createdAt: Date.now()
           });
-          if (res.item.parentId !== currentFolderId) {
-            res.item.parentId = currentFolderId;
-            setDashboardParent(res.item.id, currentFolderId);
-          }
           await dbPut(res.item);
           allItems.push(res.item);
           setSyncStatus("cloud", "Live: Drive & Sheets");
@@ -2432,7 +2490,6 @@
       const delSet = new Set(toDelete.map(x => x.id));
       for (const delId of delSet) {
         await dbDelete(delId);
-        removeDashboardParent(delId);
         selectedIds.delete(delId);
       }
       allItems = allItems.filter(i => !delSet.has(i.id));
@@ -2511,7 +2568,6 @@
 
       for (const delId of deletedIds) {
         await dbDelete(delId);
-        removeDashboardParent(delId);
         selectedIds.delete(delId);
       }
 
@@ -2537,7 +2593,7 @@
       }
     }
 
-    // --- MOVE & DRAG DROP (SINGLE & MULTI-CHOICE) ---
+    // --- MOVE & DRAG DROP (LANGSUNG SINKRON KE GOOGLE DRIVE & SHEET) ---
     function isDescendant(childId, parentId) {
       let curr = childId;
       while (curr && curr !== "root") {
@@ -2548,11 +2604,11 @@
       return false;
     }
 
-    async function moveItemToFolder(itemId, targetFolderId, syncToGoogle = false) {
+    async function moveItemToFolder(itemId, targetFolderId, syncToGoogle = true) {
       return moveItemsToFolder([itemId], targetFolderId, syncToGoogle);
     }
 
-    async function moveItemsToFolder(itemIds, targetFolderId, syncToGoogle = false) {
+    async function moveItemsToFolder(itemIds, targetFolderId, syncToGoogle = true) {
       const toMove = [];
       for (const itemId of itemIds) {
         const item = allItems.find(i => i.id === itemId);
@@ -2566,24 +2622,6 @@
         return;
       }
 
-      for (const item of toMove) {
-        item.parentId = targetFolderId;
-        setDashboardParent(item.id, targetFolderId);
-        await dbPut(item);
-        selectedIds.delete(item.id);
-      }
-
-      if (selectedIds.size === 0 && isSelectionMode) {
-        toggleSelectionMode(false);
-      } else {
-        updateBulkActionBar();
-      }
-
-      renderStats();
-      renderItems();
-      renderStickyNotes(false);
-      populateStickyLinkOptions();
-
       if (syncToGoogle && isGoogleConnected()) {
         let syncFailed = 0;
         isBusy = true;
@@ -2593,6 +2631,9 @@
             try {
               setSyncStatus("syncing", `Memindahkan ${idx + 1}/${toMove.length}...`);
               await callGoogleScript({ action: "moveItem", id: item.id, type: item.type, targetParentId: targetFolderId });
+              item.parentId = targetFolderId;
+              await dbPut(item);
+              selectedIds.delete(item.id);
             } catch (err) {
               console.warn("Move di Google Drive/Sheet gagal untuk:", item.name, err);
               syncFailed++;
@@ -2603,17 +2644,45 @@
           isBusy = false;
         }
 
+        if (selectedIds.size === 0 && isSelectionMode) {
+          toggleSelectionMode(false);
+        } else {
+          updateBulkActionBar();
+        }
+
+        renderStats();
+        renderItems();
+        renderStickyNotes(false);
+        populateStickyLinkOptions();
+
         if (syncFailed === 0) {
           showToast(toMove.length === 1
-            ? `🚀 "${toMove[0].name}" dipindahkan di Dashboard & Drive/Sheet!`
-            : `🚀 ${toMove.length} item dipindahkan di Dashboard & Drive/Sheet!`);
+            ? `🚀 "${toMove[0].name}" dipindahkan di semua perangkat (Drive & Sheet)!`
+            : `🚀 ${toMove.length} item dipindahkan di Drive & Sheet!`);
         } else {
-          showToast(`🚀 ${toMove.length} item dipindah di Dashboard (${syncFailed} gagal sinkron ke Drive/Sheet).`);
+          showToast(`⚠️ ${syncFailed} item gagal dipindahkan ke Drive/Sheet.`);
         }
       } else {
+        for (const item of toMove) {
+          item.parentId = targetFolderId;
+          await dbPut(item);
+          selectedIds.delete(item.id);
+        }
+
+        if (selectedIds.size === 0 && isSelectionMode) {
+          toggleSelectionMode(false);
+        } else {
+          updateBulkActionBar();
+        }
+
+        renderStats();
+        renderItems();
+        renderStickyNotes(false);
+        populateStickyLinkOptions();
+
         showToast(toMove.length === 1
-          ? `🚀 "${toMove[0].name}" dipindahkan ke folder Dashboard!`
-          : `🚀 ${toMove.length} item dipindahkan ke folder Dashboard!`);
+          ? `🚀 "${toMove[0].name}" dipindahkan (hanya lokal)!`
+          : `🚀 ${toMove.length} item dipindahkan (hanya lokal)!`);
       }
     }
 
@@ -2653,7 +2722,7 @@
       sel.innerHTML = opt;
 
       const chk = document.getElementById("moveSyncDriveCheck");
-      if (chk) chk.checked = false;
+      if (chk) chk.checked = true;
       openModal("moveModal");
     }
 
@@ -2670,7 +2739,7 @@
     async function confirmMoveItem() {
       const targetId = document.getElementById("moveTargetSelect").value;
       if (!targetId) return;
-      const syncToGoogle = document.getElementById("moveSyncDriveCheck")?.checked || false;
+      const syncToGoogle = document.getElementById("moveSyncDriveCheck")?.checked ?? true;
       closeModal("moveModal");
       if (movingItemIds.length > 0) {
         const idsToMove = [...movingItemIds];
@@ -2686,7 +2755,7 @@
     async function handleDropTargetDrop(e, targetId) {
       e.preventDefault(); e.stopPropagation(); e.currentTarget.classList.remove("drag-over");
       const id = draggedItemId || e.dataTransfer.getData("text/plain");
-      if (id) await moveItemToFolder(id, targetId, false);
+      if (id) await moveItemToFolder(id, targetId, true);
       draggedItemId = null;
     }
 
@@ -2911,7 +2980,6 @@
         for (const item of arr) {
           if (item.id && item.type) {
             item.parentId = item.parentId || "root";
-            setDashboardParent(item.id, item.parentId);
             await dbPut(item);
           }
         }
@@ -2958,10 +3026,9 @@
 
       await initDB();
       const cached = await dbGetAll();
-      const overrides = getDashboardParents();
       allItems = cached.map(i => ({
         ...i,
-        parentId: overrides[i.id] || i.parentId || "root"
+        parentId: i.parentId || "root"
       }));
       renderStats(); renderBreadcrumb(); renderItems();
       renderStickyNotes(false); populateStickyLinkOptions();
